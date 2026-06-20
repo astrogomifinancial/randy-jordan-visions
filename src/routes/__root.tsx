@@ -77,10 +77,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Randy Jordan Photography — Real Estate & Portraits in Macon, GA" },
+      { title: "Astrogomi Media Group — Real Estate & Portraits in Macon, GA" },
       { name: "description", content: "Cinematic real estate photography, video, and portrait work in Macon, Georgia. Helping listings stand out and people look unforgettable." },
-      { name: "author", content: "Randy Jordan Photography" },
-      { property: "og:title", content: "Randy Jordan Photography — Real Estate & Portraits in Macon, GA" },
+      { name: "author", content: "Astrogomi Media Group" },
+      { property: "og:title", content: "Astrogomi Media Group — Real Estate & Portraits in Macon, GA" },
       { property: "og:description", content: "Cinematic visuals that make properties and people unforgettable." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

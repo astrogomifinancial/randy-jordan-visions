@@ -19,9 +19,9 @@ import video3 from "@/assets/video-3.jpg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Randy Jordan Photography — Real Estate & Portraits, Macon GA" },
+      { title: "Astrogomi Media Group — Real Estate & Portraits, Macon GA" },
       { name: "description", content: "Cinematic real estate photography, video, and portraits in Macon, Georgia. Wide, true-to-life visuals that help listings sell and people shine." },
-      { property: "og:title", content: "Randy Jordan Photography" },
+      { property: "og:title", content: "Astrogomi Media Group" },
       { property: "og:description", content: "Cinematic visuals that make properties and people unforgettable." },
       { property: "og:image", content: heroHome },
       { name: "twitter:image", content: heroHome },
@@ -135,8 +135,8 @@ function Nav() {
       <div className="container-rj flex h-16 items-center justify-between text-ink-foreground">
         <a href="#top" className="flex items-center gap-2 font-display text-lg font-bold tracking-wide">
           <span className="inline-block h-2 w-2 rounded-full bg-teal" />
-          RANDY JORDAN
-          <span className="hidden text-xs font-medium tracking-[0.3em] text-white/50 sm:inline">PHOTOGRAPHY</span>
+          ASTROGOMI
+          <span className="hidden text-xs font-medium tracking-[0.3em] text-white/50 sm:inline">MEDIA GROUP</span>
         </a>
         <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
           {NAV.map((n) => (
@@ -585,7 +585,7 @@ function Footer() {
         <div>
           <div className="flex items-center gap-2 font-display text-lg font-bold tracking-wide">
             <span className="inline-block h-2 w-2 rounded-full bg-teal" />
-            RANDY JORDAN PHOTOGRAPHY
+            ASTROGOMI MEDIA GROUP
           </div>
           <p className="mt-3 max-w-sm text-sm text-white/55">
             Building a full-service real estate media brand focused on cinematic visuals and real-world results.
@@ -613,7 +613,7 @@ function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-rj flex flex-col items-center justify-between gap-2 py-5 text-xs text-white/40 sm:flex-row">
-          <span>© {new Date().getFullYear()} Randy Jordan Photography. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} Astrogomi Media Group. All rights reserved.</span>
           <span>Cinematic real estate & portrait media · Macon, GA</span>
         </div>
       </div>
