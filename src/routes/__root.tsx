@@ -11,6 +11,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { Header, Footer } from "@/components/site/parts";
 
 function NotFoundComponent() {
   return (
@@ -77,21 +78,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Astrogomi Media Group — Real Estate & Portraits in Macon, GA" },
-      { name: "description", content: "Cinematic real estate photography, video, and portrait work in Macon, Georgia. Helping listings stand out and people look unforgettable." },
+      { title: "Astrogomi Media Group — Photography, Video, Cinematography & Film" },
+      { name: "description", content: "Visual storytelling and media production: photography, videography, cinematography, and film. We come to you." },
       { name: "author", content: "Astrogomi Media Group" },
-      { property: "og:title", content: "Astrogomi Media Group — Real Estate & Portraits in Macon, GA" },
-      { property: "og:description", content: "Cinematic visuals that make properties and people unforgettable." },
+      { property: "og:title", content: "Astrogomi Media Group — Photography, Video, Cinematography & Film" },
+      { property: "og:description", content: "We create. We tell your story." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Great+Vibes&display=swap",
       },
     ],
   }),
@@ -121,7 +123,9 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <Header />
+      <main><Outlet /></main>
+      <Footer />
     </QueryClientProvider>
   );
 }

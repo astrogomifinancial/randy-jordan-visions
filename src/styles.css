@@ -5,13 +5,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: calc(var(--radius) + 2px);
 
-  --font-display: "Barlow Condensed", system-ui, sans-serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Cinzel", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -32,55 +33,46 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-ink: var(--ink);
-  --color-ink-foreground: var(--ink-foreground);
-  --color-teal: var(--teal);
-  --color-teal-foreground: var(--teal-foreground);
-
-  --shadow-elegant: 0 30px 60px -20px oklch(0 0 0 / 0.55);
-  --shadow-card: 0 10px 30px -10px oklch(0 0 0 / 0.35);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-violet: var(--violet);
+  --color-charcoal: var(--charcoal);
 }
 
 :root {
-  --radius: 0.5rem;
+  --radius: 0.125rem;
 
-  /* Cinematic charcoal base */
-  --background: oklch(0.99 0.003 240);
-  --foreground: oklch(0.18 0.01 240);
+  --background: oklch(0.12 0.005 290);
+  --foreground: oklch(0.96 0.005 90);
+  --charcoal: oklch(0.17 0.006 290);
 
-  --ink: oklch(0.16 0.012 240);          /* near-black charcoal */
-  --ink-foreground: oklch(0.97 0.005 240);
+  --gold: oklch(0.78 0.13 80);
+  --gold-foreground: oklch(0.13 0.005 290);
+  --violet: oklch(0.42 0.16 295);
 
-  --teal: oklch(0.62 0.09 210);          /* refined deep teal accent */
-  --teal-foreground: oklch(0.99 0.005 240);
+  --card: oklch(0.16 0.006 290);
+  --card-foreground: oklch(0.96 0.005 90);
+  --popover: oklch(0.16 0.006 290);
+  --popover-foreground: oklch(0.96 0.005 90);
 
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.18 0.01 240);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.18 0.01 240);
-
-  --primary: oklch(0.18 0.01 240);
-  --primary-foreground: oklch(0.98 0.003 240);
-  --secondary: oklch(0.96 0.005 240);
-  --secondary-foreground: oklch(0.18 0.01 240);
-  --muted: oklch(0.95 0.005 240);
-  --muted-foreground: oklch(0.48 0.012 240);
-  --accent: oklch(0.62 0.09 210);
-  --accent-foreground: oklch(0.99 0 0);
-  --destructive: oklch(0.55 0.22 27);
+  --primary: oklch(0.78 0.13 80);
+  --primary-foreground: oklch(0.13 0.005 290);
+  --secondary: oklch(0.2 0.008 290);
+  --secondary-foreground: oklch(0.96 0.005 90);
+  --muted: oklch(0.2 0.008 290);
+  --muted-foreground: oklch(0.68 0.01 290);
+  --accent: oklch(0.78 0.13 80);
+  --accent-foreground: oklch(0.13 0.005 290);
+  --destructive: oklch(0.6 0.2 27);
   --destructive-foreground: oklch(0.99 0 0);
-  --border: oklch(0.9 0.008 240);
-  --input: oklch(0.9 0.008 240);
-  --ring: oklch(0.62 0.09 210);
+  --border: oklch(0.26 0.01 290);
+  --input: oklch(0.28 0.01 290);
+  --ring: oklch(0.78 0.13 80);
 }
 
 @layer base {
-  * {
-    border-color: var(--color-border);
-  }
-  html {
-    scroll-behavior: smooth;
-  }
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
@@ -89,23 +81,38 @@
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
-    letter-spacing: -0.01em;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 1.05;
   }
 }
 
-@utility container-rj {
+@utility container-ag {
   margin-inline: auto;
   width: 100%;
-  max-width: 80rem;
+  max-width: 84rem;
   padding-inline: 1.25rem;
+  @media (min-width: 768px) { padding-inline: 2.5rem; }
 }
 
 @utility eyebrow {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: var(--color-teal);
+  color: var(--color-gold);
+}
+
+@utility letterbox {
+  background-image: radial-gradient(ellipse at 70% 30%, color-mix(in oklab, var(--violet) 22%, transparent), transparent 60%);
+}
+
+@utility fade-up {
+  animation: fade-up 1.1s cubic-bezier(.2,.7,.2,1) both;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
 }
