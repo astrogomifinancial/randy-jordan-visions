@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Serve homepage portraits through a picture element with desktop and mobile asset pointers so each layout uses the supplied composition.
+- Use constrained, minimum-zero grid columns for chapter and service rows so long service names cannot collide with adjacent copy.
