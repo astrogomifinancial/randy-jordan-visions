@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import hero from "@/assets/hero-randy.png.asset.json";
+import hero from "@/assets/hero-mobile-background.jpg.asset.json";
 import { PageHero, GoldButton } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 

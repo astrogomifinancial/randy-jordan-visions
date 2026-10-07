@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
-import logo from "@/assets/logo-script.png";
+import { Button } from "@/components/ui/button";
 import { socials, projectTypes } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -39,7 +39,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-ag flex h-16 items-center justify-between md:h-20">
         <Link to="/" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
-          <img src={logo} alt="Astrogomi Media Group" className="h-9 w-auto md:h-11" />
+          <span className="block text-sm font-semibold leading-snug md:text-base">Astrogomi<br /><span className="text-xs font-normal text-muted-foreground">Media Group</span></span>
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {nav.map((n) => (
@@ -51,9 +51,9 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden lg:block"><SocialIcons /></div>
-        <button className="p-2 lg:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-        </button>
+        </Button>
       </div>
       {open && (
         <div className="border-t border-border bg-background lg:hidden">
@@ -77,7 +77,7 @@ export function Footer() {
     <footer className="border-t border-border bg-charcoal">
       <div className="container-ag grid gap-10 py-16 md:grid-cols-3">
         <div>
-          <img src={logo} alt="Astrogomi Media Group" className="h-14 w-auto" loading="lazy" />
+          <p className="text-xl font-semibold">Astrogomi Media Group</p>
           <p className="mt-5 eyebrow">We create. We tell your story.</p>
         </div>
         <nav className="grid grid-cols-2 gap-3 text-sm text-muted-foreground">

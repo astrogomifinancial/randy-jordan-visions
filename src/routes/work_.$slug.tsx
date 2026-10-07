@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { PageHero, Placeholder, GoldButton } from "@/components/site/parts";
 import { projects } from "@/lib/site";
+import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/work_/$slug")({
   loader: ({ params }) => {
@@ -9,10 +10,9 @@ export const Route = createFileRoute("/work_/$slug")({
     return { project };
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: "Project not found" }, { name: "robots", content: "noindex" }] };
-    const t = `${loaderData.project.title} — Astrogomi Media Group`;
+    if (!loaderData) return meta("Project not found", "This Astrogomi Media Group project is not available.");
     const d = loaderData.project.description ?? "A project by Astrogomi Media Group.";
-    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }] };
+    return meta(loaderData.project.title, d);
   },
   notFoundComponent: () => <PageHero eyebrow="Work" title="Project not found" />,
   component: ProjectPage,

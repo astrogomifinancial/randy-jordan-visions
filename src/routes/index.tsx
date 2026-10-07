@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero from "@/assets/hero-randy.png.asset.json";
-import emblem from "@/assets/logo-emblem.png";
+import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
+import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import { GoldButton, ContactForm } from "@/components/site/parts";
 import { Feature } from "@/components/site/Feature";
 import { chapters } from "@/lib/site";
@@ -15,11 +15,18 @@ function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="letterbox relative overflow-hidden pt-24 md:pt-28">
-        <div className="container-ag grid min-h-[88vh] items-center gap-10 pb-16 lg:grid-cols-2">
-          <div className="fade-up order-2 lg:order-1">
-            <p className="eyebrow">Photography • Videography • Cinematography • Film</p>
-            <h1 className="mt-6 text-5xl md:text-7xl xl:text-8xl">
+      <section className="home-hero relative overflow-hidden">
+        <picture className="absolute inset-0">
+          <source media="(max-width: 767px)" srcSet={heroMobile.url} />
+          <img src={heroDesktop.url} alt="Randy L. Jordan of Astrogomi Media Group" fetchPriority="high" className="h-full w-full object-cover object-center" />
+        </picture>
+        <div className="container-ag home-hero-content relative z-10">
+          <div className="fade-up home-hero-copy">
+            <p className="text-sm font-semibold text-foreground">Astrogomi Media Group</p>
+            <ul className="hero-services mt-5 text-xs font-semibold text-gold" aria-label="Our services">
+              {["Photography", "Videography", "Cinematography", "Film"].map((service) => <li key={service}>{service}</li>)}
+            </ul>
+            <h1 className="mt-6 text-4xl leading-tight md:text-5xl lg:text-6xl">
               We Create.<br /><span className="text-gold">We Tell Your Story.</span>
             </h1>
             <p className="mt-8 max-w-lg text-lg text-muted-foreground">
@@ -30,17 +37,12 @@ function Home() {
               <GoldButton to="/contact" variant="ghost">Start Your Project</GoldButton>
             </div>
           </div>
-          <div className="order-1 lg:order-2">
-            <img src={hero.url} alt="Randy L. Jordan of Astrogomi Media Group on set with cinema cameras" fetchPriority="high"
-              className="aspect-square w-full object-cover shadow-[0_40px_120px_-40px_var(--violet)]" />
-          </div>
         </div>
       </section>
 
       {/* INTRO */}
       <section className="border-t border-border py-24 md:py-36">
-        <div className="container-ag grid gap-12 lg:grid-cols-2 lg:items-center">
-          <img src={emblem} alt="Astrogomi Media Group emblem" loading="lazy" className="mx-auto w-full max-w-lg" />
+        <div className="container-ag max-w-4xl">
           <div>
             <p className="eyebrow">Your Story. Our Lens.</p>
             <h2 className="mt-4 text-4xl md:text-6xl">Your Story.<br />Our Lens.</h2>
@@ -63,14 +65,14 @@ function Home() {
           <div className="mt-16 divide-y divide-border border-y border-border">
             {chapters.map((c) => (
               <Link key={c.no} to="/work" search={{ c: c.filter }}
-                className="group grid gap-4 py-10 transition-colors hover:bg-background/40 md:grid-cols-12 md:items-baseline md:px-4">
-                <span className="font-display text-gold md:col-span-1">{c.no}</span>
-                <h3 className="text-4xl transition-colors group-hover:text-gold md:col-span-4 md:text-6xl">{c.title}</h3>
-                <div className="md:col-span-5">
+                className="chapter-row group grid gap-5 py-10 transition-colors hover:bg-background/40 md:px-4">
+                <span className="font-display text-gold">{c.no}</span>
+                <h3 className="chapter-title min-w-0 text-3xl transition-colors group-hover:text-gold">{c.title}</h3>
+                <div className="min-w-0">
                   <p className="font-script text-3xl text-gold">{c.line}</p>
                   <p className="mt-3 text-sm text-muted-foreground">{c.items.join(" · ")}</p>
                 </div>
-                <span className="text-[0.68rem] font-bold uppercase tracking-[0.28em] text-foreground/70 group-hover:text-gold md:col-span-2 md:text-right">
+                <span className="chapter-cta text-xs font-bold uppercase text-foreground/70 group-hover:text-gold">
                   {c.cta} →
                 </span>
               </Link>
