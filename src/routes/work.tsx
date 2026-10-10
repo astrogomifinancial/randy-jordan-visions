@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { PageHero, Placeholder } from "@/components/site/parts";
-import { categories, categoryInfo, projects, photosForCategory } from "@/lib/site";
+import { categories, categoryInfo, projects, photosForCategory, albumPhotos, investFest } from "@/lib/site";
 import { PhotoGallery } from "@/components/site/photo-gallery";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
@@ -35,6 +35,16 @@ function Work() {
             })}
           </div>
           <div className="mt-10 grid gap-4 md:grid-cols-2">
+            {(!c || c === "Events") && (
+              <Link to="/work/invest-fest-2026" className="group relative col-span-full block overflow-hidden border border-gold/40 bg-charcoal">
+                <img src={albumPhotos(investFest.slug)[0]?.src} alt={albumPhotos(investFest.slug)[0]?.alt} loading="lazy" className="event-photo mx-auto max-h-[80vh] w-full object-contain" />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-6 md:p-10">
+                  <p className="eyebrow">Featured Album · Events</p>
+                  <h2 className="mt-2 font-[family-name:var(--font-bebas)] text-5xl font-normal tracking-[0.06em] text-gold md:text-7xl">INVEST FEST 2026</h2>
+                  <p className="mt-1 text-sm text-foreground/90">{investFest.subline}</p>
+                </div>
+              </Link>
+            )}
             <PhotoGallery photos={photos} />
             {list.map((p) => (
               <Link key={p.slug} to="/work/$slug" params={{ slug: p.slug }} className="group block">
