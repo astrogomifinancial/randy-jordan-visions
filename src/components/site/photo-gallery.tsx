@@ -23,7 +23,9 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
             <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"
               className={cn("h-auto w-full", event ? "event-photo" : "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
           </Button>
-          <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">{photo.caption}</figcaption>
+          <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">
+            {photo.embeddedTitle ? <><p className="eyebrow">{photo.category}</p><p className="mt-1">Middle Georgia</p></> : photo.caption}
+          </figcaption>
         </figure>
       ))}
       <Dialog.Root open={current !== undefined} onOpenChange={(open) => { if (!open) setIndex(null); }}>
