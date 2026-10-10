@@ -50,7 +50,7 @@ export interface BookingEmailData {
   location?: string;
   vibe?: string;
   wardrobes?: 1 | 2 | 3;
-  estimate: number | null;
+  estimate: string;
   fullName: string;
   email: string;
   phone: string;
