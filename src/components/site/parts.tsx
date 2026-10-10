@@ -1,3 +1,5 @@
+import script from "@/assets/logo-script.png.asset.json";
+import crest from "@/assets/logo-crest.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
@@ -39,7 +41,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-ag flex h-16 items-center justify-between md:h-20">
         <Link to="/" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
-          <span className="block text-sm font-semibold leading-snug md:text-base">Astrogomi<br /><span className="text-xs font-normal text-muted-foreground">Media Group</span></span>
+          <img src={script.url} alt="Astrogomi Media Group" className="h-10 w-auto md:h-14" />
         </Link>
         <nav className="hidden items-center gap-8 lg:flex">
           {nav.map((n) => (
@@ -77,7 +79,8 @@ export function Footer() {
     <footer className="border-t border-border bg-charcoal">
       <div className="container-ag grid gap-10 py-16 md:grid-cols-3">
         <div>
-          <p className="text-xl font-semibold">Astrogomi Media Group</p>
+          <Link to="/" aria-label="Astrogomi Media Group — home"><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></Link>
+          <p className="mt-5 text-sm text-muted-foreground"><a href="mailto:AstrogomiMedia@gmail.com" className="hover:text-gold">AstrogomiMedia@gmail.com</a><br /><a href="tel:+14785784072" className="hover:text-gold">478-578-4072</a></p>
           <p className="mt-5 eyebrow">We create. We tell your story.</p>
         </div>
         <nav className="grid grid-cols-2 gap-3 text-sm text-muted-foreground">
@@ -122,10 +125,15 @@ export function GoldButton({ to, children, variant = "solid" }: { to: string; ch
   );
 }
 
-export function PageHero({ eyebrow, title, sub }: { eyebrow: string; title: ReactNode; sub?: string }) {
+export function Crest({ className }: { className?: string }) {
+  return <img src={crest.url} alt="Astrogomi Media Group crest" loading="lazy" className={cn("h-auto w-40", className)} />;
+}
+
+export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title: ReactNode; sub?: string; logo?: boolean }) {
   return (
     <section className="letterbox border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
       <div className="container-ag fade-up">
+        {logo && <Crest className="mb-8 w-40 md:w-52" />}
         <p className="eyebrow">{eyebrow}</p>
         <h1 className="mt-5 max-w-4xl text-4xl md:text-7xl">{title}</h1>
         {sub && <p className="mt-6 max-w-2xl text-lg text-muted-foreground">{sub}</p>}
