@@ -14,7 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      booking_requests: {
+        Row: {
+          backup_date: string | null
+          created_at: string
+          email: string
+          email_status: string
+          estimate: string
+          full_name: string
+          id: string
+          ip: string | null
+          location: string | null
+          location_mode: string
+          notes: string | null
+          people_count: number
+          phone: string
+          preferred_date: string
+          preferred_time: string
+          service: string
+          vibe: string | null
+          wardrobes: number | null
+        }
+        Insert: {
+          backup_date?: string | null
+          created_at?: string
+          email: string
+          email_status?: string
+          estimate: string
+          full_name: string
+          id?: string
+          ip?: string | null
+          location?: string | null
+          location_mode: string
+          notes?: string | null
+          people_count: number
+          phone: string
+          preferred_date: string
+          preferred_time: string
+          service: string
+          vibe?: string | null
+          wardrobes?: number | null
+        }
+        Update: {
+          backup_date?: string | null
+          created_at?: string
+          email?: string
+          email_status?: string
+          estimate?: string
+          full_name?: string
+          id?: string
+          ip?: string | null
+          location?: string | null
+          location_mode?: string
+          notes?: string | null
+          people_count?: number
+          phone?: string
+          preferred_date?: string
+          preferred_time?: string
+          service?: string
+          vibe?: string | null
+          wardrobes?: number | null
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
