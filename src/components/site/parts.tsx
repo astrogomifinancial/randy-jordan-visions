@@ -179,11 +179,11 @@ export function ContactForm() {
   );
 }
 
-export function CategoryCard({ name, no, description, cover }: { name: string; no: string; description: string; cover?: string }) {
+export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false }: { name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean }) {
   return (
     <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
       {cover ? (
-        <img src={cover} alt={`${name} — Astrogomi Media Group`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
       ) : (
         <div className="letterbox absolute inset-0 flex items-center justify-center">
           <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>

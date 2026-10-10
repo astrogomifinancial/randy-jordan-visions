@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import { GoldButton, ContactForm, CategoryCard, NowBooking } from "@/components/site/parts";
-import { categories, categoryInfo, projects, servicesLine } from "@/lib/site";
+import { categories, categoryInfo, projects, servicesLine, portfolioPhotos } from "@/lib/site";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/")({
@@ -65,7 +65,8 @@ function Home() {
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {categories.map((c) => (
               <CategoryCard key={c} name={c} no={categoryInfo[c].no} description={categoryInfo[c].description}
-                cover={projects.find((p) => p.categories.includes(c) && p.cover)?.cover} />
+                cover={c === "Nature" ? portfolioPhotos[0]?.src : projects.find((p) => p.categories.includes(c) && p.cover)?.cover}
+                coverAlt={c === "Nature" ? portfolioPhotos[0]?.alt : undefined} preserveAspectRatio={c === "Nature"} />
             ))}
           </div>
           <div className="mt-10"><NowBooking /></div>
