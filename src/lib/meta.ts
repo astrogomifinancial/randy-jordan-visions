@@ -1,5 +1,5 @@
 export function meta(title: string, description: string) {
-  const t = `${title} — Astrogomi Media Group`;
+  const t = `${title} | Astrogomi Media Group`;
   return {
     meta: [
       { title: t },

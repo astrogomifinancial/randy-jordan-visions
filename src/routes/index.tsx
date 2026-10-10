@@ -1,3 +1,4 @@
+import crest from "@/assets/logo-crest.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
@@ -22,7 +23,7 @@ function Home() {
         </picture>
         <div className="container-ag home-hero-content relative z-10">
           <div className="fade-up home-hero-copy">
-            <p className="text-sm font-semibold text-foreground">Astrogomi Media Group</p>
+            <img src={crest.url} alt="Astrogomi Media Group crest" className="h-auto w-44 md:w-56" />
             <ul className="hero-services mt-5 text-xs font-semibold text-gold" aria-label="Our services">
               {["Photography", "Videography", "Cinematography", "Film"].map((service) => <li key={service}>{service}</li>)}
             </ul>
