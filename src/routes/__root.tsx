@@ -80,7 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Astrogomi Media Group | Photography & Videography" },
-      { name: "description", content: "Visual storytelling and media production: photography, videography, cinematography, and film. We come to you." },
+      { name: "description", content: "Cinematic photography and videography for events, worship, portraits, and nature, serving Middle Georgia and beyond." },
       { name: "author", content: "Astrogomi Media Group" },
       { property: "og:title", content: "Astrogomi Media Group | Photography & Videography" },
       { property: "og:description", content: "We create. We tell your story." },

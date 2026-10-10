@@ -1,14 +1,21 @@
 // Central content for Astrogomi Media Group.
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
 
-export type Category =
-  | "Photography" | "Videography" | "Cinematography" | "Film" | "Weddings"
-  | "Families" | "Nature" | "Real Estate" | "Automotive" | "Business";
+export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
-export const categories: Category[] = [
-  "Photography", "Videography", "Cinematography", "Film", "Weddings",
-  "Families", "Nature", "Real Estate", "Automotive", "Business",
-];
+export const categories: Category[] = ["Events", "Worship", "Portraits", "Nature"];
+
+export const categoryInfo: Record<Category, { no: string; description: string }> = {
+  Events: { no: "01", description: "Coverage of gatherings and celebrations that tells the whole story." },
+  Worship: { no: "02", description: "Capturing worship, sermons, and church moments with reverence and a cinematic eye." },
+  Portraits: { no: "03", description: "Everyday people, extraordinary frames. Cinematic portraits in real locations." },
+  Nature: { no: "04", description: "The landscapes and light of Middle Georgia, framed with intention." },
+};
+
+export const servicesLine =
+  "Cinematic photography and videography for events, worship, portraits, and nature, serving Middle Georgia and beyond.";
+
+export const nowBooking = ["Weddings", "Family sessions", "Real estate"];
 
 export type Project = {
   slug: string;
@@ -29,28 +36,8 @@ export type Project = {
 // No projects yet — add real work here. Empty list shows labeled placeholders.
 export const projects: Project[] = [];
 
-export const chapters = [
-  {
-    no: "01", title: "Photography", line: "Capture the moment.", cta: "View Photography", filter: "Photography",
-    items: ["Portraits", "Families", "Nature", "Events", "Weddings", "Businesses", "Real Estate", "Automotive", "Lifestyle", "Branding"],
-  },
-  {
-    no: "02", title: "Videography", line: "Bring the moment to life.", cta: "Watch Our Videos", filter: "Videography",
-    items: ["Events", "Weddings", "Businesses", "Promotional Content", "Social Media", "Interviews", "Real Estate", "Churches / Ministry", "Automotive"],
-  },
-  {
-    no: "03", title: "Cinematography", line: "Make it feel like a movie.", cta: "Enter the Cinematic World", filter: "Cinematography",
-    items: ["Cinematic portraits", "Music videos", "Commercials", "Narrative productions", "Creative projects", "Short films", "Film projects"],
-  },
-  {
-    no: "04", title: "Film", line: "Have a story? Let's shoot it.", cta: "Let's Make a Film", filter: "Film",
-    items: ["Short films", "Narrative films", "Film scenes", "Trailers", "Music videos", "Creative productions", "Commercial films", "Behind-the-scenes content"],
-  },
-] as const;
-
 export const projectTypes = [
-  "Photography", "Family", "Wedding", "Event", "Videography", "Cinematography", "Film",
-  "Music Video", "Real Estate", "Automotive", "Business", "Church / Ministry", "Commercial", "Other",
+  "Event", "Worship / Church", "Portrait", "Nature", "Wedding", "Family Session", "Real Estate", "Other",
 ];
 
 // Placeholder links — replace "#" with real profile URLs.
