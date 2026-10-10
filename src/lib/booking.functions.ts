@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestIP } from "@tanstack/react-start/server";
 import { z } from "zod";
 import { estimate } from "./booking-pricing";
+import { sendBookingEmails } from "./booking-email";
 
 const schema = z.object({
   service: z.enum(["Photography", "Film", "Session"]),
