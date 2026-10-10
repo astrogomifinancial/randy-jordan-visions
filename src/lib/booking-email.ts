@@ -58,7 +58,6 @@ export interface BookingEmailData {
   notes?: string;
 }
 
-const money = (n: number | null) => (n == null ? "Custom quote" : `$${n}`);
 
 export async function sendBookingEmails(d: BookingEmailData) {
   const locationLine =
@@ -75,7 +74,7 @@ export async function sendBookingEmails(d: BookingEmailData) {
     `Backup date: ${d.backupDate || "—"}`,
     locationLine,
     d.service === "Session" ? `Wardrobes: ${d.wardrobes}` : null,
-    `Estimated starting price: ${money(d.estimate)}`,
+    `Estimated starting price: ${d.estimate}`,
     ``,
     `Name: ${d.fullName}`,
     `Email: ${d.email}`,
@@ -102,7 +101,7 @@ export async function sendBookingEmails(d: BookingEmailData) {
     d.backupDate ? `Backup date: ${d.backupDate}` : null,
     locationLine,
     d.service === "Session" ? `Wardrobes: ${d.wardrobes}` : null,
-    `Estimated starting price: ${money(d.estimate)} (estimate only — final quote confirmed by Randy)`,
+    `Estimated starting price: ${d.estimate} (estimate only — final quote confirmed by Randy)`,
     ``,
     `Talk soon,`,
     `Randy L. Jordan`,
