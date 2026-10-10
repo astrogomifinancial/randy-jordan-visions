@@ -61,7 +61,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     src: sunrise.url,
     category: "Nature",
     alt: "Golden sunrise behind silhouetted trees and a tall field light beneath sweeping blue-gray clouds in Middle Georgia",
-    caption: "Nature | Middle Georgia",
+    caption: "The Sun's Signiture",
     width: 1920,
     height: 1280,
   },
