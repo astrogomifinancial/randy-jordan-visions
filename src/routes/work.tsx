@@ -1,19 +1,19 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { PageHero, Placeholder } from "@/components/site/parts";
-import { categories, projects } from "@/lib/site";
+import { categories, categoryInfo, projects } from "@/lib/site";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work")({
-  validateSearch: z.object({ c: z.string().optional() }),
-  head: () => meta("Cinematic Portfolio", "Photography, videography, cinematography and film work by Astrogomi Media Group."),
+  validateSearch: z.object({ c: z.enum(["Events", "Worship", "Portraits", "Nature"]).optional().catch(undefined) }),
+  head: () => meta("Cinematic Portfolio", "Events, worship, portraits and nature — cinematic work by Astrogomi Media Group in Middle Georgia."),
   component: Work,
 });
 
 function Work() {
   const { c } = Route.useSearch();
-  const list = c ? projects.filter((p) => p.categories.includes(c as never)) : projects;
+  const list = c ? projects.filter((p) => p.categories.includes(c)) : projects;
   const tabs = ["All", ...categories];
   return (
     <>
@@ -41,8 +41,13 @@ function Work() {
                 <p className="text-sm text-muted-foreground">{p.categories.join(" · ")}</p>
               </Link>
             ))}
-            {list.length === 0 &&
-              [1, 2, 3, 4].map((n) => <Placeholder key={n} label={`${c ?? "Project"} — coming soon`} className="aspect-[16/10]" />)}
+            {list.length === 0 && (
+              <div className="letterbox col-span-full flex flex-col items-center justify-center border border-border px-6 py-24 text-center">
+                <p className="eyebrow">Coming soon</p>
+                <h2 className="mt-4 text-3xl md:text-4xl">{c ?? "New work"} is on the way.</h2>
+                {c && <p className="mt-4 max-w-md text-muted-foreground">{categoryInfo[c].description}</p>}
+              </div>
+            )}
           </div>
         </div>
       </section>
