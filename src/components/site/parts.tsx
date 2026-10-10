@@ -39,11 +39,11 @@ export function Header() {
   const [open, setOpen] = useState(false);
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
-      <div className="container-ag flex h-16 items-center justify-between md:h-20">
-        <Link to="/" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
-          <img src={script.url} alt="Astrogomi Media Group" className="h-10 w-auto md:h-14" />
+      <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
+        <Link to="/" className="min-w-0 shrink-0" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
+          <img src={script.url} alt="Astrogomi Media Group" className="h-[54px] w-auto md:h-[76px]" />
         </Link>
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
