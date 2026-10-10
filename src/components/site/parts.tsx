@@ -110,9 +110,9 @@ export function Placeholder({ label, className }: { label: string; className?: s
   );
 }
 
-export function GoldButton({ to, children, variant = "solid" }: { to: string; children: ReactNode; variant?: "solid" | "ghost" }) {
+export function GoldButton({ to, children, variant = "solid", search }: { to: string; children: ReactNode; variant?: "solid" | "ghost"; search?: Record<string, string> }) {
   return (
-    <Link to={to}
+    <Link to={to} search={search as never}
       className={cn(
         "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-all",
         variant === "solid"
