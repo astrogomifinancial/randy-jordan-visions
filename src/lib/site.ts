@@ -1,5 +1,7 @@
 // Central content for Astrogomi Media Group.
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
+import sunset from "@/assets/nature-sunset-middle-georgia-01.jpg.asset.json";
+import sunrise from "@/assets/nature-sunrise-middle-georgia-02.jpg.asset.json";
 
 export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
@@ -35,6 +37,39 @@ export type Project = {
 
 // No projects yet — add real work here. Empty list shows labeled placeholders.
 export const projects: Project[] = [];
+
+export type PortfolioPhoto = {
+  src: string;
+  category: Category;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+};
+
+// Cover order is intentional. Individual photographs do not invent project records.
+export const portfolioPhotos: PortfolioPhoto[] = [
+  {
+    src: sunset.url,
+    category: "Nature",
+    alt: "Golden sunset reflecting across a lake beneath orange clouds and a silhouetted tree-lined horizon in Middle Georgia",
+    caption: "Nature | Middle Georgia",
+    width: 1920,
+    height: 1079,
+  },
+  {
+    src: sunrise.url,
+    category: "Nature",
+    alt: "Golden sunrise behind silhouetted trees and a tall field light beneath sweeping blue-gray clouds in Middle Georgia",
+    caption: "Nature | Middle Georgia",
+    width: 1920,
+    height: 1280,
+  },
+];
+
+export function photosForCategory(category?: Category) {
+  return category ? portfolioPhotos.filter((photo) => photo.category === category) : portfolioPhotos;
+}
 
 export const projectTypes = [
   "Event", "Worship / Church", "Portrait", "Nature", "Wedding", "Family Session", "Real Estate", "Other",
