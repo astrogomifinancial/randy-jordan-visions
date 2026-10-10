@@ -40,7 +40,7 @@ export const submitBooking = createServerFn({ method: "POST" })
     }
 
     const est = estimate(data.service, data.wardrobes);
-    const { error } = await supabaseAdmin.from("booking_requests").insert({
+    const { data: row, error } = await supabaseAdmin.from("booking_requests").insert({
       service: data.service,
       preferred_date: data.preferredDate,
       preferred_time: data.preferredTime,
