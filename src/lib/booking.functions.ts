@@ -56,7 +56,7 @@ export const submitBooking = createServerFn({ method: "POST" })
       people_count: data.peopleCount,
       notes: data.notes || null,
       ip,
-    });
+    }).select("id").single();
     if (error) {
       console.error(error);
       throw new Error("We couldn't save your request. Please call 478-578-4072.");
