@@ -16,11 +16,11 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
   return (
     <>
       {photos.map((photo, photoIndex) => (
-        <figure key={photo.src} className="min-w-0">
+        <figure key={photo.src} className="flex min-w-0 flex-col">
           <Button variant="ghost" className="group block h-auto w-full overflow-hidden rounded-none p-0 hover:bg-transparent" aria-label={`View ${photo.alt}`} onClick={() => setIndex(photoIndex)}>
             <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-auto w-full transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none" />
           </Button>
-          <figcaption className="mt-4 text-sm text-muted-foreground">{photo.caption}</figcaption>
+          <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">{photo.caption}</figcaption>
         </figure>
       ))}
       <Dialog.Root open={current !== undefined} onOpenChange={(open) => { if (!open) setIndex(null); }}>
