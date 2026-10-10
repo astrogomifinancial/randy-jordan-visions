@@ -24,7 +24,7 @@ const schema = z.object({
 export type BookingInput = z.infer<typeof schema>;
 
 export const submitBooking = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => schema.parse(d))
+  .validator((d: unknown) => schema.parse(d))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
     if (data.service === "Session" && !data.wardrobes) throw new Error("Please choose a wardrobe option.");
@@ -39,6 +39,7 @@ export const submitBooking = createServerFn({ method: "POST" })
       if ((count ?? 0) >= 3) throw new Error("Too many requests. Please try again in a few minutes.");
     }
 
+    const est = estimate(data.service, data.wardrobes);
     const { error } = await supabaseAdmin.from("booking_requests").insert({
       service: data.service,
       preferred_date: data.preferredDate,
@@ -48,7 +49,7 @@ export const submitBooking = createServerFn({ method: "POST" })
       location: data.locationMode === "address" ? data.location : null,
       vibe: data.locationMode === "help" ? data.vibe ?? "Surprise me" : null,
       wardrobes: data.service === "Session" ? data.wardrobes : null,
-      estimate: estimate(data.service, data.wardrobes),
+      estimate: est,
       full_name: data.fullName,
       email: data.email,
       phone: data.phone,
@@ -60,6 +61,33 @@ export const submitBooking = createServerFn({ method: "POST" })
       console.error(error);
       throw new Error("We couldn't save your request. Please call 478-578-4072.");
     }
-    // Emails to Randy and the client are sent here once the sender domain is set up.
+
+    let emailStatus = "sent";
+    try {
+      await sendBookingEmails({
+        service: data.service,
+        preferredDate: data.preferredDate,
+        preferredTime: data.preferredTime,
+        backupDate: data.backupDate || undefined,
+        locationMode: data.locationMode,
+        location: data.locationMode === "address" ? data.location : undefined,
+        vibe: data.locationMode === "help" ? data.vibe ?? "Surprise me" : undefined,
+        wardrobes: data.service === "Session" ? data.wardrobes : undefined,
+        estimate: est,
+        fullName: data.fullName,
+        email: data.email,
+        phone: data.phone,
+        peopleCount: data.peopleCount,
+        notes: data.notes || undefined,
+      });
+    } catch (e) {
+      // The request is saved; never fail the booking because an email didn't go out.
+      emailStatus = "failed";
+      console.error("Booking emails failed:", e);
+    }
+    await supabaseAdmin.from("booking_requests")
+      .update({ email_status: emailStatus })
+      .eq("ip", ip).eq("email", data.email).eq("preferred_date", data.preferredDate)
+      .order("created_at", { ascending: false }).limit(1);
     return { ok: true };
   });
