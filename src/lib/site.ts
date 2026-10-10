@@ -2,6 +2,12 @@
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
 import sunset from "@/assets/nature-sunset-middle-georgia-01.jpg.asset.json";
 import sunrise from "@/assets/nature-sunrise-middle-georgia-02.jpg.asset.json";
+import if1 from "@/assets/invest-fest-2026-01.jpg.asset.json";
+import if2 from "@/assets/invest-fest-2026-02.jpg.asset.json";
+import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
+import if4 from "@/assets/invest-fest-2026-04.jpg.asset.json";
+import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
+import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
 
 export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
@@ -45,10 +51,25 @@ export type PortfolioPhoto = {
   caption: string;
   width: number;
   height: number;
+  album?: string;
+  wide?: boolean; // spans two columns in album layouts
 };
+
+export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026", subline: "Event Coverage by Astrogomi Media Group" };
+
+const ifCaption = "Invest Fest 2026";
+const ifPhotos: PortfolioPhoto[] = [
+  { src: if1.url, width: 1920, height: 1694, wide: true, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple Invest Fest backdrop" },
+  { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
+  { src: if2.url, width: 1867, height: 1920, alt: "Four men in black Fourva Tech shirts and a white shirt posing with crossed arms before the colorful Invest Fest skyline backdrop" },
+  { src: if4.url, width: 1920, height: 1697, wide: true, alt: "Black and white portrait of four men standing side by side in front of the Invest Fest sign" },
+  { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
+  { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
+].map((p) => ({ ...p, category: "Events" as const, caption: ifCaption, album: investFest.slug }));
 
 // Cover order is intentional. Individual photographs do not invent project records.
 export const portfolioPhotos: PortfolioPhoto[] = [
+  ...ifPhotos,
   {
     src: sunset.url,
     category: "Nature",
@@ -69,6 +90,10 @@ export const portfolioPhotos: PortfolioPhoto[] = [
 
 export function photosForCategory(category?: Category) {
   return category ? portfolioPhotos.filter((photo) => photo.category === category) : portfolioPhotos;
+}
+
+export function albumPhotos(slug: string) {
+  return portfolioPhotos.filter((photo) => photo.album === slug);
 }
 
 export const projectTypes = [

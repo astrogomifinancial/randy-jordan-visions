@@ -16,6 +16,7 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BookRouteImport } from './routes/book'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkInvestFest2026RouteImport } from './routes/work_.invest-fest-2026'
 import { Route as WorkSlugRouteImport } from './routes/work_.$slug'
 
 const WorkRoute = WorkRouteImport.update({
@@ -53,6 +54,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkInvestFest2026Route = WorkInvestFest2026RouteImport.update({
+  id: '/work_/invest-fest-2026',
+  path: '/work/invest-fest-2026',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WorkSlugRoute = WorkSlugRouteImport.update({
   id: '/work_/$slug',
   path: '/work/$slug',
@@ -68,6 +74,7 @@ export interface FileRoutesByFullPath {
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/invest-fest-2026': typeof WorkInvestFest2026Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -78,6 +85,7 @@ export interface FileRoutesByTo {
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
   '/work/$slug': typeof WorkSlugRoute
+  '/work/invest-fest-2026': typeof WorkInvestFest2026Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -89,6 +97,7 @@ export interface FileRoutesById {
   '/services': typeof ServicesRoute
   '/work': typeof WorkRoute
   '/work_/$slug': typeof WorkSlugRoute
+  '/work_/invest-fest-2026': typeof WorkInvestFest2026Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -101,6 +110,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/work'
     | '/work/$slug'
+    | '/work/invest-fest-2026'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -111,6 +121,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/work'
     | '/work/$slug'
+    | '/work/invest-fest-2026'
   id:
     | '__root__'
     | '/'
@@ -121,6 +132,7 @@ export interface FileRouteTypes {
     | '/services'
     | '/work'
     | '/work_/$slug'
+    | '/work_/invest-fest-2026'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -132,6 +144,7 @@ export interface RootRouteChildren {
   ServicesRoute: typeof ServicesRoute
   WorkRoute: typeof WorkRoute
   WorkSlugRoute: typeof WorkSlugRoute
+  WorkInvestFest2026Route: typeof WorkInvestFest2026Route
 }
 
 declare module '@tanstack/react-router' {
@@ -185,6 +198,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work_/invest-fest-2026': {
+      id: '/work_/invest-fest-2026'
+      path: '/work/invest-fest-2026'
+      fullPath: '/work/invest-fest-2026'
+      preLoaderRoute: typeof WorkInvestFest2026RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/work_/$slug': {
       id: '/work_/$slug'
       path: '/work/$slug'
@@ -204,6 +224,7 @@ const rootRouteChildren: RootRouteChildren = {
   ServicesRoute: ServicesRoute,
   WorkRoute: WorkRoute,
   WorkSlugRoute: WorkSlugRoute,
+  WorkInvestFest2026Route: WorkInvestFest2026Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

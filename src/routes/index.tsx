@@ -3,7 +3,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import { GoldButton, ContactForm, CategoryCard, NowBooking } from "@/components/site/parts";
-import { categories, categoryInfo, projects, servicesLine, portfolioPhotos } from "@/lib/site";
+import { categories, categoryInfo, projects, servicesLine, photosForCategory } from "@/lib/site";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/")({
@@ -63,11 +63,14 @@ function Home() {
           <p className="eyebrow">Our Work</p>
           <h2 className="mt-4 text-4xl md:text-6xl">Four focuses. One story.</h2>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
-            {categories.map((c) => (
-              <CategoryCard key={c} name={c} no={categoryInfo[c].no} description={categoryInfo[c].description}
-                cover={c === "Nature" ? portfolioPhotos[0]?.src : projects.find((p) => p.categories.includes(c) && p.cover)?.cover}
-                coverAlt={c === "Nature" ? portfolioPhotos[0]?.alt : undefined} preserveAspectRatio={c === "Nature"} />
-            ))}
+            {categories.map((c) => {
+              const photo = photosForCategory(c)[0];
+              return (
+                <CategoryCard key={c} name={c} no={categoryInfo[c].no} description={categoryInfo[c].description}
+                  cover={photo?.src ?? projects.find((p) => p.categories.includes(c) && p.cover)?.cover}
+                  coverAlt={photo?.alt} preserveAspectRatio={!!photo} />
+              );
+            })}
           </div>
           <div className="mt-10"><NowBooking /></div>
         </div>
