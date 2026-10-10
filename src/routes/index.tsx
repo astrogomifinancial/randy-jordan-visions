@@ -34,7 +34,7 @@ function Home() {
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <GoldButton to="/work">Explore Our Work</GoldButton>
-              <GoldButton to="/contact" variant="ghost">Start Your Project</GoldButton>
+              <GoldButton to="/book" variant="ghost">Book a Shoot</GoldButton>
             </div>
           </div>
         </div>

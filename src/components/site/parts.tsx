@@ -13,6 +13,7 @@ const nav = [
   { to: "/services", label: "Services" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
+  { to: "/book", label: "Book a Shoot" },
 ] as const;
 
 const icons: Record<string, typeof Instagram> = {
@@ -204,7 +205,7 @@ export function NowBooking() {
         <p className="eyebrow">Now Booking</p>
         <p className="mt-2 text-foreground/90">Weddings · Family sessions · Real estate</p>
       </div>
-      <GoldButton to="/contact">Book Now</GoldButton>
+      <GoldButton to="/book">Book Now</GoldButton>
     </div>
   );
 }
