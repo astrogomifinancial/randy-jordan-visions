@@ -13,3 +13,4 @@
 - Use constrained, minimum-zero grid columns for chapter and service rows so long service names cannot collide with adjacent copy.
 - Store standalone portfolio photos separately from projects and render them through PhotoGallery so real images can appear in category filters without fabricating case studies; the first photo is the category cover.
 - Build each gallery figure as a flex column with its caption pinned to the bottom (mt-auto) so captions in a row share one baseline even when photos have different heights.
+- Mark photographs with embedded titles in portfolio data so cover and gallery labels render below the uncropped image while the lightbox retains its full caption; this prevents labels colliding with supplied artwork.

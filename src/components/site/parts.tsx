@@ -179,7 +179,18 @@ export function ContactForm() {
   );
 }
 
-export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false }: { name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean }) {
+export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false }: { name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
+  if (cover && embeddedTitle) {
+    return (
+      <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
+        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" className="h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
+        <div className="p-6 md:p-8">
+          <h3 className="eyebrow">{name}</h3>
+          <p className="mt-2 text-sm text-muted-foreground">Middle Georgia</p>
+        </div>
+      </Link>
+    );
+  }
   return (
     <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
       {cover ? (

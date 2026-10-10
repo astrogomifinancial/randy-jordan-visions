@@ -16,7 +16,13 @@ describe("Portfolio placement", () => {
     expect(photosForCategory(category)).toHaveLength(0);
   });
   it("keeps the lake sunset first as the Nature cover", () => {
-    expect(photosForCategory("Nature")[0]?.src).toContain("nature-sunset-middle-georgia-01.jpg");
+    expect(photosForCategory("Nature")[0]?.src).toContain("nature-the-golden-hour-middle-georgia.png");
+  });
+  it("keeps the tree-line sunset second", () => {
+    expect(photosForCategory("Nature")[1]?.src).toContain("nature-the-suns-signature-middle-georgia.png");
+  });
+  it("retains each supplied Nature photo's original dimensions", () => {
+    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280]]);
   });
   it("uses the group photo as the Events cover", () => {
     expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-01.jpg");

@@ -1,7 +1,7 @@
 // Central content for Astrogomi Media Group.
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
-import sunset from "@/assets/nature-sunset-middle-georgia-01.jpg.asset.json";
-import sunrise from "@/assets/nature-sunrise-middle-georgia-02.jpg.asset.json";
+import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
+import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
 import if1 from "@/assets/invest-fest-2026-01.jpg.asset.json";
 import if2 from "@/assets/invest-fest-2026-02.jpg.asset.json";
 import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
@@ -51,6 +51,7 @@ export type PortfolioPhoto = {
   caption: string;
   width: number;
   height: number;
+  embeddedTitle?: boolean;
   album?: string;
   wide?: boolean; // spans two columns in album layouts
 };
@@ -73,16 +74,18 @@ export const portfolioPhotos: PortfolioPhoto[] = [
   {
     src: sunset.url,
     category: "Nature",
-    alt: "Golden sunset reflecting across a lake beneath orange clouds and a silhouetted tree-lined horizon in Middle Georgia",
-    caption: "Golden Hour Mirror",
+    alt: "Orange sunset reflecting on a calm lake in Middle Georgia",
+    caption: "The Golden Hour | Nature | Middle Georgia",
+    embeddedTitle: true,
     width: 1920,
     height: 1079,
   },
   {
     src: sunrise.url,
     category: "Nature",
-    alt: "Golden sunrise behind silhouetted trees and a tall field light beneath sweeping blue-gray clouds in Middle Georgia",
-    caption: "The Sun's Signiture",
+    alt: "Golden sunset behind a silhouetted tree line and a tall light pole under streaking clouds in Middle Georgia",
+    caption: "The Sun's Signature | Nature | Middle Georgia",
+    embeddedTitle: true,
     width: 1920,
     height: 1280,
   },
