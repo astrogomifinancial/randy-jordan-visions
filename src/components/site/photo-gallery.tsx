@@ -4,11 +4,13 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Crest } from "@/components/site/parts";
 import type { PortfolioPhoto } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
-export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
+export function PhotoGallery({ photos, variant = "default" }: { photos: PortfolioPhoto[]; variant?: "default" | "event" }) {
   const [index, setIndex] = useState<number | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const current = index === null ? undefined : photos[index];
+  const event = variant === "event";
   const move = (direction: number) => {
     setIndex((value) => value === null ? null : (value + direction + photos.length) % photos.length);
   };
@@ -16,9 +18,10 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
   return (
     <>
       {photos.map((photo, photoIndex) => (
-        <figure key={photo.src} className="flex min-w-0 flex-col">
-          <Button variant="ghost" className="group block h-auto w-full overflow-hidden rounded-none p-0 hover:bg-transparent" aria-label={`View ${photo.alt}`} onClick={() => setIndex(photoIndex)}>
-            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" className="h-auto w-full transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none" />
+        <figure key={photo.src} className={cn("flex min-w-0 flex-col", event && photo.wide && "md:col-span-2")}>
+          <Button variant="ghost" className={cn("group block h-auto w-full rounded-none p-0 hover:bg-transparent", event ? "overflow-visible" : "overflow-hidden")} aria-label={`View ${photo.alt}`} onClick={() => setIndex(photoIndex)}>
+            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"
+              className={cn("h-auto w-full", event ? "event-photo" : "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
           </Button>
           <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">{photo.caption}</figcaption>
         </figure>
@@ -29,23 +32,23 @@ export function PhotoGallery({ photos }: { photos: PortfolioPhoto[] }) {
           <Dialog.Content
             className="fixed inset-0 z-[60] flex h-dvh flex-col bg-background p-4 outline-none md:p-6"
             aria-describedby={undefined}
-            onKeyDown={(event) => {
-              if (event.key === "ArrowLeft") { event.preventDefault(); move(-1); }
-              if (event.key === "ArrowRight") { event.preventDefault(); move(1); }
+            onKeyDown={(e) => {
+              if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
+              if (e.key === "ArrowRight") { e.preventDefault(); move(1); }
             }}
           >
-            <Dialog.Title className="sr-only">Nature photo viewer</Dialog.Title>
+            <Dialog.Title className="sr-only">Photo viewer</Dialog.Title>
             <div className="flex shrink-0 items-center justify-between gap-4">
               <p aria-live="polite" className="text-sm text-muted-foreground">{index === null ? 0 : index + 1} / {photos.length}</p>
               <Dialog.Close asChild><Button variant="ghost" size="icon" className="h-12 w-12" aria-label="Close photo viewer" title="Close"><X /></Button></Dialog.Close>
             </div>
             <div className="relative flex min-h-0 flex-1 items-center justify-center"
-              onTouchStart={(event) => {
-                const touch = event.touches[0];
+              onTouchStart={(e) => {
+                const touch = e.touches[0];
                 touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
               }}
-              onTouchEnd={(event) => {
-                const touch = event.changedTouches[0];
+              onTouchEnd={(e) => {
+                const touch = e.changedTouches[0];
                 const start = touchStart.current;
                 touchStart.current = null;
                 if (!touch || !start) return;
