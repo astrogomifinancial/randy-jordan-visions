@@ -177,3 +177,34 @@ export function ContactForm() {
     </form>
   );
 }
+
+export function CategoryCard({ name, no, description, cover }: { name: string; no: string; description: string; cover?: string }) {
+  return (
+    <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
+      {cover ? (
+        <img src={cover} alt={`${name} — Astrogomi Media Group`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+      ) : (
+        <div className="letterbox absolute inset-0 flex items-center justify-center">
+          <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>
+        </div>
+      )}
+      <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-6 md:p-8">
+        <span className="font-display text-sm text-gold">{no}</span>
+        <h3 className="mt-1 text-3xl transition-colors group-hover:text-gold md:text-4xl">{name}</h3>
+        <p className="mt-2 max-w-md text-sm text-muted-foreground">{description}</p>
+      </div>
+    </Link>
+  );
+}
+
+export function NowBooking() {
+  return (
+    <div className="flex flex-col gap-5 border border-gold/40 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
+      <div className="min-w-0">
+        <p className="eyebrow">Now Booking</p>
+        <p className="mt-2 text-foreground/90">Weddings · Family sessions · Real estate</p>
+      </div>
+      <GoldButton to="/contact">Book Now</GoldButton>
+    </div>
+  );
+}
