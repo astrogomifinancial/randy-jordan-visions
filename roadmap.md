@@ -1,0 +1,2 @@
+- [ ] Add both supplied Nature photos and lake-sunset cover without altering other categories.
+- [ ] Verify gallery, full-screen navigation, and mobile swipe at mobile, tablet, and desktop sizes.
