@@ -85,9 +85,8 @@ export const submitBooking = createServerFn({ method: "POST" })
       emailStatus = "failed";
       console.error("Booking emails failed:", e);
     }
-    await supabaseAdmin.from("booking_requests")
-      .update({ email_status: emailStatus })
-      .eq("ip", ip).eq("email", data.email).eq("preferred_date", data.preferredDate)
-      .order("created_at", { ascending: false }).limit(1);
+    if (row?.id) {
+      await supabaseAdmin.from("booking_requests").update({ email_status: emailStatus }).eq("id", row.id);
+    }
     return { ok: true };
   });
