@@ -53,7 +53,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     src: sunset.url,
     category: "Nature",
     alt: "Golden sunset reflecting across a lake beneath orange clouds and a silhouetted tree-lined horizon in Middle Georgia",
-    caption: "Nature | Middle Georgia",
+    caption: "Golden Hour Mirror",
     width: 1920,
     height: 1079,
   },
