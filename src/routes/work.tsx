@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { PageHero, Placeholder } from "@/components/site/parts";
-import { categories, categoryInfo, projects, photosForCategory, albumPhotos, investFest, shootAlbums } from "@/lib/site";
+import { categories, categoryInfo, projects, photosForCategory, albumPhotos, investFest } from "@/lib/site";
 import { PhotoGallery } from "@/components/site/photo-gallery";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
@@ -45,20 +45,7 @@ function Work() {
                 </div>
               </Link>
             )}
-            {(!c || c === "Events") && shootAlbums.map((a) => {
-              const cover = albumPhotos(a.slug)[0];
-              return (
-                <Link key={a.slug} to="/work/album/$slug" params={{ slug: a.slug }} className="group flex min-w-0 flex-col border border-gold/40 bg-charcoal">
-                  <img src={cover?.src} alt={cover?.alt} width={cover?.width} height={cover?.height} loading="lazy" className="event-photo h-auto w-full" />
-                  <div className="mt-auto p-5">
-                    <p className="eyebrow">Events</p>
-                    <h2 className="mt-1 font-[family-name:var(--font-bebas)] text-4xl font-normal tracking-[0.06em] text-gold">{a.title.toUpperCase()}</h2>
-                    <p className="text-sm text-muted-foreground">Event coverage by Astrogomi Media Group</p>
-                  </div>
-                </Link>
-              );
-            })}
-            <PhotoGallery photos={photos.filter((p) => !shootAlbums.some((a) => a.slug === p.album))} />
+            <PhotoGallery photos={photos} />
             {list.map((p) => (
               <Link key={p.slug} to="/work/$slug" params={{ slug: p.slug }} className="group block">
                 {p.cover ? <img src={p.cover} alt={p.title} loading="lazy" className="aspect-[16/10] w-full object-cover" />

@@ -60,32 +60,20 @@ export type PortfolioPhoto = {
 export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026", subline: "Event Coverage by Astrogomi Media Group" };
 
 const ifCaption = "Invest Fest 2026";
+// All business-event shoots (Team BBE Atlanta, Next Level Motivation, …) are part of Invest Fest 2026.
 const ifPhotos: PortfolioPhoto[] = [
   { src: if2.url, width: 1867, height: 1920, alt: "Four men in black Fourva Tech shirts and a white shirt posing with crossed arms before the colorful Invest Fest skyline backdrop" },
   { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
   { src: if4.url, width: 1920, height: 1697, wide: true, alt: "Black and white portrait of four men standing side by side in front of the Invest Fest sign" },
   { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
+  { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
+  { src: bbe1.url, width: 1920, height: 1694, wide: true, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
 ].map((p) => ({ ...p, category: "Events" as const, caption: ifCaption, album: investFest.slug }));
-
-export type ShootAlbum = { slug: string; title: string; intro: string };
-// Newest first. Invest Fest 2026 stays featured separately.
-export const shootAlbums: ShootAlbum[] = [
-  { slug: "next-level-motivation", title: "Next Level Motivation", intro: "Event coverage by Astrogomi Media Group." },
-  { slug: "team-bbe-atlanta", title: "Team BBE Atlanta", intro: "Event coverage by Astrogomi Media Group." },
-];
-
-const shootPhotos: PortfolioPhoto[] = [
-  { src: nlm1.url, width: 1531, height: 1920, album: "next-level-motivation", caption: "Next Level Motivation",
-    alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
-  { src: bbe1.url, width: 1920, height: 1694, album: "team-bbe-atlanta", caption: "Team BBE Atlanta",
-    alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
-].map((p) => ({ ...p, category: "Events" as const }));
 
 // Cover order is intentional. Individual photographs do not invent project records.
 export const portfolioPhotos: PortfolioPhoto[] = [
   ...ifPhotos,
-  ...shootPhotos,
   {
     src: sunset.url,
     category: "Nature",
