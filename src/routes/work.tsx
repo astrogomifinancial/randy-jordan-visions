@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { z } from "zod";
 import { PageHero, Placeholder } from "@/components/site/parts";
-import { categories, categoryInfo, projects, photosForCategory, albumPhotos, investFest, shootAlbums } from "@/lib/site";
+import { categories, categoryInfo, projects, photosForCategory, albumPhotos, investFest } from "@/lib/site";
 import { PhotoGallery } from "@/components/site/photo-gallery";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
