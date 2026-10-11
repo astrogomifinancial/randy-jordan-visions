@@ -1,5 +1,6 @@
 import crest from "@/assets/logo-crest.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import { GoldButton, ContactForm, CategoryCard, NowBooking } from "@/components/site/parts";
@@ -11,21 +12,44 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
+function useHeroParallax() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const h = el.parentElement?.offsetHeight ?? 800;
+      const y = Math.min(window.scrollY, h);
+      const mobile = window.innerWidth < 768;
+      const p = y / h;
+      el.style.transform = `translate3d(0, ${y * (mobile ? 0.15 : 0.35)}px, 0) scale(${1 + p * (mobile ? 0.04 : 0.08)})`;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
+  }, []);
+  return ref;
+}
+
 function Home() {
+  const parallax = useHeroParallax();
   return (
     <>
       {/* HERO */}
       <section className="home-hero relative overflow-hidden">
-        <picture className="absolute inset-0">
-          <source media="(max-width: 767px)" srcSet={heroMobile.url} />
-          <img src={heroDesktop.url} alt="Randy L. Jordan of Astrogomi Media Group" fetchPriority="high" className="h-full w-full object-cover object-center" />
-        </picture>
+        <div ref={parallax} className="hero-parallax absolute inset-x-0 top-0">
+          <picture className="block h-full w-full">
+            <source media="(max-width: 767px)" srcSet={heroMobile.url} />
+            <img src={heroDesktop.url} alt="Randy L. Jordan of Astrogomi Media Group" fetchPriority="high" className="h-full w-full object-cover object-center" />
+          </picture>
+        </div>
         <div className="container-ag home-hero-content relative z-10">
           <div className="fade-up home-hero-copy">
             <img src={crest.url} alt="Astrogomi Media Group crest" className="h-auto w-44 md:w-56" />
-            <ul className="hero-services mt-5 text-xs font-semibold text-gold" aria-label="Our services">
-              {["Events", "Worship", "Portraits", "Nature"].map((service) => <li key={service}>{service}</li>)}
-            </ul>
             <h1 className="mt-6 text-4xl leading-tight md:text-5xl lg:text-6xl">
               We Create.<br /><span className="text-gold">We Tell Your Story.</span>
             </h1>
