@@ -5,9 +5,9 @@ describe("Portfolio placement", () => {
   it("shows both supplied photos under Nature", () => {
     expect(photosForCategory("Nature")).toHaveLength(2);
   });
-  it("shows all five remaining Invest Fest photos under Events", () => {
+  it("shows all seven Invest Fest photos under Events", () => {
     expect(photosForCategory("Events")).toHaveLength(7);
-    expect(albumPhotos("invest-fest-2026")).toHaveLength(5);
+    expect(albumPhotos("invest-fest-2026")).toHaveLength(7);
   });
   it("shows every supplied photo under All", () => {
     expect(photosForCategory()).toHaveLength(9);
@@ -27,9 +27,8 @@ describe("Portfolio placement", () => {
   it("uses the Fourva Tech group shot as the Events cover", () => {
     expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-02.jpg");
   });
-  it("keeps each new shoot album to its own single photo", () => {
-    expect(albumPhotos("team-bbe-atlanta")).toHaveLength(1);
-    expect(albumPhotos("next-level-motivation")).toHaveLength(1);
+  it("keeps every Events photo inside the Invest Fest 2026 album", () => {
+    expect(photosForCategory("Events").every((photo) => photo.album === "invest-fest-2026")).toBe(true);
   });
   it("keeps the grainy eight-women photo out of the portfolio", () => {
     expect(photosForCategory().some((photo) => photo.src.includes("invest-fest-2026-01"))).toBe(false);
