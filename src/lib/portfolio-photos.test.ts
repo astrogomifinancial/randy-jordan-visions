@@ -5,12 +5,12 @@ describe("Portfolio placement", () => {
   it("shows both supplied photos under Nature", () => {
     expect(photosForCategory("Nature")).toHaveLength(2);
   });
-  it("shows all seven Invest Fest photos under Events", () => {
-    expect(photosForCategory("Events")).toHaveLength(7);
-    expect(albumPhotos("invest-fest-2026")).toHaveLength(7);
+  it("shows all eight Invest Fest photos under Events", () => {
+    expect(photosForCategory("Events")).toHaveLength(8);
+    expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(9);
+    expect(photosForCategory()).toHaveLength(10);
   });
   it.each(["Worship", "Portraits"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
