@@ -1,3 +1,4 @@
-- [x] Pull the grainy Invest Fest group photo (eight women, blue carpet) from the portfolio and reassign the Events cover.
+- [x] Add both supplied Nature photos and lake-sunset cover without altering other categories.
 - [x] Verify gallery, full-screen navigation, and mobile swipe at mobile, tablet, and desktop sizes.
 - [x] Replace Nature images with the supplied titled versions, keep cover labels clear of printed titles, and verify all screen sizes and lightbox controls.
+- [x] Pull the grainy Invest Fest group photo (eight women, blue carpet) from the portfolio and reassign the Events cover.
