@@ -2,9 +2,10 @@
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
 import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
 import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
-import if2 from "@/assets/invest-fest-2026-02.jpg.asset.json";
+import ifManOfDestiny from "@/assets/invest-fest-2026-man-of-destiny.jpg.asset.json";
+import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json";
+import ifFourvaColor from "@/assets/invest-fest-2026-fourva-tech-color.jpg.asset.json";
 import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
-import if4 from "@/assets/invest-fest-2026-04.jpg.asset.json";
 import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
 import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
 import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
