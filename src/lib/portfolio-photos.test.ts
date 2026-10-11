@@ -5,12 +5,12 @@ describe("Portfolio placement", () => {
   it("shows both supplied photos under Nature", () => {
     expect(photosForCategory("Nature")).toHaveLength(2);
   });
-  it("shows all six Invest Fest photos under Events", () => {
-    expect(photosForCategory("Events")).toHaveLength(6);
-    expect(albumPhotos("invest-fest-2026")).toHaveLength(6);
+  it("shows all five remaining Invest Fest photos under Events", () => {
+    expect(photosForCategory("Events")).toHaveLength(5);
+    expect(albumPhotos("invest-fest-2026")).toHaveLength(5);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(8);
+    expect(photosForCategory()).toHaveLength(7);
   });
   it.each(["Worship", "Portraits"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
@@ -24,7 +24,10 @@ describe("Portfolio placement", () => {
   it("retains each supplied Nature photo's original dimensions", () => {
     expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280]]);
   });
-  it("uses the group photo as the Events cover", () => {
-    expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-01.jpg");
+  it("uses the Fourva Tech group shot as the Events cover", () => {
+    expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-02.jpg");
+  });
+  it("keeps the grainy eight-women photo out of the portfolio", () => {
+    expect(photosForCategory().some((photo) => photo.src.includes("invest-fest-2026-01"))).toBe(false);
   });
 });
