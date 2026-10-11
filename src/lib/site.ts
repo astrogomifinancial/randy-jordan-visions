@@ -64,9 +64,10 @@ export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026",
 const ifCaption = "Invest Fest 2026";
 // All business-event shoots (Team BBE Atlanta, Next Level Motivation, …) are part of Invest Fest 2026.
 const ifPhotos: PortfolioPhoto[] = [
-  { src: if2.url, width: 1867, height: 1920, alt: "Four men in black Fourva Tech shirts and a white shirt posing with crossed arms before the colorful Invest Fest skyline backdrop" },
+  { src: ifFourvaColor.url, width: 1506, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Four men from Fourva Tech posing in front of the Invest Fest backdrop in Atlanta" },
+  { src: ifManOfDestiny.url, width: 1280, height: 1920, embeddedTitle: true, belowLabel: "Man of Destiny | Invest Fest 2026", alt: "Man in a tan suit seated on a blue couch in front of a skyline mural at Invest Fest 2026, with the text Man of Destiny" },
+  { src: ifFourvaBw.url, width: 1752, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Black-and-white group photo of four men from Fourva Tech at Invest Fest 2026" },
   { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
-  { src: if4.url, width: 1920, height: 1697, wide: true, alt: "Black and white portrait of four men standing side by side in front of the Invest Fest sign" },
   { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
   { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
