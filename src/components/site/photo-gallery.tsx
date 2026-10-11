@@ -24,7 +24,9 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
               className={cn("h-auto w-full", event ? "event-photo" : "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
           </Button>
           <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">
-            {photo.embeddedTitle ? <><p className="eyebrow">{photo.category}</p><p className="mt-1">Middle Georgia</p></> : photo.caption}
+            {photo.embeddedTitle
+              ? (photo.belowLabel ?? <><p className="eyebrow">{photo.category}</p><p className="mt-1">Middle Georgia</p></>)
+              : photo.caption}
           </figcaption>
         </figure>
       ))}

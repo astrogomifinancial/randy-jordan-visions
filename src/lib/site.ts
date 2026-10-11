@@ -2,9 +2,10 @@
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
 import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
 import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
-import if2 from "@/assets/invest-fest-2026-02.jpg.asset.json";
+import ifManOfDestiny from "@/assets/invest-fest-2026-man-of-destiny.jpg.asset.json";
+import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json";
+import ifFourvaColor from "@/assets/invest-fest-2026-fourva-tech-color.jpg.asset.json";
 import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
-import if4 from "@/assets/invest-fest-2026-04.jpg.asset.json";
 import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
 import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
 import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
@@ -53,6 +54,7 @@ export type PortfolioPhoto = {
   width: number;
   height: number;
   embeddedTitle?: boolean;
+  belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
   album?: string;
   wide?: boolean; // spans two columns in album layouts
 };
@@ -62,14 +64,15 @@ export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026",
 const ifCaption = "Invest Fest 2026";
 // All business-event shoots (Team BBE Atlanta, Next Level Motivation, …) are part of Invest Fest 2026.
 const ifPhotos: PortfolioPhoto[] = [
-  { src: if2.url, width: 1867, height: 1920, alt: "Four men in black Fourva Tech shirts and a white shirt posing with crossed arms before the colorful Invest Fest skyline backdrop" },
+  { src: ifFourvaColor.url, width: 1506, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Four men from Fourva Tech posing in front of the Invest Fest backdrop in Atlanta" },
+  { src: ifManOfDestiny.url, width: 1280, height: 1920, embeddedTitle: true, belowLabel: "Man of Destiny | Invest Fest 2026", alt: "Man in a tan suit seated on a blue couch in front of a skyline mural at Invest Fest 2026, with the text Man of Destiny" },
+  { src: ifFourvaBw.url, width: 1752, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Black-and-white group photo of four men from Fourva Tech at Invest Fest 2026" },
   { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
-  { src: if4.url, width: 1920, height: 1697, wide: true, alt: "Black and white portrait of four men standing side by side in front of the Invest Fest sign" },
   { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
   { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
   { src: bbe1.url, width: 1920, height: 1694, wide: true, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
-].map((p) => ({ ...p, category: "Events" as const, caption: ifCaption, album: investFest.slug }));
+].map((p) => ({ ...p, category: "Events" as const, caption: p.belowLabel ?? ifCaption, album: investFest.slug }));
 
 // Cover order is intentional. Individual photographs do not invent project records.
 export const portfolioPhotos: PortfolioPhoto[] = [
