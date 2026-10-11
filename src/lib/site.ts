@@ -72,7 +72,7 @@ const ifPhotos: PortfolioPhoto[] = [
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
   { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
   { src: bbe1.url, width: 1920, height: 1694, wide: true, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
-].map((p) => ({ ...p, category: "Events" as const, caption: ifCaption, album: investFest.slug }));
+].map((p) => ({ ...p, category: "Events" as const, caption: p.belowLabel ?? ifCaption, album: investFest.slug }));
 
 // Cover order is intentional. Individual photographs do not invent project records.
 export const portfolioPhotos: PortfolioPhoto[] = [
