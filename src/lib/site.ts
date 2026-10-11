@@ -54,6 +54,7 @@ export type PortfolioPhoto = {
   width: number;
   height: number;
   embeddedTitle?: boolean;
+  belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
   album?: string;
   wide?: boolean; // spans two columns in album layouts
 };
