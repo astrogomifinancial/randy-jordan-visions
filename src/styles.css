@@ -121,6 +121,7 @@
 }
 
 .home-hero { min-height: 740px; height: min(880px, 90svh); }
+.hero-parallax { height: 118%; transform-origin: center top; will-change: transform; }
 .home-hero-content { height: 100%; display: flex; align-items: center; padding-top: 100px; padding-bottom: 64px; }
 .home-hero-copy { width: 48%; max-width: 580px; }
 .hero-services { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
@@ -136,7 +137,7 @@
 }
 @media (max-width: 767px) {
   .home-hero { height: auto; min-height: 900px; }
-  .home-hero > picture img { object-fit: contain; object-position: center top; }
+  .home-hero .hero-parallax img { object-fit: contain; object-position: center top; }
   .home-hero-content { padding-top: 490px; padding-bottom: 48px; }
   .home-hero-copy { width: 100%; max-width: none; }
   .home-hero-copy h1 { font-size: 2.25rem; }
