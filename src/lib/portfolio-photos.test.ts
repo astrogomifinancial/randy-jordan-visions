@@ -24,13 +24,34 @@ describe("Portfolio placement", () => {
   it("retains each supplied Nature photo's original dimensions", () => {
     expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280]]);
   });
-  it("uses the Fourva Tech group shot as the Events cover", () => {
-    expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-02.jpg");
+  it("uses the edited Fourva Tech photo as the Events cover", () => {
+    expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-fourva-tech-color.jpg");
+  });
+  it("places Man of Destiny right after the album cover", () => {
+    expect(albumPhotos("invest-fest-2026")[1]?.caption).toBe("Man of Destiny | Invest Fest 2026");
+  });
+  it("gives both Fourva Tech photos the Fourva Tech caption", () => {
+    const fourva = albumPhotos("invest-fest-2026").filter((photo) => photo.src.includes("fourva-tech"));
+    expect(fourva).toHaveLength(2);
+    expect(fourva.every((photo) => photo.caption === "Fourva Tech | Invest Fest 2026")).toBe(true);
+  });
+  it("keeps the edited photos' full banners and original dimensions", () => {
+    expect(albumPhotos("invest-fest-2026").map(({ width, height }) => [width, height]))
+      .toContainEqual([1506, 1920]);
+    expect(albumPhotos("invest-fest-2026").map(({ width, height }) => [width, height]))
+      .toContainEqual([1752, 1920]);
+    expect(albumPhotos("invest-fest-2026").map(({ width, height }) => [width, height]))
+      .toContainEqual([1280, 1920]);
   });
   it("keeps every Events photo inside the Invest Fest 2026 album", () => {
     expect(photosForCategory("Events").every((photo) => photo.album === "invest-fest-2026")).toBe(true);
   });
   it("keeps the grainy eight-women photo out of the portfolio", () => {
     expect(photosForCategory().some((photo) => photo.src.includes("invest-fest-2026-01"))).toBe(false);
+  });
+  it("labels embedded-title event photos below the image, not on top of the artwork", () => {
+    for (const photo of albumPhotos("invest-fest-2026")) {
+      if (photo.embeddedTitle) expect(photo.belowLabel).toBeTruthy();
+    }
   });
 });
