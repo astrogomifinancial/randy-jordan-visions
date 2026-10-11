@@ -7,6 +7,8 @@ import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
 import if4 from "@/assets/invest-fest-2026-04.jpg.asset.json";
 import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
 import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
+import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
+import nlm1 from "@/assets/event-next-level-motivation-01.jpg.asset.json";
 
 export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
@@ -66,9 +68,24 @@ const ifPhotos: PortfolioPhoto[] = [
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
 ].map((p) => ({ ...p, category: "Events" as const, caption: ifCaption, album: investFest.slug }));
 
+export type ShootAlbum = { slug: string; title: string; intro: string };
+// Newest first. Invest Fest 2026 stays featured separately.
+export const shootAlbums: ShootAlbum[] = [
+  { slug: "next-level-motivation", title: "Next Level Motivation", intro: "Event coverage by Astrogomi Media Group." },
+  { slug: "team-bbe-atlanta", title: "Team BBE Atlanta", intro: "Event coverage by Astrogomi Media Group." },
+];
+
+const shootPhotos: PortfolioPhoto[] = [
+  { src: nlm1.url, width: 1531, height: 1920, album: "next-level-motivation", caption: "Next Level Motivation",
+    alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
+  { src: bbe1.url, width: 1920, height: 1694, album: "team-bbe-atlanta", caption: "Team BBE Atlanta",
+    alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
+].map((p) => ({ ...p, category: "Events" as const }));
+
 // Cover order is intentional. Individual photographs do not invent project records.
 export const portfolioPhotos: PortfolioPhoto[] = [
   ...ifPhotos,
+  ...shootPhotos,
   {
     src: sunset.url,
     category: "Nature",
