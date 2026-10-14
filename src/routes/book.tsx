@@ -5,26 +5,30 @@ import crest from "@/assets/logo-crest.png.asset.json";
 import { PageHero } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
-import { estimate, services, sessionPackages, vibes, type Service, type Wardrobes } from "@/lib/booking-pricing";
+import { budgetRanges, estimate, getService, priceLabel, serviceCatalog, serviceGroups, sessionPackages, vibes, type Wardrobes } from "@/lib/booking-pricing";
 import { submitBooking } from "@/lib/booking.functions";
 
 export const Route = createFileRoute("/book")({
+  validateSearch: (s: Record<string, unknown>): { service?: string } =>
+    typeof s.service === "string" && getService(s.service) ? { service: s.service } : {},
   head: () => meta("Book a Shoot", "Request a photography, film, or portrait session with Astrogomi Media Group. Middle Georgia and beyond."),
   component: Book,
 });
 
 type Form = {
-  service?: Service; preferredDate: string; preferredTime: string; backupDate: string;
+  service?: string; preferredDate: string; preferredTime: string; backupDate: string;
   locationMode?: "address" | "help"; location: string; vibe: string; wardrobes?: Wardrobes;
   fullName: string; email: string; phone: string; peopleCount: string; notes: string; website: string;
+  propertyAddress: string; scope: string; projectDescription: string; budget: string; timeline: string;
 };
-const empty: Form = { preferredDate: "", preferredTime: "", backupDate: "", location: "", vibe: "", fullName: "", email: "", phone: "", peopleCount: "1", notes: "", website: "" };
+const empty: Form = { preferredDate: "", preferredTime: "", backupDate: "", location: "", vibe: "", fullName: "", email: "", phone: "", peopleCount: "1", notes: "", website: "", propertyAddress: "", scope: "", projectDescription: "", budget: "", timeline: "" };
 
 const field = "mt-2 w-full border border-border bg-background px-4 py-3 text-foreground focus:border-gold focus:outline-none";
 const label = "text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground";
 
 function Book() {
-  const [f, setF] = useState<Form>(empty);
+  const search = Route.useSearch();
+  const [f, setF] = useState<Form>({ ...empty, service: search.service });
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState(false);
@@ -33,7 +37,9 @@ function Book() {
   const send = useServerFn(submitBooking);
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
 
-  const steps = ["Service", "When", "Where", ...(f.service === "Session" ? ["Wardrobes"] : []), "Details"];
+  const svc = getService(f.service);
+  const kind = svc?.kind;
+  const steps = ["Service", "When", "Where", ...(kind === "session" ? ["Wardrobes"] : []), ...(kind === "realEstate" || kind === "project" ? ["Project"] : []), "Details"];
   const current = steps[step];
 
   function validate(name: string) {
@@ -48,6 +54,7 @@ function Book() {
       if (f.locationMode === "address" && !f.location.trim()) e.location = "Tell me where.";
       if (f.locationMode === "help" && !f.vibe) e.vibe = "Pick a vibe.";
     }
+    if (name === "Project" && kind === "project" && f.projectDescription.trim().length < 5) e.projectDescription = "Give me a short description.";
     if (name === "Wardrobes" && !f.wardrobes) e.wardrobes = "Choose a wardrobe option.";
     if (name === "Details") {
       if (f.fullName.trim().length < 2) e.fullName = "Please add your full name.";
@@ -66,7 +73,8 @@ function Book() {
     try {
       await send({ data: {
         service: f.service!, preferredDate: f.preferredDate, preferredTime: f.preferredTime, backupDate: f.backupDate,
-        locationMode: f.locationMode!, location: f.location, vibe: f.vibe, wardrobes: f.service === "Session" ? f.wardrobes : undefined,
+        locationMode: f.locationMode!, location: f.location, vibe: f.vibe, wardrobes: kind === "session" ? f.wardrobes : undefined,
+        propertyAddress: f.propertyAddress, scope: f.scope, projectDescription: f.projectDescription, budget: f.budget, timeline: f.timeline,
         fullName: f.fullName, email: f.email, phone: f.phone, peopleCount: Number(f.peopleCount), notes: f.notes, website: f.website,
       } });
       setDone(true);
@@ -99,14 +107,19 @@ function Book() {
               {current === "Service" && (
                 <fieldset>
                   <legend className="text-2xl md:text-3xl">What do you need?</legend>
-                  <div className="mt-6 grid gap-4 sm:grid-cols-3">
-                    {services.map((s) => (
-                      <Card key={s.id} active={f.service === s.id} onClick={() => { set("service", s.id); if (s.id !== "Session") set("wardrobes", undefined); }}>
-                        <span className="font-display text-2xl">{s.title}</span>
-                        <span className="mt-2 block text-sm text-muted-foreground">{s.blurb}</span>
-                      </Card>
-                    ))}
-                  </div>
+                  {serviceGroups.map((g) => (
+                    <div key={g} className="mt-8">
+                      <p className="eyebrow">{g}</p>
+                      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                        {serviceCatalog.filter((s) => s.group === g).map((s) => (
+                          <Card key={s.id} active={f.service === s.id} onClick={() => { set("service", s.id); if (s.kind !== "session") set("wardrobes", undefined); }}>
+                            <span className="font-display text-lg leading-snug">{s.title}</span>
+                            <span className="mt-2 block text-sm text-gold">{priceLabel(s.price)}</span>
+                          </Card>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
                   <Err k="service" />
                 </fieldset>
               )}
@@ -169,6 +182,35 @@ function Book() {
                     })}
                   </div>
                   <Err k="wardrobes" />
+                </fieldset>
+              )}
+
+              {current === "Project" && kind === "realEstate" && (
+                <fieldset>
+                  <legend className="text-2xl md:text-3xl">The property</legend>
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                    <label className="block sm:col-span-2"><span className={label}>Property address (optional)</span>
+                      <input className={field} maxLength={300} value={f.propertyAddress} onChange={(e) => set("propertyAddress", e.target.value)} /></label>
+                    <label className="block sm:col-span-2"><span className={label}>{svc?.group === "Video" ? "Video length" : "Number of photos"}</span>
+                      <input className={field} maxLength={200} placeholder={svc?.group === "Video" ? "e.g. 60–90 seconds" : "e.g. 25 photos"} value={f.scope} onChange={(e) => set("scope", e.target.value)} /></label>
+                  </div>
+                </fieldset>
+              )}
+
+              {current === "Project" && kind === "project" && (
+                <fieldset>
+                  <legend className="text-2xl md:text-3xl">The project</legend>
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                    <label className="block sm:col-span-2"><span className={label}>Short description *</span>
+                      <textarea rows={4} maxLength={2000} className={field} value={f.projectDescription} onChange={(e) => set("projectDescription", e.target.value)} /><Err k="projectDescription" /></label>
+                    <label className="block"><span className={label}>Budget range</span>
+                      <select className={field} value={f.budget} onChange={(e) => set("budget", e.target.value)}>
+                        <option value="">Choose one</option>
+                        {budgetRanges.map((b) => <option key={b}>{b}</option>)}
+                      </select></label>
+                    <label className="block"><span className={label}>Timeline</span>
+                      <input className={field} maxLength={200} placeholder="e.g. Launching in March" value={f.timeline} onChange={(e) => set("timeline", e.target.value)} /></label>
+                  </div>
                 </fieldset>
               )}
 
