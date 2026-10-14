@@ -50,6 +50,7 @@ export interface BookingEmailData {
   location?: string;
   vibe?: string;
   wardrobes?: 1 | 2 | 3;
+  extras?: string[];
   estimate: string;
   fullName: string;
   email: string;
@@ -73,7 +74,8 @@ export async function sendBookingEmails(d: BookingEmailData) {
     `Preferred time: ${d.preferredTime}`,
     `Backup date: ${d.backupDate || "—"}`,
     locationLine,
-    d.service === "Session" ? `Wardrobes: ${d.wardrobes}` : null,
+    d.wardrobes ? `Wardrobes: ${d.wardrobes}` : null,
+    ...(d.extras ?? []),
     `Estimated starting price: ${d.estimate}`,
     ``,
     `Name: ${d.fullName}`,
@@ -100,7 +102,8 @@ export async function sendBookingEmails(d: BookingEmailData) {
     `Preferred date: ${d.preferredDate} at ${d.preferredTime}`,
     d.backupDate ? `Backup date: ${d.backupDate}` : null,
     locationLine,
-    d.service === "Session" ? `Wardrobes: ${d.wardrobes}` : null,
+    d.wardrobes ? `Wardrobes: ${d.wardrobes}` : null,
+    ...(d.extras ?? []),
     `Estimated starting price: ${d.estimate} (estimate only — final quote confirmed by Randy)`,
     ``,
     `Talk soon,`,
