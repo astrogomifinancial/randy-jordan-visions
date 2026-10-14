@@ -56,6 +56,7 @@ export type PortfolioPhoto = {
   height: number;
   embeddedTitle?: boolean;
   belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
+  description?: string; // Randy's caption story, shown in the lightbox under the title line
   album?: string;
   wide?: boolean; // spans two columns in album layouts
   watermark?: "bottom-right" | "top-right" | "top-left"; // move watermark off baked-in text
