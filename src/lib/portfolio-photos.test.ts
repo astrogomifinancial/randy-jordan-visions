@@ -10,9 +10,9 @@ describe("Portfolio placement", () => {
     expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(11);
+    expect(photosForCategory()).toHaveLength(12);
   });
-  it.each(["Worship", "Portraits"] as const)("adds nothing to %s", (category) => {
+  it.each(["Worship"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
   });
   it("keeps the lake sunset first as the Nature cover", () => {
@@ -61,5 +61,13 @@ describe("Portfolio placement", () => {
     for (const photo of albumPhotos("invest-fest-2026")) {
       if (photo.embeddedTitle) expect(photo.belowLabel).toBeTruthy();
     }
+  });
+});
+describe("Democracy Got Soul", () => {
+  it("is in Portraits with Randy's caption at original size", async () => {
+    const { photosForCategory } = await import("./site");
+    const p = photosForCategory("Portraits").find((x) => x.src.includes("portraits-democracy-got-soul-warner-robins.jpg"));
+    expect(p?.caption).toBe("Democracy Got Soul | Warner Robins, GA");
+    expect([p?.width, p?.height]).toEqual([1280, 1920]);
   });
 });
