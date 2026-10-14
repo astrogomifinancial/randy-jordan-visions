@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { albumPhotos, photosForCategory } from "./site";
 
 describe("Portfolio placement", () => {
-  it("shows all three supplied photos under Nature", () => {
-    expect(photosForCategory("Nature")).toHaveLength(3);
+  it("shows all four supplied photos under Nature", () => {
+    expect(photosForCategory("Nature")).toHaveLength(4);
   });
   it("shows all eight Invest Fest photos under Events", () => {
     expect(photosForCategory("Events")).toHaveLength(8);
     expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(12);
+    expect(photosForCategory()).toHaveLength(13);
   });
   it.each(["Worship"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
@@ -30,7 +30,7 @@ describe("Portfolio placement", () => {
     expect(lights?.description).toContain("beyond the fence");
   });
   it("retains each supplied Nature photo's original dimensions", () => {
-    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280], [1280, 1920]]);
+    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280], [1280, 1920], [1440, 1920]]);
   });
   it("uses the edited Fourva Tech photo as the Events cover", () => {
     expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-fourva-tech-color.jpg");
@@ -69,5 +69,14 @@ describe("Democracy Got Soul", () => {
     const p = photosForCategory("Portraits").find((x) => x.src.includes("portraits-democracy-got-soul-warner-robins.jpg"));
     expect(p?.caption).toBe("Democracy Got Soul | Warner Robins, GA");
     expect([p?.width, p?.height]).toEqual([1280, 1920]);
+  });
+});
+
+describe("The Eagle's View", () => {
+  it("is in Nature with Randy's caption at original size", async () => {
+    const { photosForCategory } = await import("./site");
+    const p = photosForCategory("Nature").find((x) => x.src.includes("nature-the-eagles-view-georgia.jpg"));
+    expect(p?.caption).toBe("The Eagle’s View | Nature | Georgia");
+    expect([p?.width, p?.height]).toEqual([1440, 1920]);
   });
 });
