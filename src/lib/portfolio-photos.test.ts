@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { albumPhotos, photosForCategory } from "./site";
 
 describe("Portfolio placement", () => {
-  it("shows all three supplied photos under Nature", () => {
-    expect(photosForCategory("Nature")).toHaveLength(3);
+  it("shows all four supplied photos under Nature", () => {
+    expect(photosForCategory("Nature")).toHaveLength(4);
   });
   it("shows all eight Invest Fest photos under Events", () => {
     expect(photosForCategory("Events")).toHaveLength(8);
@@ -30,7 +30,7 @@ describe("Portfolio placement", () => {
     expect(lights?.description).toContain("beyond the fence");
   });
   it("retains each supplied Nature photo's original dimensions", () => {
-    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280], [1280, 1920]]);
+    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280], [1280, 1920], [1440, 1920]]);
   });
   it("uses the edited Fourva Tech photo as the Events cover", () => {
     expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-fourva-tech-color.jpg");
