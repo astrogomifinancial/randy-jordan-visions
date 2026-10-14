@@ -15,3 +15,4 @@
 - Build each gallery figure as a flex column with its caption pinned to the bottom (mt-auto) so captions in a row share one baseline even when photos have different heights.
 - Mark photographs with embedded titles in portfolio data so cover and gallery labels render below the uncropped image while the lightbox retains its full caption; this prevents labels colliding with supplied artwork.
 - Portfolio watermark is one live overlay component (src/components/site/watermark.tsx) configured in one place and always rendered bottom-right; never bake watermarks into files. Gallery photos open full screen on double-click/double-tap only (photo-gallery.tsx).
+- All prices live in src/lib/booking-pricing.ts (serviceCatalog); Services, Retainers, Booking and the contact form read from it so prices never drift.
