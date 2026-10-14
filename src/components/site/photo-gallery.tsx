@@ -34,7 +34,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-background" />
           <Dialog.Content
-            className="fixed inset-0 z-[60] flex h-dvh flex-col bg-background p-4 outline-none md:p-6"
+            className="fixed inset-0 z-[60] flex h-dvh flex-col bg-background p-2 md:p-6 outline-none"
             aria-describedby={undefined}
             onKeyDown={(e) => {
               if (e.key === "ArrowLeft") { e.preventDefault(); move(-1); }
@@ -59,7 +59,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
                 const dx = touch.clientX - start.x;
                 if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) move(dx < 0 ? 1 : -1);
               }}>
-              {current && <img src={current.src} alt={current.alt} width={current.width} height={current.height} className="h-full w-full select-none object-contain" draggable={false} />}
+              {current && <img src={current.src} alt={current.alt} width={current.width} height={current.height} className="h-full w-full select-none object-contain [touch-action:pinch-zoom]" draggable={false} />}
               <Crest className="pointer-events-none absolute bottom-4 right-4 w-16 opacity-20" />
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 pt-4">

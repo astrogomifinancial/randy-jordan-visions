@@ -22,11 +22,11 @@ const icons: Record<string, typeof Instagram> = {
 
 export function SocialIcons({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-4", className)}>
+    <div className={cn("flex items-center gap-1", className)}>
       {socials.map((s) => {
         const I = icons[s.name];
         return (
-          <a key={s.name} href={s.href} aria-label={s.name} className="text-muted-foreground transition-colors hover:text-gold">
+          <a key={s.name} href={s.href} aria-label={s.name} className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground transition-colors hover:text-gold">
             <I className="h-4 w-4" />
           </a>
         );
@@ -53,9 +53,12 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden lg:block"><SocialIcons /></div>
-        <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+        <div className="flex shrink-0 items-center gap-1 lg:hidden">
+        <Link to="/book" onClick={() => setOpen(false)} className="inline-flex min-h-11 items-center border border-gold px-3 text-[0.62rem] font-semibold uppercase tracking-[0.2em] text-gold">Book</Link>
+        <Button variant="ghost" size="icon" className="h-11 w-11" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
           {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
         </Button>
+        </div>
       </div>
       {open && (
         <div className="border-t border-border bg-background lg:hidden">
