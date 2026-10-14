@@ -23,7 +23,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
             <span className={cn("relative block", event && "event-photo")}>
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
                 className={cn("block h-auto w-full", !event && "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
-              <Watermark compact={photo.embeddedTitle} placement={photo.watermark} />
+              <Watermark compact={photo.embeddedTitle} placement={photo.watermark ?? (photo.embeddedTitle ? "top-right" : "bottom-right")} />
             </span>
           </Button>
           <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">
@@ -63,9 +63,9 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
                 if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) move(dx < 0 ? 1 : -1);
               }}>
               {current && (
-                <div className="relative max-h-full max-w-full" style={{ aspectRatio: `${current.width} / ${current.height}`, height: "100%" }}>
-                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className="h-full w-full select-none object-contain [touch-action:pinch-zoom]" />
-                  <Watermark compact={current.embeddedTitle} placement={current.watermark} />
+                <div className="relative inline-block">
+                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className="block h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full select-none [touch-action:pinch-zoom]" />
+                  <Watermark compact={current.embeddedTitle} placement={current.watermark ?? (current.embeddedTitle ? "top-right" : "bottom-right")} />
                 </div>
               )}
             </div>

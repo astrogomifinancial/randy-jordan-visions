@@ -189,7 +189,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
         <div className="relative">
           <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
-          <Watermark compact />
+          <Watermark compact placement="top-right" />
         </div>
         <div className="p-6 md:p-8">
           <h3 className="eyebrow">{name}</h3>
