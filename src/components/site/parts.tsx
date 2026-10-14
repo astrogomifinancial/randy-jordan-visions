@@ -6,6 +6,7 @@ import { Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, Image
 import { Button } from "@/components/ui/button";
 import { socials, projectTypes } from "@/lib/site";
 import { cn } from "@/lib/utils";
+import { Watermark, protectImage } from "@/components/site/watermark";
 
 const nav = [
   { to: "/", label: "Home" },
@@ -182,11 +183,14 @@ export function ContactForm() {
   );
 }
 
-export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false }: { name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
+export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false, watermark }: { watermark?: "bottom-right" | "top-right" | "top-left"; name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
   if (cover && embeddedTitle) {
     return (
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
-        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" className="h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
+        <div className="relative">
+          <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
+          <Watermark compact placement={watermark ?? "top-right"} />
+        </div>
         <div className="p-6 md:p-8">
           <h3 className="eyebrow">{name}</h3>
           <p className="mt-2 text-sm text-muted-foreground">Middle Georgia</p>
@@ -197,12 +201,13 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
   return (
     <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
       {cover ? (
-        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
+        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
       ) : (
         <div className="letterbox absolute inset-0 flex items-center justify-center">
           <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>
         </div>
       )}
+      {cover && <div className="absolute inset-x-0 top-0 h-1/2"><Watermark placement={watermark === "top-left" ? "top-left" : "top-right"} /></div>}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-6 md:p-8">
         <span className="font-display text-sm text-gold">{no}</span>
         <h3 className="mt-1 text-3xl transition-colors group-hover:text-gold md:text-4xl">{name}</h3>

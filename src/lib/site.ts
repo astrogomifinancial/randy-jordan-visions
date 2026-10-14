@@ -57,6 +57,7 @@ export type PortfolioPhoto = {
   belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
   album?: string;
   wide?: boolean; // spans two columns in album layouts
+  watermark?: "bottom-right" | "top-right" | "top-left"; // move watermark off baked-in text
 };
 
 export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026", subline: "Event Coverage by Astrogomi Media Group" };
@@ -64,14 +65,14 @@ export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026",
 const ifCaption = "Invest Fest 2026";
 // All business-event shoots (Team BBE Atlanta, Next Level Motivation, …) are part of Invest Fest 2026.
 const ifPhotos: PortfolioPhoto[] = [
-  { src: ifFourvaColor.url, width: 1506, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Four men from Fourva Tech posing in front of the Invest Fest backdrop in Atlanta" },
+  { src: ifFourvaColor.url, watermark: "top-left" as const, width: 1506, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Four men from Fourva Tech posing in front of the Invest Fest backdrop in Atlanta" },
   { src: ifManOfDestiny.url, width: 1280, height: 1920, embeddedTitle: true, belowLabel: "Man of Destiny | Invest Fest 2026", alt: "Man in a tan suit seated on a blue couch in front of a skyline mural at Invest Fest 2026, with the text Man of Destiny" },
-  { src: ifFourvaBw.url, width: 1752, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Black-and-white group photo of four men from Fourva Tech at Invest Fest 2026" },
+  { src: ifFourvaBw.url, watermark: "top-left" as const, width: 1752, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Black-and-white group photo of four men from Fourva Tech at Invest Fest 2026" },
   { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
   { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
   { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
   { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
-  { src: bbe1.url, width: 1920, height: 1694, wide: true, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
+  { src: bbe1.url, width: 1920, height: 1694, wide: true, watermark: "top-right" as const, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
 ].map((p) => ({ ...p, category: "Events" as const, caption: p.belowLabel ?? ifCaption, album: investFest.slug }));
 
 // Cover order is intentional. Individual photographs do not invent project records.
