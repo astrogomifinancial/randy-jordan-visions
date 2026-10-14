@@ -15,7 +15,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
   const [touch, setTouch] = useState(false);
   useEffect(() => { setTouch(window.matchMedia("(pointer: coarse)").matches); }, []);
   const openedAt = useRef(0);
-  const open = (i: number) => { console.log("open", i); openedAt.current = Date.now(); setIndex(i); };
+  const open = (i: number) => { openedAt.current = Date.now(); setIndex(i); };
   // Ignore the ghost click that follows a double-tap so the viewer does not close instantly.
   const close = () => { if (Date.now() - openedAt.current > 450) setIndex(null); };
   const move = (direction: number) => {
