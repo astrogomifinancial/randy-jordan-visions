@@ -5,6 +5,7 @@ import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { socials, projectTypes, serviceSections, creditLine } from "@/lib/site";
+import { budgetRanges } from "@/lib/booking-pricing";
 import { cn } from "@/lib/utils";
 import { Watermark, protectImage } from "@/components/site/watermark";
 
@@ -200,7 +201,7 @@ export function ContactForm() {
       <input name="location" placeholder="Location" className={field} />
       <select name="budget" defaultValue="" className={cn(field, "bg-background md:col-span-2")}>
         <option value="" disabled>Budget Range</option>
-        <option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $5,000</option><option>$5,000+</option><option>Not sure yet</option>
+        {budgetRanges.map((b) => <option key={b}>{b}</option>)}
       </select>
       <textarea required name="message" rows={4} placeholder="Tell us about your project" className={cn(field, "md:col-span-2 resize-none")} />
       <div className="md:col-span-2">
