@@ -2,6 +2,7 @@
 // Add new projects to `projects` — they automatically appear in Work and get their own page.
 import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
 import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
+import lightsFence from "@/assets/nature-lights-above-the-fence-augusta.jpg.asset.json";
 import ifManOfDestiny from "@/assets/invest-fest-2026-man-of-destiny.jpg.asset.json";
 import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json";
 import ifFourvaColor from "@/assets/invest-fest-2026-fourva-tech-color.jpg.asset.json";
@@ -55,6 +56,7 @@ export type PortfolioPhoto = {
   height: number;
   embeddedTitle?: boolean;
   belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
+  description?: string; // Randy's caption story, shown in the lightbox under the title line
   album?: string;
   wide?: boolean; // spans two columns in album layouts
   watermark?: "bottom-right" | "top-right" | "top-left"; // move watermark off baked-in text
@@ -95,6 +97,19 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     embeddedTitle: true,
     width: 1920,
     height: 1280,
+  },
+  {
+    src: lightsFence.url,
+    category: "Nature",
+    alt: "Night view of a lit white church steeple with a cross rising above an iron fence, trees, and a lit brick building with a fountain in Augusta, Georgia",
+    caption: "Lights Above the Fence | Nature | Augusta, GA",
+    belowLabel: "Lights Above the Fence | Nature | Augusta, GA",
+    description:
+      "Sometimes you have to step behind the fence to see the beauty you don't always notice. Above the iron, above the limit, above where you end, there's always something more. Look to the sky, day or night. Whatever has been cut down in front of you, let it be a remembrance of what was there, and make memories beyond the fence.",
+    embeddedTitle: true,
+    watermark: "bottom-right", // the baked-in title sits top-right; keep the watermark clear of it
+    width: 1280,
+    height: 1920,
   },
 ];
 

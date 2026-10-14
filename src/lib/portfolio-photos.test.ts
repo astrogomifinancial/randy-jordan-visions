@@ -2,15 +2,15 @@ import { describe, expect, it } from "vitest";
 import { albumPhotos, photosForCategory } from "./site";
 
 describe("Portfolio placement", () => {
-  it("shows both supplied photos under Nature", () => {
-    expect(photosForCategory("Nature")).toHaveLength(2);
+  it("shows all three supplied photos under Nature", () => {
+    expect(photosForCategory("Nature")).toHaveLength(3);
   });
   it("shows all eight Invest Fest photos under Events", () => {
     expect(photosForCategory("Events")).toHaveLength(8);
     expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(10);
+    expect(photosForCategory()).toHaveLength(11);
   });
   it.each(["Worship", "Portraits"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
@@ -21,8 +21,16 @@ describe("Portfolio placement", () => {
   it("keeps the tree-line sunset second", () => {
     expect(photosForCategory("Nature")[1]?.src).toContain("nature-the-suns-signature-middle-georgia.png");
   });
+  it("adds Lights Above the Fence last, at its original dimensions", () => {
+    const lights = photosForCategory("Nature")[2];
+    expect(lights?.src).toContain("nature-lights-above-the-fence-augusta.jpg");
+    expect(lights).toMatchObject({ width: 1280, height: 1920, embeddedTitle: true, watermark: "bottom-right" });
+    expect(lights?.caption).toBe("Lights Above the Fence | Nature | Augusta, GA");
+    expect(lights?.alt).toContain("church steeple");
+    expect(lights?.description).toContain("beyond the fence");
+  });
   it("retains each supplied Nature photo's original dimensions", () => {
-    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280]]);
+    expect(photosForCategory("Nature").map(({ width, height }) => [width, height])).toEqual([[1920, 1079], [1920, 1280], [1280, 1920]]);
   });
   it("uses the edited Fourva Tech photo as the Events cover", () => {
     expect(photosForCategory("Events")[0]?.src).toContain("invest-fest-2026-fourva-tech-color.jpg");

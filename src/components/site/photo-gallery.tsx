@@ -71,7 +71,10 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 pt-4">
               <Button variant="ghost" size="icon" className="h-12 w-12 shrink-0" aria-label="Previous photo" title="Previous photo" onClick={() => move(-1)} disabled={photos.length < 2}><ChevronLeft /></Button>
-              <p className="text-center text-sm text-muted-foreground">{current?.caption}</p>
+              <div className="min-w-0 max-w-xl text-center">
+                <p className="text-sm text-muted-foreground">{current?.caption}</p>
+                {current?.description && <p className="mt-1 text-xs leading-relaxed text-muted-foreground/80">{current.description}</p>}
+              </div>
               <Button variant="ghost" size="icon" className="h-12 w-12 shrink-0" aria-label="Next photo" title="Next photo" onClick={() => move(1)} disabled={photos.length < 2}><ChevronRight /></Button>
             </div>
           </Dialog.Content>
