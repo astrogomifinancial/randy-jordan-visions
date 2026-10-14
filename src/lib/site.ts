@@ -57,6 +57,7 @@ export type PortfolioPhoto = {
   belowLabel?: string; // short label shown under the image when the photo carries its own baked-in title
   album?: string;
   wide?: boolean; // spans two columns in album layouts
+  watermark?: "bottom-right" | "top-right"; // move watermark off baked-in text
 };
 
 export const investFest = { slug: "invest-fest-2026", title: "Invest Fest 2026", subline: "Event Coverage by Astrogomi Media Group" };

@@ -24,11 +24,11 @@ export function Watermark({ compact = false, placement = "bottom-right" }: { com
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none [container-type:inline-size]">
       <div
-        className={cn("absolute flex flex-col items-end text-gold opacity-85 [container-type:inline-size]", placement === "top-right" ? "top-[3cqw]" : "bottom-[3cqw]")}
+        className={cn("absolute flex flex-col items-center text-gold opacity-85 [container-type:inline-size]", placement === "top-right" ? "top-[3cqw]" : "bottom-[3cqw]")}
         style={{ right: "3cqw", width: `clamp(${c.minPx}px, ${pct}cqw, ${c.maxPx}px)`, filter: "drop-shadow(0 1px 3px rgb(0 0 0 / 0.85))" }}
       >
-        <img src={c.logo} alt="" draggable={false} className="h-auto w-[55%]" />
-        <span className="mt-[2%] whitespace-nowrap leading-none" style={{ fontFamily: c.font, fontSize: "15cqw" }}>{c.name}</span>
+        <img src={c.logo} alt="" draggable={false} className="h-auto w-[80%]" />
+        <span className="mt-[2%] whitespace-nowrap leading-none" style={{ fontFamily: c.font, fontSize: "11.5cqw" }}>{c.name}</span>
         {c.handle && <span className="mt-[2%] text-[7cqw] leading-none">{c.handle}</span>}
       </div>
     </div>

@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Crest } from "@/components/site/parts";
+import { Watermark, protectImage } from "@/components/site/watermark";
 import type { PortfolioPhoto } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -20,8 +20,11 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
       {photos.map((photo, photoIndex) => (
         <figure key={photo.src} className={cn("flex min-w-0 flex-col", event && photo.wide && "md:col-span-2")}>
           <Button variant="ghost" className={cn("group block h-auto w-full rounded-none p-0 hover:bg-transparent", event ? "overflow-visible" : "overflow-hidden")} aria-label={`View ${photo.alt}`} onClick={() => setIndex(photoIndex)}>
-            <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async"
-              className={cn("h-auto w-full", event ? "event-photo" : "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
+            <span className={cn("relative block", event && "event-photo")}>
+              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
+                className={cn("block h-auto w-full", !event && "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
+              <Watermark compact={photo.embeddedTitle} placement={photo.watermark} />
+            </span>
           </Button>
           <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">
             {photo.embeddedTitle
@@ -59,8 +62,12 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
                 const dx = touch.clientX - start.x;
                 if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) move(dx < 0 ? 1 : -1);
               }}>
-              {current && <img src={current.src} alt={current.alt} width={current.width} height={current.height} className="h-full w-full select-none object-contain [touch-action:pinch-zoom]" draggable={false} />}
-              <Crest className="pointer-events-none absolute bottom-4 right-4 w-16 opacity-20" />
+              {current && (
+                <div className="relative max-h-full max-w-full" style={{ aspectRatio: `${current.width} / ${current.height}`, height: "100%" }}>
+                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className="h-full w-full select-none object-contain [touch-action:pinch-zoom]" />
+                  <Watermark compact={current.embeddedTitle} placement={current.watermark} />
+                </div>
+              )}
             </div>
             <div className="flex shrink-0 items-center justify-between gap-3 pt-4">
               <Button variant="ghost" size="icon" className="h-12 w-12 shrink-0" aria-label="Previous photo" title="Previous photo" onClick={() => move(-1)} disabled={photos.length < 2}><ChevronLeft /></Button>
