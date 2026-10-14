@@ -183,7 +183,7 @@ export function ContactForm() {
   );
 }
 
-export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false, watermark }: { watermark?: "bottom-right" | "top-right" | "top-left"; name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
+export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false, watermark, setting = "Middle Georgia" }: { setting?: string; watermark?: "bottom-right" | "top-right" | "top-left"; name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
   if (cover && embeddedTitle) {
     return (
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
@@ -193,7 +193,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
         </div>
         <div className="p-6 md:p-8">
           <h3 className="eyebrow">{name}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">Middle Georgia</p>
+          <p className="mt-2 text-sm text-muted-foreground">{setting}</p>
         </div>
       </Link>
     );
