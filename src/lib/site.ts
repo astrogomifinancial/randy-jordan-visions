@@ -3,6 +3,7 @@
 import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
 import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
 import lightsFence from "@/assets/nature-lights-above-the-fence-augusta.jpg.asset.json";
+import democracySoul from "@/assets/portraits-democracy-got-soul-warner-robins.jpg.asset.json";
 import ifManOfDestiny from "@/assets/invest-fest-2026-man-of-destiny.jpg.asset.json";
 import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json";
 import ifFourvaColor from "@/assets/invest-fest-2026-fourva-tech-color.jpg.asset.json";
@@ -108,6 +109,19 @@ export const portfolioPhotos: PortfolioPhoto[] = [
       "Sometimes you have to step behind the fence to see the beauty you don't always notice. Above the iron, above the limit, above where you end, there's always something more. Look to the sky, day or night. Whatever has been cut down in front of you, let it be a remembrance of what was there, and make memories beyond the fence.",
     embeddedTitle: true,
     watermark: "bottom-right", // the baked-in title sits top-right; keep the watermark clear of it
+    width: 1280,
+    height: 1920,
+  },
+  {
+    src: democracySoul.url,
+    category: "Portraits",
+    alt: "Large black-and-white mural of a man's face with a colorful watercolor backdrop on the side of a building in Warner Robins, Georgia, with the title Democracy Got Soul above it",
+    caption: "Democracy Got Soul | Warner Robins, GA",
+    belowLabel: "Democracy Got Soul | Warner Robins, GA",
+    description:
+      "Justice. Patience. Fortitude. Rectification. Some walls don't just hold up a building. They hold up a promise. In Warner Robins, Georgia, this mural reminds us that the fight to make things right is never finished, and that the work belongs to all of us.",
+    embeddedTitle: true,
+    watermark: "bottom-right", // title sits at the top; bottom-right is grass and fence
     width: 1280,
     height: 1920,
   },
