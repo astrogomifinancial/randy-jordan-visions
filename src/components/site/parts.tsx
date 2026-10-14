@@ -189,7 +189,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
         <div className="relative">
           <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
-          <Watermark compact placement={watermark ?? "top-right"} />
+          <Watermark />
         </div>
         <div className="p-6 md:p-8">
           <h3 className="eyebrow">{name}</h3>
@@ -207,12 +207,12 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
           <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>
         </div>
       )}
-      {cover && <div className="absolute inset-x-0 top-0 h-1/2"><Watermark placement={watermark === "top-left" ? "top-left" : "top-right"} /></div>}
       <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-6 md:p-8">
         <span className="font-display text-sm text-gold">{no}</span>
         <h3 className="mt-1 text-3xl transition-colors group-hover:text-gold md:text-4xl">{name}</h3>
         <p className="mt-2 max-w-md text-sm text-muted-foreground">{description}</p>
       </div>
+      {cover && <Watermark />}
     </Link>
   );
 }
