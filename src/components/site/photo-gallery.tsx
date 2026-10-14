@@ -14,7 +14,10 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
   const lastTap = useRef(0);
   const [touch, setTouch] = useState(false);
   useEffect(() => { setTouch(window.matchMedia("(pointer: coarse)").matches); }, []);
-  const close = () => setIndex(null);
+  const openedAt = useRef(0);
+  const open = (i: number) => { openedAt.current = Date.now(); setIndex(i); };
+  // Ignore the ghost click that follows a double-tap so the viewer does not close instantly.
+  const close = () => { if (Date.now() - openedAt.current > 450) setIndex(null); };
   const move = (direction: number) => {
     setIndex((value) => value === null ? null : (value + direction + photos.length) % photos.length);
   };
@@ -26,11 +29,11 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
           <Button variant="ghost" className={cn("group block h-auto w-full select-none rounded-none p-0 hover:bg-transparent", event ? "overflow-visible" : "overflow-hidden")} aria-label={`View ${photo.alt} full screen`}
             style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
             onClick={(e) => e.preventDefault()}
-            onDoubleClick={() => setIndex(photoIndex)}
-            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setIndex(photoIndex); } }}
+            onDoubleClick={() => open(photoIndex)}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); open(photoIndex); } }}
             onTouchEnd={() => {
               const now = Date.now();
-              if (now - lastTap.current < 320) { lastTap.current = 0; setIndex(photoIndex); } else lastTap.current = now;
+              if (now - lastTap.current < 320) { lastTap.current = 0; open(photoIndex); } else lastTap.current = now;
             }}>
             <span className={cn("relative block", event && "event-photo")}>
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
