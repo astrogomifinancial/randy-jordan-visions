@@ -63,3 +63,11 @@ describe("Portfolio placement", () => {
     }
   });
 });
+describe("Democracy Got Soul", () => {
+  it("is in Portraits with Randy's caption at original size", async () => {
+    const { photosForCategory } = await import("./site");
+    const p = photosForCategory("Portraits").find((x) => x.src.includes("portraits-democracy-got-soul-warner-robins.jpg"));
+    expect(p?.caption).toBe("Democracy Got Soul | Warner Robins, GA");
+    expect([p?.width, p?.height]).toEqual([1280, 1920]);
+  });
+});
