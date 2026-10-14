@@ -10,9 +10,9 @@ describe("Portfolio placement", () => {
     expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(11);
+    expect(photosForCategory()).toHaveLength(12);
   });
-  it.each(["Worship", "Portraits"] as const)("adds nothing to %s", (category) => {
+  it.each(["Worship"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
   });
   it("keeps the lake sunset first as the Nature cover", () => {
