@@ -38,7 +38,7 @@ function Work() {
           <div className="mt-10 grid gap-4 md:grid-cols-2">
             {(!c || c === "Events") && (
               <Link to="/work/invest-fest-2026" className="group relative col-span-full block overflow-hidden border border-gold/40 bg-charcoal">
-                <div className="event-photo relative"><img src={albumPhotos(investFest.slug)[0]?.src} alt={albumPhotos(investFest.slug)[0]?.alt} loading="lazy" {...protectImage} className="block w-full" /><Watermark placement={albumPhotos(investFest.slug)[0]?.watermark ?? "top-right"} /></div>
+                <div className="event-photo relative"><img src={albumPhotos(investFest.slug)[0]?.src} alt={albumPhotos(investFest.slug)[0]?.alt} loading="lazy" {...protectImage} className="block w-full" /><Watermark /></div>
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/80 to-transparent p-6 md:p-10">
                   <p className="eyebrow">Featured Album · Events</p>
                   <h2 className="mt-2 font-[family-name:var(--font-bebas)] text-5xl font-normal tracking-[0.06em] text-gold md:text-7xl">INVEST FEST 2026</h2>

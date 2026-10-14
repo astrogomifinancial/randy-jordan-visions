@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,10 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const current = index === null ? undefined : photos[index];
   const event = variant === "event";
+  const lastTap = useRef(0);
+  const [touch, setTouch] = useState(false);
+  useEffect(() => { setTouch(window.matchMedia("(pointer: coarse)").matches); }, []);
+  const close = () => setIndex(null);
   const move = (direction: number) => {
     setIndex((value) => value === null ? null : (value + direction + photos.length) % photos.length);
   };
@@ -19,11 +23,19 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
     <>
       {photos.map((photo, photoIndex) => (
         <figure key={photo.src} className={cn("flex min-w-0 flex-col", event && photo.wide && "md:col-span-2")}>
-          <Button variant="ghost" className={cn("group block h-auto w-full rounded-none p-0 hover:bg-transparent", event ? "overflow-visible" : "overflow-hidden")} aria-label={`View ${photo.alt}`} onClick={() => setIndex(photoIndex)}>
+          <Button variant="ghost" className={cn("group block h-auto w-full select-none rounded-none p-0 hover:bg-transparent", event ? "overflow-visible" : "overflow-hidden")} aria-label={`View ${photo.alt} full screen`}
+            style={{ touchAction: "manipulation", WebkitTapHighlightColor: "transparent" }}
+            onClick={(e) => e.preventDefault()}
+            onDoubleClick={() => setIndex(photoIndex)}
+            onKeyDown={(e) => { if (e.key === "Enter") { e.preventDefault(); setIndex(photoIndex); } }}
+            onTouchEnd={() => {
+              const now = Date.now();
+              if (now - lastTap.current < 320) { lastTap.current = 0; setIndex(photoIndex); } else lastTap.current = now;
+            }}>
             <span className={cn("relative block", event && "event-photo")}>
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
                 className={cn("block h-auto w-full", !event && "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
-              <Watermark compact={photo.embeddedTitle} placement={photo.watermark ?? (photo.embeddedTitle ? "top-right" : "bottom-right")} />
+              <Watermark />
             </span>
           </Button>
           <figcaption className="mt-auto pt-4 text-sm text-muted-foreground">
@@ -33,6 +45,11 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
           </figcaption>
         </figure>
       ))}
+      {photos.length > 0 && (
+        <p className="col-span-full text-center text-xs tracking-wide text-muted-foreground/70">
+          {touch ? "Double-tap a photo to view full screen" : "Double-click a photo to view full screen"}
+        </p>
+      )}
       <Dialog.Root open={current !== undefined} onOpenChange={(open) => { if (!open) setIndex(null); }}>
         <Dialog.Portal>
           <Dialog.Overlay className="fixed inset-0 z-[60] bg-background" />
@@ -50,6 +67,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
               <Dialog.Close asChild><Button variant="ghost" size="icon" className="h-12 w-12" aria-label="Close photo viewer" title="Close"><X /></Button></Dialog.Close>
             </div>
             <div className="relative flex min-h-0 flex-1 items-center justify-center"
+              onClick={(e) => { if (e.target === e.currentTarget) close(); }}
               onTouchStart={(e) => {
                 const touch = e.touches[0];
                 touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
@@ -63,9 +81,9 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
                 if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(touch.clientY - start.y)) move(dx < 0 ? 1 : -1);
               }}>
               {current && (
-                <div className="relative inline-block">
-                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className={`block h-auto ${current.description ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-9rem)]"} w-auto max-w-full select-none [touch-action:pinch-zoom]`} />
-                  <Watermark compact={current.embeddedTitle} placement={current.watermark ?? (current.embeddedTitle ? "top-right" : "bottom-right")} />
+                <div className="relative inline-block" onDoubleClick={close}>
+                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className={`block h-auto ${current.description ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-9rem)]"} w-auto max-w-full select-none object-contain [touch-action:manipulation]`} />
+                  <Watermark />
                 </div>
               )}
             </div>
