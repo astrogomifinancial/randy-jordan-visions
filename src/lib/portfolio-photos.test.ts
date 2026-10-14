@@ -10,7 +10,7 @@ describe("Portfolio placement", () => {
     expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(12);
+    expect(photosForCategory()).toHaveLength(13);
   });
   it.each(["Worship"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
@@ -69,5 +69,14 @@ describe("Democracy Got Soul", () => {
     const p = photosForCategory("Portraits").find((x) => x.src.includes("portraits-democracy-got-soul-warner-robins.jpg"));
     expect(p?.caption).toBe("Democracy Got Soul | Warner Robins, GA");
     expect([p?.width, p?.height]).toEqual([1280, 1920]);
+  });
+});
+
+describe("The Eagle's View", () => {
+  it("is in Nature with Randy's caption at original size", async () => {
+    const { photosForCategory } = await import("./site");
+    const p = photosForCategory("Nature").find((x) => x.src.includes("nature-the-eagles-view-georgia.jpg"));
+    expect(p?.caption).toBe("The Eagle’s View | Nature | Georgia");
+    expect([p?.width, p?.height]).toEqual([1440, 1920]);
   });
 });

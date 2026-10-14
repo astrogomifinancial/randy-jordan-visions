@@ -3,6 +3,7 @@
 import sunset from "@/assets/nature-the-golden-hour-middle-georgia.png.asset.json";
 import sunrise from "@/assets/nature-the-suns-signature-middle-georgia.png.asset.json";
 import lightsFence from "@/assets/nature-lights-above-the-fence-augusta.jpg.asset.json";
+import eaglesView from "@/assets/nature-the-eagles-view-georgia.jpg.asset.json";
 import democracySoul from "@/assets/portraits-democracy-got-soul-warner-robins.jpg.asset.json";
 import ifManOfDestiny from "@/assets/invest-fest-2026-man-of-destiny.jpg.asset.json";
 import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json";
@@ -110,6 +111,19 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     embeddedTitle: true,
     watermark: "bottom-right", // the baked-in title sits top-right; keep the watermark clear of it
     width: 1280,
+    height: 1920,
+  },
+  {
+    src: eaglesView.url,
+    category: "Nature",
+    alt: "Aerial view looking down from an overlook at a waterfall tumbling over rocks into a deep green pool in a forested gorge, with the title The Eagle’s View",
+    caption: "The Eagle’s View | Nature | Georgia",
+    belowLabel: "The Eagle’s View | Nature | Georgia",
+    description:
+      "Sometimes life hasn't moved the way you wanted because you were standing too low. Climb. Get above it. From the top, the same drop that looked like a threat becomes a view. A different perspective shows you the true beauty, and a higher one shows you the whole picture.",
+    embeddedTitle: true,
+    watermark: "bottom-right", // title sits at the top
+    width: 1440,
     height: 1920,
   },
   {
