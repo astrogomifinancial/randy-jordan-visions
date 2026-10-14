@@ -22,7 +22,7 @@ function Album() {
         </div>
       </section>
       <section className="pb-24">
-        <div className="container-ag grid grid-flow-dense gap-6 md:grid-cols-3">
+        <div className="container-ag grid grid-flow-dense gap-6 md:grid-cols-2 lg:grid-cols-3">
           <PhotoGallery photos={photos} variant="event" />
         </div>
       </section>
