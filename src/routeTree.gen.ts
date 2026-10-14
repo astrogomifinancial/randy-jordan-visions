@@ -10,7 +10,9 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as RetainersRouteImport } from './routes/retainers'
 import { Route as FilmRouteImport } from './routes/film'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as BookRouteImport } from './routes/book'
@@ -24,9 +26,19 @@ const WorkRoute = WorkRouteImport.update({
   path: '/work',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
   path: '/services',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RetainersRoute = RetainersRouteImport.update({
+  id: '/retainers',
+  path: '/retainers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FilmRoute = FilmRouteImport.update({
@@ -71,7 +83,9 @@ export interface FileRoutesByFullPath {
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/film': typeof FilmRoute
+  '/retainers': typeof RetainersRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/invest-fest-2026': typeof WorkInvestFest2026Route
@@ -82,7 +96,9 @@ export interface FileRoutesByTo {
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/film': typeof FilmRoute
+  '/retainers': typeof RetainersRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/work/$slug': typeof WorkSlugRoute
   '/work/invest-fest-2026': typeof WorkInvestFest2026Route
@@ -94,7 +110,9 @@ export interface FileRoutesById {
   '/book': typeof BookRoute
   '/contact': typeof ContactRoute
   '/film': typeof FilmRoute
+  '/retainers': typeof RetainersRoute
   '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/work': typeof WorkRoute
   '/work_/$slug': typeof WorkSlugRoute
   '/work_/invest-fest-2026': typeof WorkInvestFest2026Route
@@ -107,7 +125,9 @@ export interface FileRouteTypes {
     | '/book'
     | '/contact'
     | '/film'
+    | '/retainers'
     | '/services'
+    | '/sitemap.xml'
     | '/work'
     | '/work/$slug'
     | '/work/invest-fest-2026'
@@ -118,7 +138,9 @@ export interface FileRouteTypes {
     | '/book'
     | '/contact'
     | '/film'
+    | '/retainers'
     | '/services'
+    | '/sitemap.xml'
     | '/work'
     | '/work/$slug'
     | '/work/invest-fest-2026'
@@ -129,7 +151,9 @@ export interface FileRouteTypes {
     | '/book'
     | '/contact'
     | '/film'
+    | '/retainers'
     | '/services'
+    | '/sitemap.xml'
     | '/work'
     | '/work_/$slug'
     | '/work_/invest-fest-2026'
@@ -141,7 +165,9 @@ export interface RootRouteChildren {
   BookRoute: typeof BookRoute
   ContactRoute: typeof ContactRoute
   FilmRoute: typeof FilmRoute
+  RetainersRoute: typeof RetainersRoute
   ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WorkRoute: typeof WorkRoute
   WorkSlugRoute: typeof WorkSlugRoute
   WorkInvestFest2026Route: typeof WorkInvestFest2026Route
@@ -156,11 +182,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WorkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/services': {
       id: '/services'
       path: '/services'
       fullPath: '/services'
       preLoaderRoute: typeof ServicesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/retainers': {
+      id: '/retainers'
+      path: '/retainers'
+      fullPath: '/retainers'
+      preLoaderRoute: typeof RetainersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/film': {
@@ -221,7 +261,9 @@ const rootRouteChildren: RootRouteChildren = {
   BookRoute: BookRoute,
   ContactRoute: ContactRoute,
   FilmRoute: FilmRoute,
+  RetainersRoute: RetainersRoute,
   ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WorkRoute: WorkRoute,
   WorkSlugRoute: WorkSlugRoute,
   WorkInvestFest2026Route: WorkInvestFest2026Route,

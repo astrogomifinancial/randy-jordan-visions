@@ -2,9 +2,9 @@ import script from "@/assets/logo-script.png.asset.json";
 import crest from "@/assets/logo-crest.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
+import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { socials, projectTypes } from "@/lib/site";
+import { socials, projectTypes, serviceSections, creditLine } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { Watermark, protectImage } from "@/components/site/watermark";
 
@@ -45,7 +45,23 @@ export function Header() {
           <img src={script.url} alt="Astrogomi Media Group" className="h-[54px] w-auto md:h-[76px]" />
         </Link>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
-          {nav.map((n) => (
+          {nav.map((n) => n.to === "/services" ? (
+            <div key={n.to} className="group relative">
+              <Link to="/services" aria-haspopup="true"
+                className="inline-flex items-center gap-1 py-4 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
+                activeProps={{ className: "!text-gold" }}>
+                {n.label}<ChevronDown className="h-3 w-3" />
+              </Link>
+              <div className="invisible absolute left-1/2 top-full min-w-48 -translate-x-1/2 border border-border bg-background/95 py-2 opacity-0 shadow-lg backdrop-blur-md transition-opacity group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                {serviceSections.map((s) => (
+                  <Link key={s.id} to={s.id === "retainers" ? "/retainers" : "/services"} hash={s.id === "retainers" ? undefined : s.id}
+                    className="block px-5 py-2.5 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground hover:text-gold">
+                    {s.label}
+                  </Link>
+                ))}
+              </div>
+            </div>
+          ) : (
             <Link key={n.to} to={n.to} activeOptions={{ exact: n.to === "/" }}
               className="text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-muted-foreground transition-colors hover:text-foreground"
               activeProps={{ className: "!text-gold" }}>
@@ -65,10 +81,22 @@ export function Header() {
         <div className="border-t border-border bg-background lg:hidden">
           <nav className="container-ag flex flex-col py-4">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
-                className="py-3 font-display text-2xl tracking-widest" activeProps={{ className: "text-gold" }}>
-                {n.label}
-              </Link>
+              <div key={n.to}>
+                <Link to={n.to} onClick={() => setOpen(false)} activeOptions={{ exact: n.to === "/" }}
+                  className="block py-3 font-display text-2xl tracking-widest" activeProps={{ className: "text-gold" }}>
+                  {n.label}
+                </Link>
+                {n.to === "/services" && (
+                  <div className="mb-2 grid grid-cols-2 gap-x-4 border-l border-gold/40 pl-4">
+                    {serviceSections.map((s) => (
+                      <Link key={s.id} to={s.id === "retainers" ? "/retainers" : "/services"} hash={s.id === "retainers" ? undefined : s.id} onClick={() => setOpen(false)}
+                        className="py-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-muted-foreground hover:text-gold">
+                        {s.label}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             ))}
             <SocialIcons className="pt-4" />
           </nav>
@@ -86,6 +114,7 @@ export function Footer() {
           <Link to="/" aria-label="Astrogomi Media Group — home"><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></Link>
           <p className="mt-5 text-sm text-muted-foreground"><a href="mailto:AstrogomiMedia@gmail.com" className="hover:text-gold">AstrogomiMedia@gmail.com</a><br /><a href="tel:+14785784072" className="hover:text-gold">478-578-4072</a></p>
           <p className="mt-5 eyebrow">We create. We tell your story.</p>
+          <p className="mt-3 text-xs text-muted-foreground">{creditLine}</p>
         </div>
         <nav className="grid grid-cols-2 gap-3 text-sm text-muted-foreground">
           {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-gold">{n.label}</Link>)}

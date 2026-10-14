@@ -14,6 +14,8 @@ import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
 import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
 import nlm1 from "@/assets/event-next-level-motivation-01.jpg.asset.json";
 
+import { serviceCatalog } from "./booking-pricing";
+
 export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
 export const categories: Category[] = ["Events", "Worship", "Portraits", "Nature"];
@@ -149,9 +151,18 @@ export function albumPhotos(slug: string) {
   return portfolioPhotos.filter((photo) => photo.album === slug);
 }
 
-export const projectTypes = [
-  "Event", "Worship / Church", "Portrait", "Nature", "Wedding", "Family Session", "Real Estate", "Other",
-];
+// Contact form Project Type list mirrors the booking service catalog.
+export const projectTypes = [...serviceCatalog.map((s) => s.title)];
+
+export const serviceSections = [
+  { id: "photography", label: "Photography" },
+  { id: "video", label: "Video" },
+  { id: "editing", label: "Editing" },
+  { id: "marketing", label: "Marketing" },
+  { id: "retainers", label: "Retainers" },
+] as const;
+
+export const creditLine = "An Astrogomi Media Group Production | Founded by Randy L. Jordan";
 
 // Placeholder links — replace "#" with real profile URLs.
 export const socials = [
