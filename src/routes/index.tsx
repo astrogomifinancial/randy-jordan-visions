@@ -92,7 +92,7 @@ function Home() {
               return (
                 <CategoryCard key={c} name={c} no={categoryInfo[c].no} description={categoryInfo[c].description}
                   cover={photo?.src ?? projects.find((p) => p.categories.includes(c) && p.cover)?.cover}
-                  coverAlt={photo?.alt} preserveAspectRatio={!!photo} embeddedTitle={photo?.embeddedTitle} />
+                  coverAlt={photo?.alt} preserveAspectRatio={!!photo} embeddedTitle={photo?.embeddedTitle} watermark={photo?.watermark} />
               );
             })}
           </div>
