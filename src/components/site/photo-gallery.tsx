@@ -64,7 +64,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
               }}>
               {current && (
                 <div className="relative inline-block">
-                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className="block h-auto max-h-[calc(100dvh-9rem)] w-auto max-w-full select-none [touch-action:pinch-zoom]" />
+                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className={`block h-auto ${current.description ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-9rem)]"} w-auto max-w-full select-none [touch-action:pinch-zoom]`} />
                   <Watermark compact={current.embeddedTitle} placement={current.watermark ?? (current.embeddedTitle ? "top-right" : "bottom-right")} />
                 </div>
               )}
