@@ -4,11 +4,35 @@ import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import { GoldButton, ContactForm, CategoryCard, NowBooking } from "@/components/site/parts";
-import { categories, categoryInfo, projects, servicesLine, photosForCategory } from "@/lib/site";
+import { Briefcase, Camera, Church, Clapperboard, Home as HomeIcon, Megaphone, Music, Scissors } from "lucide-react";
+import { categories, categoryInfo, projects, servicesLine, photosForCategory, creditLine } from "@/lib/site";
+
+const heroSub = "A full-service media production company. Photography, video, editing, and marketing, from concept to final cut.";
+
+const whatWeDo = [
+  { label: "Marketing & Media", hash: "marketing", Icon: Megaphone },
+  { label: "Music Videos", hash: "music-video", Icon: Music },
+  { label: "Corporate Video", hash: "corporate-video", Icon: Briefcase },
+  { label: "Real Estate", hash: "real-estate-photo", Icon: HomeIcon },
+  { label: "Cinema Photography & Videography", hash: "cinema-video", Icon: Clapperboard },
+  { label: "Portraits, Family & Prom", hash: "portraits", Icon: Camera },
+  { label: "Events & Worship", hash: "event-photo", Icon: Church },
+  { label: "Editing", hash: "editing", Icon: Scissors },
+];
+
+const processSteps = [
+  { title: "Concept & Strategy", text: "We shape the idea and the goal." },
+  { title: "Pre-Production", text: "Planning, locations, and shot lists." },
+  { title: "Production", text: "Photo and cinema shoots." },
+  { title: "Post-Production", text: "Editing, color grading, and sound." },
+  { title: "Delivery & Marketing", text: "Your content, ready to publish and promote." },
+];
+
+const whoWeServe = ["Individuals & Families", "Businesses & Brands", "Real Estate Professionals", "Artists & Ministries"];
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("We Create. We Tell Your Story.", servicesLine),
+  head: () => meta("Photography, Video & Marketing in Middle Georgia", heroSub),
   component: Home,
 });
 
@@ -50,16 +74,18 @@ function Home() {
         <div className="container-ag home-hero-content relative z-10">
           <div className="fade-up home-hero-copy">
             <img src={crest.url} alt="Astrogomi Media Group crest" className="h-auto w-44 md:w-56" />
-            <h1 className="mt-6 text-4xl leading-tight md:text-5xl lg:text-6xl">
+            <h1 className="eyebrow mt-6">Photography, Video &amp; Marketing in Middle Georgia</h1>
+            <p className="mt-4 font-display text-4xl leading-tight md:text-5xl lg:text-6xl">
               We Create.<br /><span className="text-gold">We Tell Your Story.</span>
-            </h1>
+            </p>
             <p className="mt-8 max-w-lg text-lg text-muted-foreground">
-              {servicesLine}
+              {heroSub}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <GoldButton to="/work">Explore Our Work</GoldButton>
               <GoldButton to="/book" variant="ghost">Book a Shoot</GoldButton>
             </div>
+            <p className="mt-8 text-xs tracking-wide text-muted-foreground">{creditLine}</p>
           </div>
         </div>
       </section>
@@ -81,6 +107,24 @@ function Home() {
         </div>
       </section>
 
+      {/* WHAT WE DO */}
+      <section className="border-t border-border py-24 md:py-32">
+        <div className="container-ag">
+          <p className="eyebrow">What We Do</p>
+          <h2 className="mt-4 text-4xl md:text-6xl">What We Do</h2>
+          <div className="mt-14 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
+            {whatWeDo.map(({ label, hash, Icon }) => (
+              <Link key={label} to="/services" hash={hash}
+                className="group flex min-h-40 min-w-0 flex-col justify-between border border-border bg-charcoal p-5 transition-colors hover:border-gold/60 md:min-h-52 md:p-7">
+                <Icon className="h-8 w-8 text-gold md:h-10 md:w-10" strokeWidth={1.25} aria-hidden="true" />
+                <span className="mt-6 font-display text-base leading-snug transition-colors group-hover:text-gold md:text-xl">{label}</span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10"><GoldButton to="/services" variant="ghost">See All Services</GoldButton></div>
+        </div>
+      </section>
+
       {/* CATEGORIES */}
       <section className="border-t border-border bg-charcoal py-24 md:py-32">
         <div className="container-ag">
@@ -97,6 +141,36 @@ function Home() {
             })}
           </div>
           <div className="mt-10"><NowBooking /></div>
+        </div>
+      </section>
+
+      {/* PROCESS */}
+      <section className="border-t border-border py-24 md:py-32">
+        <div className="container-ag">
+          <p className="eyebrow">Behind the Scenes</p>
+          <h2 className="mt-4 text-4xl md:text-6xl">From Concept to Final Cut</h2>
+          <ol className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {processSteps.map((s, i) => (
+              <li key={s.title} className="min-w-0 border-t border-gold/50 pt-6">
+                <span className="font-display text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <h3 className="mt-3 font-display text-xl">{s.title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12"><GoldButton to="/book">Start Your Project</GoldButton></div>
+        </div>
+      </section>
+
+      {/* WHO WE SERVE */}
+      <section className="border-t border-border bg-charcoal py-20 md:py-24">
+        <div className="container-ag">
+          <p className="eyebrow">Who We Serve</p>
+          <ul className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {whoWeServe.map((w) => (
+              <li key={w} className="min-w-0 border border-border px-5 py-6 text-center font-display text-base md:text-lg">{w}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
