@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work")({
   validateSearch: z.object({ c: z.enum(["Events", "Worship", "Portraits", "Nature"]).optional().catch(undefined) }),
-  head: () => meta("Cinematic Portfolio", "Events, worship, portraits and nature — cinematic work by Astrogomi Media Group in Middle Georgia."),
+  head: () => meta("Portfolio: Events, Worship, Portraits & Nature | AMG", "Events, worship, portraits and nature — cinematic work by Astrogomi Media Group in Middle Georgia."),
   component: Work,
 });
 

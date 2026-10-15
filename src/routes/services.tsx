@@ -16,7 +16,7 @@ const jsonLd = {
       name: s.title,
       serviceType: s.group,
       ...(s.blurb ? { description: s.blurb } : {}),
-      provider: { "@type": "LocalBusiness", name: "Astrogomi Media Group", telephone: "+1-478-578-4072", email: "AstrogomiMedia@gmail.com" },
+      provider: { "@type": "LocalBusiness", name: "Astrogomi Media Group", alternateName: "AMG", telephone: "+1-478-578-4072", email: "AstrogomiMedia@gmail.com" },
       areaServed: { "@type": "Place", name: "Middle Georgia" },
       ...(s.price.type === "from" || s.price.type === "hourly"
         ? { offers: { "@type": "Offer", priceCurrency: "USD", price: s.price.amount } }
