@@ -25,7 +25,7 @@ const time = ["Time keeps moving.", "People change.", "Children grow.", "Busines
 function About() {
   return (
     <>
-      <PageHero logo eyebrow="About Astrogomi Media Group" title={<>We Have <span className="text-gold">Stories to Tell.</span></>} />
+      <PageHero logo eyebrow="About AMG Group" title={<>We Have <span className="text-gold">Stories to Tell.</span></>} />
       <section className="py-20">
         <div className="container-ag grid gap-12 lg:grid-cols-2 lg:items-start">
           <img src={hero.url} alt="Randy L. Jordan, founder of Astrogomi Media Group" loading="lazy" className="w-full lg:sticky lg:top-28" />

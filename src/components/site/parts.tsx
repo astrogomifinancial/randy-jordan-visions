@@ -24,6 +24,7 @@ const icons: Record<string, typeof Instagram> = {
 };
 
 export function SocialIcons({ className }: { className?: string }) {
+  if (!socials.length) return null;
   return (
     <div className={cn("flex items-center gap-1", className)}>
       {socials.map((s) => {
@@ -43,8 +44,8 @@ export function Header() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
-        <Link to="/" className="min-w-0 shrink-0" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
-          <img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-[54px] w-auto md:h-[76px]" />
+        <Link to="/" className="min-w-0 shrink-0" aria-label="AMG — home" onClick={() => setOpen(false)}>
+          <img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" />
         </Link>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => n.to === "/services" ? (
@@ -122,12 +123,12 @@ export function Footer() {
           {nav.map((n) => <Link key={n.to} to={n.to} className="hover:text-gold">{n.label}</Link>)}
         </nav>
         <div className="md:text-right">
-          <p className="eyebrow">Let's create something</p>
+          <p className="eyebrow">Let's create something worth remembering.</p>
           <SocialIcons className="mt-4 md:justify-end" />
         </div>
       </div>
       <div className="container-ag border-t border-border py-6 text-xs text-muted-foreground">
-        © {new Date().getFullYear()} Astrogomi Media Group. All rights reserved.
+        © {new Date().getFullYear()} AMG Group. All rights reserved.
       </div>
     </footer>
   );

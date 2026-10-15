@@ -162,14 +162,7 @@ export const serviceSections = [
   { id: "retainers", label: "Retainers" },
 ] as const;
 
-export const creditLine = "An Astrogomi Media Group Production | Founded by Randy L. Jordan";
+export const creditLine = "An AMG Studios Production | Founded by Randy L. Jordan";
 
-// Placeholder links — replace "#" with real profile URLs.
-export const socials = [
-  { name: "Instagram", href: "#" },
-  { name: "Facebook", href: "#" },
-  { name: "YouTube", href: "#" },
-  { name: "TikTok", href: "#" },
-  { name: "LinkedIn", href: "#" },
-  { name: "X", href: "#" },
-];
+// Add real profile URLs here; icons only show for entries listed.
+export const socials: { name: string; href: string }[] = [];

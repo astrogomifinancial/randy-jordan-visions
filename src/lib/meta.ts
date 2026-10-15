@@ -1,5 +1,5 @@
 export function meta(title: string, description: string) {
-  const t = `${title} | Astrogomi Media Group`;
+  const t = title.includes(" | ") ? title : `${title} | Astrogomi Media Group`;
   return {
     meta: [
       { title: t },
@@ -8,6 +8,8 @@ export function meta(title: string, description: string) {
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: t },
+      { name: "twitter:description", content: description },
     ],
   };
 }

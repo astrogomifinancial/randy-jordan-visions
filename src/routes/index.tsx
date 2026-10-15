@@ -94,7 +94,7 @@ function Home() {
       <section className="border-t border-border py-24 md:py-36">
         <div className="container-ag max-w-4xl">
           <div>
-            <p className="eyebrow">Your Story. Our Lens.</p>
+            <p className="eyebrow">Astrogomi Media Group (AMG)</p>
             <h2 className="mt-4 text-4xl md:text-6xl">Your Story.<br />Our Lens.</h2>
             <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
               {servicesLine}
@@ -102,7 +102,7 @@ function Home() {
             <p className="mt-4 text-muted-foreground leading-relaxed">
               We meet you where your story happens and turn those moments into something worth remembering.
             </p>
-            <div className="mt-10"><GoldButton to="/about" variant="ghost">Discover Astrogomi</GoldButton></div>
+            <div className="mt-10"><GoldButton to="/about" variant="ghost">Discover AMG</GoldButton></div>
           </div>
         </div>
       </section>
@@ -129,7 +129,7 @@ function Home() {
       <section className="border-t border-border bg-charcoal py-24 md:py-32">
         <div className="container-ag">
           <p className="eyebrow">Our Work</p>
-          <h2 className="mt-4 text-4xl md:text-6xl">Four focuses. One story.</h2>
+          <h2 className="mt-4 text-4xl md:text-6xl">Featured Work</h2>
           <div className="mt-14 grid gap-4 md:grid-cols-2">
             {categories.map((c) => {
               const photo = photosForCategory(c)[0];
