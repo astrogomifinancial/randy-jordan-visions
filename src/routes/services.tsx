@@ -88,7 +88,7 @@ function Services() {
   const retainers = byGroup("Retainer");
   return (
     <>
-      <PageHero eyebrow="Services" title="Photography, Video, Editing & Marketing"
+      <PageHero eyebrow="Services" title="Services"
         sub="A full-service media production company. Photography, video, editing, and marketing, from concept to final cut." />
 
       <nav aria-label="Service sections" className="sticky top-20 z-40 border-b border-border bg-background/90 backdrop-blur-md md:top-24">

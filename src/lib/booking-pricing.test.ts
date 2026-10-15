@@ -14,7 +14,7 @@ describe("starting prices", () => {
   it.each([
     ["real-estate-photo", "From $150"], ["corporate-photo", "From $200"], ["cinema-photo", "From $300"],
     ["real-estate-video", "From $300"], ["corporate-video", "From $500"], ["music-video", "From $750"],
-    ["cinema-video", "From $750"], ["ai-film", "From $750"], ["commercial", "Custom quote"], ["worship-video", "From $400"],
+    ["cinema-video", "From $750"], ["ai-films", "From $750"], ["commercials", "Custom quote"], ["worship-video", "From $400"],
     ["short-form-edit", "From $75 per video"], ["long-form-edit", "From $150"], ["real-estate-nature-edit", "From $100"],
     ["wedding-highlight-edit", "From $300"], ["brand-launch", "From $1,200"], ["personal-brand", "From $750"],
     ["music-rollout", "From $1,500"], ["retainer-starter", "$500/mo"], ["retainer-growth", "$900/mo"], ["retainer-premium", "$1,500/mo"],
