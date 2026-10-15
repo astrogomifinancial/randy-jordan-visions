@@ -19,6 +19,7 @@ export type ServiceItem = {
   includes?: string[];
   price: Price;
   kind: ServiceKind;
+  popular?: boolean;
 };
 
 export const sessionPackages: Record<Wardrobes, { price: number; duration: string; photos: number }> = {
@@ -30,12 +31,12 @@ export const sessionPackages: Record<Wardrobes, { price: number; duration: strin
 export const serviceCatalog: ServiceItem[] = [
   // PHOTOGRAPHY
   { id: "portraits", group: "Photography", title: "Portraits, Family & Prom", kind: "session",
-    blurb: "Everyday people, extraordinary frames. Cinematic sessions in real locations, for individuals, families, couples, and prom.",
+    blurb: "Everyday people, extraordinary frames. Cinematic sessions in real locations.",
     price: { type: "from", amount: sessionPackages[1].price } },
   { id: "real-estate-photo", group: "Photography", title: "Real Estate Photography", kind: "realEstate",
-    blurb: "Bright, clean, scroll-stopping photos that help listings sell.", price: { type: "from", amount: 150 } },
+    blurb: "Bright, clean photos that help listings sell.", price: { type: "from", amount: 150 } },
   { id: "corporate-photo", group: "Photography", title: "Corporate Photography", kind: "project",
-    blurb: "Headshots, team photos, and brand imagery that make your business look as good as it is.", price: { type: "from", amount: 200 } },
+    blurb: "Headshots, team photos, and brand imagery.", price: { type: "from", amount: 200 } },
   { id: "cinema-photo", group: "Photography", title: "Cinema Photography", kind: "standard",
     blurb: "Cinematic stills with film-quality light, color, and story.", price: { type: "from", amount: 300 } },
   { id: "event-photo", group: "Photography", title: "Event Photography", kind: "standard",
@@ -48,10 +49,10 @@ export const serviceCatalog: ServiceItem[] = [
   { id: "music-video", group: "Video", title: "Music Videos", kind: "project",
     blurb: "Concept, shoot, and edit, built to be seen.", price: { type: "from", amount: 750 } },
   { id: "cinema-video", group: "Video", title: "Cinema Videography", kind: "standard",
-    blurb: "Short films, documentaries, and story-driven projects shot with a cinema eye.", price: { type: "from", amount: 750 } },
-  { id: "ai-film", group: "Video", title: "AI Short Films", kind: "standard",
-    blurb: "Concept pieces and short films created with AI-assisted production, from script to finished film.", price: { type: "from", amount: 750 } },
-  { id: "commercial", group: "Video", title: "Commercials", kind: "project",
+    blurb: "Short films, documentaries, and story-driven projects.", price: { type: "from", amount: 750 } },
+  { id: "ai-films", group: "Video", title: "AI Short Films", kind: "standard",
+    blurb: "Concept pieces and short films created with AI-assisted production.", price: { type: "from", amount: 750 } },
+  { id: "commercials", group: "Video", title: "Commercials", kind: "project",
     blurb: "Ad spots for brands and businesses.", price: { type: "custom" } },
   { id: "worship-video", group: "Video", title: "Worship & Church Video", kind: "standard", price: { type: "from", amount: 400 } },
   // EDITING
@@ -77,9 +78,12 @@ export const serviceCatalog: ServiceItem[] = [
     includes: ["The music video", "4 teaser clips", "A set of promo photos"],
     price: { type: "from", amount: 1500 } },
   // RETAINERS
-  { id: "retainer-starter", group: "Retainer", title: "Starter Retainer", kind: "project", price: { type: "monthly", amount: 500 } },
-  { id: "retainer-growth", group: "Retainer", title: "Growth Retainer", kind: "project", price: { type: "monthly", amount: 900 } },
-  { id: "retainer-premium", group: "Retainer", title: "Premium Retainer", kind: "project", price: { type: "monthly", amount: 1500 } },
+  { id: "retainer-starter", group: "Retainer", title: "Starter Retainer", kind: "project",
+    includes: ["1 shoot session", "4 edited short-form videos", "10 edited photos", "Light content guidance"], price: { type: "monthly", amount: 500 } },
+  { id: "retainer-growth", group: "Retainer", title: "Growth Retainer", kind: "project", popular: true,
+    includes: ["2 shoot sessions", "8 edited short-form videos", "20 edited photos", "Monthly content calendar", "Caption writing"], price: { type: "monthly", amount: 900 } },
+  { id: "retainer-premium", group: "Retainer", title: "Premium Retainer", kind: "project",
+    includes: ["4 shoot sessions", "12 edited short-form videos", "30 edited photos", "Content strategy", "Monthly strategy call", "Priority booking"], price: { type: "monthly", amount: 1500 } },
   // CUSTOM
   { id: "custom", group: "Custom Quote", title: "Custom Quote", kind: "project",
     blurb: "Something else in mind? Tell us about it.", price: { type: "custom" } },
@@ -89,6 +93,8 @@ export const serviceGroups: ServiceGroup[] = ["Photography", "Video", "Editing",
 
 export const pricingNote =
   "All prices are starting prices. Final quotes are confirmed after your request. Travel fees may apply beyond 30 miles.";
+
+export const retainerTerms = "3-month minimum. Custom plans available for churches, ministries, and businesses.";
 
 export const budgetRanges = ["Under $500", "$500 – $1,000", "$1,000 – $2,500", "$2,500 – $5,000", "$5,000+", "Not sure yet"];
 

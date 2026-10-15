@@ -2,5 +2,5 @@
 - [x] Verify gallery, full-screen navigation, and mobile swipe at mobile, tablet, and desktop sizes.
 - [x] Replace Nature images with the supplied titled versions, keep cover labels clear of printed titles, and verify all screen sizes and lightbox controls.
 - [x] Pull the grainy Invest Fest group photo (eight women, blue carpet) from the portfolio and reassign the Events cover.- [x] Expand to full-service: Services rebuild, single price config, What We Do / process / Who We Serve, Services dropdown, booking service groups, retainers page, sitemap.
-- [ ] Retainers: Randy to supply what each tier includes (only names + prices given).
+- [x] Retainers: tier contents, how it works, FAQ added.
 - [ ] Homepage contact form isn't wired to email yet (Book a Shoot form is).

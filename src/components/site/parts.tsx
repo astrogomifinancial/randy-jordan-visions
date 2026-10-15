@@ -1,4 +1,5 @@
 import script from "@/assets/logo-script.png.asset.json";
+import headerLogo from "@/assets/amg-header-logo.png.asset.json";
 import crest from "@/assets/logo-crest.png.asset.json";
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -43,7 +44,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
         <Link to="/" className="min-w-0 shrink-0" aria-label="Astrogomi Media Group — home" onClick={() => setOpen(false)}>
-          <img src={script.url} alt="Astrogomi Media Group" className="h-[54px] w-auto md:h-[76px]" />
+          <img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-[54px] w-auto md:h-[76px]" />
         </Link>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => n.to === "/services" ? (
