@@ -13,7 +13,6 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { Header, Footer } from "@/components/site/parts";
-import { Cursor } from "@/components/site/motion";
 
 function NotFoundComponent() {
   return (
@@ -134,7 +133,6 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <div aria-hidden="true" className="grain" />
-      <Cursor />
       <Header />
       <main><Outlet /></main>
       <Footer />
