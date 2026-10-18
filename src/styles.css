@@ -10,7 +10,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 2px);
 
-  --font-display: "Cinzel", Georgia, serif;
+  --font-display: "Anton", "Bebas Neue", Impact, sans-serif;
   --font-head: "Anton", "Bebas Neue", Impact, sans-serif;
   --font-accent: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Montserrat", system-ui, sans-serif;
