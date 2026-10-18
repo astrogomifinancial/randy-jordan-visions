@@ -10,7 +10,6 @@ import ifFourvaBw from "@/assets/invest-fest-2026-fourva-tech-bw.jpg.asset.json"
 import ifFourvaColor from "@/assets/invest-fest-2026-fourva-tech-color.jpg.asset.json";
 import if3 from "@/assets/invest-fest-2026-03.jpg.asset.json";
 import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
-import if6 from "@/assets/invest-fest-2026-06.jpg.asset.json";
 import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
 import nlm1 from "@/assets/event-next-level-motivation-01.jpg.asset.json";
 
@@ -76,7 +75,6 @@ const ifPhotos: PortfolioPhoto[] = [
   { src: ifFourvaBw.url, watermark: "top-left" as const, width: 1752, height: 1920, embeddedTitle: true, belowLabel: "Fourva Tech | Invest Fest 2026", alt: "Black-and-white group photo of four men from Fourva Tech at Invest Fest 2026" },
   { src: if3.url, width: 980, height: 1920, alt: "Woman in a bright green suit and white top standing in a beam of sunlight on a patterned convention carpet" },
   { src: if5.url, width: 1280, height: 1920, alt: "Black and white photo of a woman with curly hair seated on a stage sofa in front of a city skyline mural" },
-  { src: if6.url, width: 1280, height: 1920, alt: "Vendor smiling behind a white candle booth counter while a man in a gray suit stands beside it in the exhibit hall" },
   { src: nlm1.url, width: 1531, height: 1920, alt: "Man with long locs and sunglasses in a green knit polo and khaki pants standing on a blue carpet before a colorful city skyline backdrop" },
   { src: bbe1.url, width: 1920, height: 1694, wide: true, watermark: "top-right" as const, alt: "Eight smiling women posing together on a blue carpet in front of a bright pink and purple event backdrop" },
 ].map((p) => ({ ...p, category: "Events" as const, caption: p.belowLabel ?? ifCaption, album: investFest.slug }));
