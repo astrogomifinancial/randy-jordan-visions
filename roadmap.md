@@ -16,6 +16,10 @@
 - [x] Now Booking band (dates line hidden), hidden testimonials, hidden before/after slider
 
 ## Current page synchronization
+- [ ] Update shared portfolio selection, homepage mix, About copy and SEO; report missing Fire on the Steps.
+- [ ] Replace homepage prices with six photo tiles; tuck Services/Booking prices away and soften Retainers.
+- [ ] Add saved pricing-guide requests and connect contact requests with owner and visitor emails.
+- [ ] Test requests and responsive links, then publish and verify.
 - [x] Verify the shared header/footer and remove dead social destinations.
 - [x] Update Services content, metadata, anchors, and shared catalog descriptions without changing prices.
 - [x] Check all eight requested pages and booking links on phone, tablet, and desktop.
