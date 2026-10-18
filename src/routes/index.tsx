@@ -1,5 +1,5 @@
 import crest from "@/assets/logo-crest.png.asset.json";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
@@ -77,7 +77,7 @@ function Home() {
               {heroSub}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Magnetic><GoldButton to="/book" data-cursor="book" as="span">Book a Shoot</GoldButton></Magnetic>
+              <Magnetic><span data-cursor="book"><GoldButton to="/book">Book a Shoot</GoldButton></span></Magnetic>
               <Magnetic><GoldButton to="/work" variant="ghost">See the Work</GoldButton></Magnetic>
             </div>
             <p className="mt-8 text-xs tracking-wide text-muted-foreground">{creditLine}</p>
