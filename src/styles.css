@@ -196,15 +196,6 @@
 @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .ticker { animation: ticker 30s linear infinite; }
 
-/* Custom cursor */
-.cursor-ring {
-  position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none;
-  display: flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border: 1px solid var(--color-gold); border-radius: 999px;
-  transition: width .25s ease, height .25s ease, background-color .25s ease;
-}
-.cursor-ring-active { width: 72px; height: 72px; background: color-mix(in oklab, var(--color-background) 55%, transparent); }
-
 /* Magnetic buttons */
 .magnetic { transition: transform .2s ease-out; will-change: transform; }
 
@@ -223,5 +214,5 @@
 @media (prefers-reduced-motion: reduce) {
   .ticker { animation: none; }
   .rv-word, .rv-line, .rv-wipe { transition: none; transform: none; clip-path: none; opacity: 1; }
-  .cursor-ring, .magnetic { display: none; }
+  .magnetic { display: none; }
 }
