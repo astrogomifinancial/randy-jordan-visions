@@ -5,12 +5,12 @@ describe("Portfolio placement", () => {
   it("shows all four supplied photos under Nature", () => {
     expect(photosForCategory("Nature")).toHaveLength(4);
   });
-  it("shows all eight Invest Fest photos under Events", () => {
-    expect(photosForCategory("Events")).toHaveLength(8);
-    expect(albumPhotos("invest-fest-2026")).toHaveLength(8);
+  it("shows all seven Invest Fest photos under Events", () => {
+    expect(photosForCategory("Events")).toHaveLength(7);
+    expect(albumPhotos("invest-fest-2026")).toHaveLength(7);
   });
   it("shows every supplied photo under All", () => {
-    expect(photosForCategory()).toHaveLength(13);
+    expect(photosForCategory()).toHaveLength(12);
   });
   it.each(["Worship"] as const)("adds nothing to %s", (category) => {
     expect(photosForCategory(category)).toHaveLength(0);
@@ -56,6 +56,9 @@ describe("Portfolio placement", () => {
   });
   it("keeps the grainy eight-women photo out of the portfolio", () => {
     expect(photosForCategory().some((photo) => photo.src.includes("invest-fest-2026-01"))).toBe(false);
+  });
+  it("keeps the candle booth photo out of the portfolio", () => {
+    expect(photosForCategory().some((photo) => photo.src.includes("invest-fest-2026-06"))).toBe(false);
   });
   it("labels embedded-title event photos below the image, not on top of the artwork", () => {
     for (const photo of albumPhotos("invest-fest-2026")) {
