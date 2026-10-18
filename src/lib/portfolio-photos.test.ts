@@ -1,7 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { albumPhotos, photosForCategory } from "./site";
+import { albumPhotos, photosForCategory, featuredPhotos } from "./site";
 
 describe("Portfolio placement", () => {
+  it("shares real photos in the requested homepage order, omitting missing Fire on the Steps", () => {
+    expect(featuredPhotos.map((p) => p.category)).toEqual(["Events", "Portraits", "Nature", "Events", "Nature", "Nature"]);
+    expect(featuredPhotos.map((p) => p.src.split("/").pop())).toEqual([
+      "invest-fest-2026-fourva-tech-color.jpg", "portraits-democracy-got-soul-warner-robins.jpg",
+      "nature-the-golden-hour-middle-georgia.png", "invest-fest-2026-man-of-destiny.jpg",
+      "nature-lights-above-the-fence-augusta.jpg", "nature-the-eagles-view-georgia.jpg",
+    ]);
+    expect(featuredPhotos.every((p) => photosForCategory().includes(p))).toBe(true);
+  });
+  it("keeps the two replaced unedited Invest Fest photos out", () => {
+    expect(albumPhotos("invest-fest-2026").some((p) => /invest-fest-2026-0[24]\./.test(p.src))).toBe(false);
+  });
   it("shows all four supplied photos under Nature", () => {
     expect(photosForCategory("Nature")).toHaveLength(4);
   });

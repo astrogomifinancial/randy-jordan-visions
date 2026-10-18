@@ -3,7 +3,7 @@ import { PageHero, ContactForm } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/contact")({
-  head: () => meta("Start Your Project", "Have a moment to capture? A story to tell? Let's talk with Astrogomi Media Group about your next production in Middle Georgia."),
+  head: () => meta("Contact Astrogomi Media Group (AMG) | Middle Georgia", "Have a moment to capture? A story to tell? Let's talk with Astrogomi Media Group about your next production in Middle Georgia."),
   component: () => (
     <>
       <PageHero logo eyebrow="Contact" title="Let's create something worth remembering."

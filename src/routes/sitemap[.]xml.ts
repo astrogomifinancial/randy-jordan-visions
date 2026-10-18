@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { investFest, projects } from "@/lib/site";
 
 const BASE = "https://astrogomimedia.com";
-const paths = ["/", "/work", "/work/invest-fest-2026", "/services", "/retainers", "/about", "/contact", "/book"];
+const paths = ["/", "/work", `/work/${investFest.slug}`, "/services", "/retainers", "/about", "/contact", "/book", ...projects.map((p) => `/work/${p.slug}`)];
 
 export const Route = createFileRoute("/sitemap.xml")({
   server: {

@@ -21,7 +21,7 @@ function rawEmail(lines: { to: string; subject: string; replyTo?: string; body: 
   return b64(msg).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
-async function sendGmail(to: string, subject: string, body: string, replyTo?: string) {
+export async function sendGmail(to: string, subject: string, body: string, replyTo?: string) {
   const lovKey = process.env.LOVABLE_API_KEY;
   const connKey = process.env.GOOGLE_MAIL_API_KEY;
   if (!lovKey || !connKey) throw new Error("Email connection is not configured.");

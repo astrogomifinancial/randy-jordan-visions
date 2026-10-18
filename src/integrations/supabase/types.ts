@@ -77,6 +77,39 @@ export type Database = {
         }
         Relationships: []
       }
+      site_inquiries: {
+        Row: {
+          created_at: string
+          details: Json
+          email: string
+          full_name: string
+          id: string
+          kind: string
+          owner_email_status: string
+          visitor_email_status: string
+        }
+        Insert: {
+          created_at?: string
+          details?: Json
+          email: string
+          full_name: string
+          id?: string
+          kind: string
+          owner_email_status?: string
+          visitor_email_status?: string
+        }
+        Update: {
+          created_at?: string
+          details?: Json
+          email?: string
+          full_name?: string
+          id?: string
+          kind?: string
+          owner_email_status?: string
+          visitor_email_status?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

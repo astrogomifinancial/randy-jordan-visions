@@ -2,8 +2,9 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { portfolioPhotos } from "@/lib/site";
-import { serviceCatalog } from "@/lib/booking-pricing";
+import { portfolioPhotos, featuredPhotos } from "@/lib/site";
+import { Watermark, protectImage } from "./watermark";
+
 
 export const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -131,7 +132,7 @@ export function Cursor() {
 
 /* ---------- Horizontal work strip (desktop) / vertical (mobile) ---------- */
 export function WorkStrip() {
-  const photos = portfolioPhotos.slice(0, 6);
+  const photos = featuredPhotos;
   const total = String(photos.length).padStart(2, "0");
   const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
@@ -162,8 +163,9 @@ export function WorkStrip() {
             <Link key={p.src} to="/work" search={{ c: p.category }} data-cursor="view"
               className="group relative block w-full shrink-0 overflow-hidden border border-border bg-charcoal md:w-[62vw] lg:w-[48vw]">
               <img src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height}
-                className="block h-[58vh] w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] md:h-[70vh] motion-reduce:transition-none" />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/70 to-transparent p-6 md:p-8">
+                {...protectImage} className="block h-[58vh] w-full object-contain object-top md:h-[70vh]" />
+              <Watermark />
+              <div className="border-t border-gold/25 bg-background p-6 md:p-8">
                 <p className="eyebrow">{p.category}</p>
                 <div className="mt-2 flex items-end justify-between gap-4">
                   <p className="font-head text-xl uppercase tracking-wide md:text-2xl">{p.belowLabel ?? p.caption}</p>
@@ -178,58 +180,45 @@ export function WorkStrip() {
   );
 }
 
-/* ---------- Services: big stacked rows with price ---------- */
-function priceLabel(p: { type: string; amount?: number; unit?: string; minimumHours?: number }) {
-  if (p.type === "custom") return "Custom quote";
-  const base = p.type === "hourly" ? `$${p.amount}/hr` : `From $${p.amount}`;
-  return p.unit ? `${base} ${p.unit}` : base;
-}
-
-const rowPhoto: Record<string, string | undefined> = Object.fromEntries(
-  portfolioPhotos.map((p) => [p.category.toLowerCase(), p.src]),
-);
-
-export function ServiceRows() {
-  const [active, setActive] = useState<string | null>(null);
-  const items = serviceCatalog;
-  const activePhoto = active ? rowPhoto[active] : undefined;
-  return (
-    <div className="relative">
-      {activePhoto && (
-        <img key={activePhoto} src={activePhoto} alt="" aria-hidden="true"
-          className="pointer-events-none absolute inset-0 hidden h-full w-full object-cover opacity-20 md:block" />
-      )}
-      <ul className="relative border-t border-border">
-        {items.map((s) => {
-          const key = s.group.toLowerCase();
-          return (
-            <li key={s.id} className="border-b border-border"
-              onMouseEnter={() => setActive(rowPhoto[key] ? key : null)}
-              onMouseLeave={() => setActive(null)}>
-              <Link to="/book" search={{ service: s.id }} data-cursor="book"
-                className="group flex min-h-16 items-center justify-between gap-4 py-5 transition-colors hover:text-gold md:py-6">
-                <span className="min-w-0">
-                  <span className="eyebrow block text-[0.6rem]">{s.group}</span>
-                  <span className="mt-1 block font-head text-2xl uppercase leading-tight tracking-wide md:text-4xl">{s.title}</span>
-                </span>
-                <span className="flex shrink-0 items-center gap-4">
-                  <span className="text-right text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground md:text-sm">{priceLabel(s.price)}</span>
-                  <ArrowUpRight className="h-5 w-5 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
+/* ---------- Photo-led service exploration ---------- */
+const serviceTiles = [
+  { title: "Photography", line: "Portraits, real estate, corporate, cinema stills.", anchor: "photography", photo: "democracy-got-soul" },
+  { title: "Video", line: "Music videos, commercials, corporate, real estate.", anchor: "video", photo: "man-of-destiny" },
+  { title: "Editing", line: "Your footage, graded and finished.", anchor: "editing", photo: "fourva-tech-bw" },
+  { title: "Marketing", line: "Content that gets your name seen.", anchor: "marketing", photo: "next-level-motivation" },
+  { title: "Events & Worship", line: "Coverage that tells the whole story.", anchor: "event-photo", photo: "fourva-tech-color" },
+  { title: "Retainers", line: "Ongoing content, every month.", anchor: "retainers", photo: "the-golden-hour" },
+];
+export function ServiceTiles() {
+  return <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+    {serviceTiles.map((tile) => {
+      const photo = portfolioPhotos.find((p) => p.src.includes(tile.photo));
+      if (!photo) return null;
+      return <Link key={tile.title} to="/services" hash={tile.anchor} className="group block min-w-0" data-cursor="view">
+        <div className="overflow-hidden bg-charcoal">
+          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" {...protectImage}
+            className="block h-auto w-full origin-top transition-transform duration-1000 group-hover:scale-[1.02] motion-reduce:transform-none" />
+        </div>
+        <div className="mt-5 border-t border-gold/40 pt-5">
+          <div className="flex items-center justify-between gap-3"><h3 className="font-head text-3xl uppercase">{tile.title}</h3><ArrowUpRight className="h-5 w-5 shrink-0 text-gold" /></div>
+          <p className="mt-3 text-sm text-muted-foreground">{tile.line}</p>
+          <p className="mt-4 text-xs uppercase tracking-widest text-gold">Explore</p>
+        </div>
+      </Link>;
+    })}
+  </div>;
 }
 
 /* ---------- Sticky mobile Book button ---------- */
 export function StickyBook() {
   const [show, setShow] = useState(false);
   useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.7);
+    const onScroll = () => {
+      const primaryVisible = Array.from(document.querySelectorAll("main [data-primary]" )).some((button) => {
+        const r = button.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight;
+      });
+      setShow(window.scrollY > window.innerHeight * 0.7 && !primaryVisible);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
