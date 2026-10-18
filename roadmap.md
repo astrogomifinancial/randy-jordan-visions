@@ -14,3 +14,9 @@
 - [x] Sticky mobile Book button
 - [x] Copy rewrite in Randy's voice (keep prices/names/facts)
 - [x] Now Booking band (dates line hidden), hidden testimonials, hidden before/after slider
+
+## Current page synchronization
+- [ ] Verify the shared header/footer and remove dead social destinations.
+- [ ] Update Services content, metadata, anchors, and shared catalog descriptions without changing prices.
+- [ ] Check all eight requested pages and booking links on phone, tablet, and desktop.
+- [ ] Publish the full site and verify every requested live page's source.
