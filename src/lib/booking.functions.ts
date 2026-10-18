@@ -32,7 +32,8 @@ export const submitBooking = createServerFn({ method: "POST" })
   .validator((d: unknown) => schema.parse(d))
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
-    const svc = getService(data.service)!;
+    const svc = getService(data.service);
+    if (!svc) throw new Error("Choose a service.");
     const isSession = svc.kind === "session";
     const serviceLabel = `${svc.group === svc.title ? svc.title : `${svc.group}: ${svc.title}`}`;
     const extras = [

@@ -6,7 +6,9 @@ import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { socials, projectTypes, serviceSections, creditLine } from "@/lib/site";
-import { budgetRanges } from "@/lib/booking-pricing";
+import { useServerFn } from "@tanstack/react-start";
+import { inquirySchema } from "@/lib/inquiry-schema";
+import { submitInquiry } from "@/lib/inquiry.functions";
 import { cn } from "@/lib/utils";
 import { Watermark, protectImage } from "@/components/site/watermark";
 
@@ -150,7 +152,7 @@ export function Placeholder({ label, className }: { label: string; className?: s
 
 export function GoldButton({ to, children, variant = "solid", search }: { to: string; children: ReactNode; variant?: "solid" | "ghost"; search?: Record<string, string> }) {
   return (
-    <Link to={to} search={search as never}
+    <Link data-primary={variant === "solid" ? "true" : undefined} to={to} search={search as never}
       className={cn(
         "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-all",
         variant === "solid"
@@ -181,39 +183,33 @@ export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [emailSent, setEmailSent] = useState(true);
+  const send = useServerFn(submitInquiry);
   const field = "w-full border-b border-input bg-transparent py-3 text-base outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-gold";
-  if (sent)
-    return (
-      <div className="border border-gold/40 p-10 text-center">
-        <p className="font-display text-2xl text-gold">Thank you.</p>
-        <p className="mt-3 text-sm text-muted-foreground">
-          This form isn't connected to an inbox yet (placeholder). Your details were not sent.
-        </p>
-      </div>
-    );
-  return (
-    <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="grid gap-6 md:grid-cols-2">
-      <input required name="name" placeholder="Name" className={field} />
-      <input required type="email" name="email" placeholder="Email" className={field} />
-      <input type="tel" name="phone" placeholder="Phone" className={field} />
-      <select required name="type" defaultValue="" className={cn(field, "bg-background")}>
-        <option value="" disabled>Project Type</option>
-        {projectTypes.map((t) => <option key={t}>{t}</option>)}
-      </select>
-      <input type="date" name="date" aria-label="Desired Date" className={field} />
-      <input name="location" placeholder="Location" className={field} />
-      <select name="budget" defaultValue="" className={cn(field, "bg-background md:col-span-2")}>
-        <option value="" disabled>Budget Range</option>
-        {budgetRanges.map((b) => <option key={b}>{b}</option>)}
-      </select>
-      <textarea required name="message" rows={4} placeholder="Tell us about your project" className={cn(field, "md:col-span-2 resize-none")} />
-      <div className="md:col-span-2">
-        <button type="submit" className="min-h-12 bg-gold px-9 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-gold-foreground hover:brightness-110">
-          Start My Project
-        </button>
-      </div>
-    </form>
-  );
+  if (sent) return <div className="border-t border-gold/40 py-10"><p className="font-display text-2xl text-gold">Request received.</p><p className="mt-3 text-sm text-muted-foreground">{emailSent ? "Thank you. Check your inbox. I'll respond within 24 hours." : "Your request is saved. Please call 478-578-4072 if you don't hear from us."}</p></div>;
+  return <form className="grid gap-6 md:grid-cols-2" onSubmit={async (e) => {
+    e.preventDefault(); const values = new FormData(e.currentTarget); setBusy(true); setError("");
+    try {
+      const data = inquirySchema.parse({ kind: "contact", fullName: values.get("name"), email: values.get("email"), phone: values.get("phone"), projectType: values.get("type"), date: values.get("date"), location: values.get("location"), budget: values.get("budget"), planning: values.get("message"), website: values.get("website") });
+      const result = await send({ data }); setEmailSent(result.emailSent); setSent(true);
+    } catch { setError("We couldn't send that request. Please try again or call 478-578-4072."); } finally { setBusy(false); }
+  }}>
+    <input required name="name" aria-label="Name" placeholder="Name" minLength={2} maxLength={100} autoComplete="name" className={field} />
+    <input required type="email" name="email" aria-label="Email" placeholder="Email" maxLength={255} autoComplete="email" className={field} />
+    <input type="tel" name="phone" aria-label="Phone" placeholder="Phone" maxLength={30} className={field} />
+    <select required name="type" aria-label="Project Type" defaultValue="" className={cn(field, "bg-background")}>
+      <option value="" disabled>Project Type</option>{projectTypes.map((t) => <option key={t}>{t}</option>)}
+    </select>
+    <input type="date" name="date" aria-label="Desired Date" className={field} />
+    <input name="location" aria-label="Location" placeholder="Location" maxLength={300} className={field} />
+    <label className="md:col-span-2 text-sm text-muted-foreground">Budget (optional)<select name="budget" defaultValue="Not sure yet" className={cn(field, "bg-background")}><option>Not sure yet</option><option>Prefer to discuss</option></select></label>
+    <textarea required name="message" aria-label="Tell us about your project" rows={4} maxLength={3000} placeholder="Tell us about your project" className={cn(field, "md:col-span-2 resize-none")} />
+    <input name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" defaultValue="" />
+    {error && <p role="alert" className="md:col-span-2 text-sm text-destructive">{error}</p>}
+    <div className="md:col-span-2"><Button data-primary="true" type="submit" disabled={busy} className="min-h-12 bg-gold px-9 text-[0.72rem] font-bold uppercase tracking-[0.28em] text-gold-foreground hover:bg-gold/90">{busy ? "Sending…" : "Start My Project"}</Button></div>
+  </form>;
 }
 
 export function CategoryCard({ name, no, description, cover, coverAlt, preserveAspectRatio = false, embeddedTitle = false, watermark, setting = "Middle Georgia" }: { setting?: string; watermark?: "bottom-right" | "top-right" | "top-left"; name: string; no: string; description: string; cover?: string; coverAlt?: string; preserveAspectRatio?: boolean; embeddedTitle?: boolean }) {
