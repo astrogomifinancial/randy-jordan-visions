@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -91,44 +91,6 @@ export function Magnetic({ children }: { children: ReactNode }) {
   return <div ref={ref} className="magnetic inline-block">{children}</div>;
 }
 
-/* ---------- Custom cursor (desktop only) ---------- */
-export function Cursor() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [label, setLabel] = useState("");
-  const [enabled, setEnabled] = useState(false);
-  useEffect(() => {
-    if (reduceMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    setEnabled(true);
-    const el = ref.current;
-    if (!el) return;
-    let x = 0, y = 0, cx = 0, cy = 0, raf = 0;
-    const onMove = (e: MouseEvent) => { x = e.clientX; y = e.clientY; };
-    const tick = () => {
-      cx += (x - cx) * 0.2; cy += (y - cy) * 0.2;
-      el.style.transform = `translate3d(${cx}px, ${cy}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(tick);
-    };
-    const onOver = (e: MouseEvent) => {
-      const t = (e.target as HTMLElement).closest?.("[data-cursor]") as HTMLElement | null;
-      setLabel(t?.dataset.cursor ?? "");
-    };
-    window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseover", onOver);
-    raf = requestAnimationFrame(tick);
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseover", onOver);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-  if (!enabled) return null;
-  return (
-    <div ref={ref} aria-hidden="true"
-      className={cn("cursor-ring", label && "cursor-ring-active")}>
-      {label && <span className="text-[0.55rem] font-bold uppercase tracking-[0.2em] text-gold">{label}</span>}
-    </div>
-  );
-}
 
 /* ---------- Horizontal work strip (desktop) / vertical (mobile) ---------- */
 export function WorkStrip() {
