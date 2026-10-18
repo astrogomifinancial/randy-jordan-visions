@@ -256,7 +256,7 @@ function Book() {
 function Card({ active, onClick, children }: { active: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
     <Button variant="ghost" type="button" aria-pressed={active} onClick={onClick}
-      className={cn("block min-h-28 w-full border p-6 text-left transition-colors", active ? "border-gold bg-gold/5" : "border-border hover:border-gold/60")}>
+      className={cn("block h-auto min-h-28 min-w-0 w-full whitespace-normal border p-6 text-left transition-colors", active ? "border-gold bg-gold/5" : "border-border hover:border-gold/60")}>
       {children}
     </Button>
   );
