@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work")({
   validateSearch: z.object({ c: z.enum(["Events", "Worship", "Portraits", "Nature"]).optional().catch(undefined) }),
-  head: () => meta("Portfolio: Events, Worship, Portraits & Nature | AMG", "Events, worship, portraits and nature — cinematic work by Astrogomi Media Group in Middle Georgia."),
+  head: () => meta("Portfolio: Events, Worship, Portraits & Nature | AMG", "Events, worship, portraits and nature. Cinematic work by Astrogomi Media Group in Middle Georgia."),
   component: Work,
 });
 
@@ -20,7 +20,7 @@ function Work() {
   const tabs = ["All", ...categories];
   return (
     <>
-      <PageHero eyebrow="Work" title="Cinematic Portfolio" sub="Stories we've told — through the lens, on location." />
+      <PageHero eyebrow="Work" title="Cinematic Portfolio" sub="Stories we've told, through the lens, on location." />
       <section className="py-16">
         <div className="container-ag">
           <div className="flex gap-2 overflow-x-auto pb-4">
