@@ -5,7 +5,7 @@ import { albumPhotos, investFest } from "@/lib/site";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/work_/invest-fest-2026")({
-  head: () => meta("Invest Fest 2026", "Invest Fest 2026 event coverage by Astrogomi Media Group — the energy, the people, and the moments."),
+  head: () => meta("Invest Fest 2026", "Invest Fest 2026 event coverage by Astrogomi Media Group. The energy, the people, and the moments."),
   component: Album,
 });
 
