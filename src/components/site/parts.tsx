@@ -137,7 +137,7 @@ export function Footer() {
 /** Clearly labeled slot for real photos/videos still to come. */
 export function Placeholder({ label, className }: { label: string; className?: string }) {
   return (
-    <div className={cn("relative flex items-center justify-center overflow-hidden border border-dashed border-gold/30 bg-charcoal letterbox", className)}>
+    <div className={cn("relative flex items-center justify-center overflow-hidden border border-dashed border-gold/30 bg-charcoal", className)}>
       <div className="flex flex-col items-center gap-2 p-4 text-center">
         <ImageIcon className="h-6 w-6 text-gold/60" />
         <span className="text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-muted-foreground">Placeholder</span>
@@ -167,7 +167,7 @@ export function Crest({ className }: { className?: string }) {
 
 export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title: ReactNode; sub?: string; logo?: boolean }) {
   return (
-    <section className="letterbox border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
+    <section className="border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
       <div className="container-ag fade-up">
         {logo && <Crest className="mb-8 w-40 md:w-52" />}
         <p className="eyebrow">{eyebrow}</p>
