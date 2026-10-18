@@ -1,0 +1,4 @@
+CREATE TABLE public.site_inquiries (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), created_at timestamptz NOT NULL DEFAULT now(), kind text NOT NULL CHECK (kind IN ('pricing-guide','contact')), full_name text NOT NULL CHECK (length(full_name) BETWEEN 2 AND 100), email text NOT NULL CHECK (length(email) <= 255), details jsonb NOT NULL DEFAULT '{}'::jsonb, owner_email_status text NOT NULL DEFAULT 'pending', visitor_email_status text NOT NULL DEFAULT 'pending');
+GRANT ALL ON public.site_inquiries TO service_role;
+ALTER TABLE public.site_inquiries ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Server manages private inquiries" ON public.site_inquiries FOR ALL TO service_role USING (true) WITH CHECK (true);
