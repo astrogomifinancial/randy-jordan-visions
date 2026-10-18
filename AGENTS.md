@@ -16,3 +16,4 @@
 - Mark photographs with embedded titles in portfolio data so cover and gallery labels render below the uncropped image while the lightbox retains its full caption; this prevents labels colliding with supplied artwork.
 - Portfolio watermark is one live overlay component (src/components/site/watermark.tsx) configured in one place and always rendered bottom-right; never bake watermarks into files. Gallery photos open full screen on double-click/double-tap only (photo-gallery.tsx).
 - All prices live in src/lib/booking-pricing.ts (serviceCatalog); Services, Retainers, Booking and the contact form read from it so prices never drift.
+- Render the single shared Header and Footer only around Outlet in the root route so direct page loads and client navigation cannot diverge.

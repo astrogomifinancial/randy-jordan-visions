@@ -24,10 +24,11 @@ const icons: Record<string, typeof Instagram> = {
 };
 
 export function SocialIcons({ className }: { className?: string }) {
-  if (!socials.length) return null;
+  const realSocials = socials.filter((s) => /^https:\/\//.test(s.href) && icons[s.name]);
+  if (!realSocials.length) return null;
   return (
     <div className={cn("flex items-center gap-1", className)}>
-      {socials.map((s) => {
+      {realSocials.map((s) => {
         const I = icons[s.name];
         return (
           <a key={s.name} href={s.href} aria-label={s.name} className="inline-flex h-11 w-11 items-center justify-center text-muted-foreground transition-colors hover:text-gold">

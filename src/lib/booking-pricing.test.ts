@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import { estimate, getService, priceLabel } from "./booking-pricing";
 
-const label = (id: string) => priceLabel(getService(id)!.price);
+const label = (id: string) => {
+  const service = getService(id);
+  if (!service) throw new Error(`Missing service: ${id}`);
+  return priceLabel(service.price);
+};
 
 describe("booking estimate", () => {
   it("session 1 wardrobe is $150", () => expect(estimate("portraits", 1)).toBe("$150"));
