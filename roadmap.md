@@ -16,7 +16,7 @@
 - [x] Now Booking band (dates line hidden), hidden testimonials, hidden before/after slider
 
 ## Current page synchronization
-- [ ] Verify the shared header/footer and remove dead social destinations.
-- [ ] Update Services content, metadata, anchors, and shared catalog descriptions without changing prices.
-- [ ] Check all eight requested pages and booking links on phone, tablet, and desktop.
-- [ ] Publish the full site and verify every requested live page's source.
+- [x] Verify the shared header/footer and remove dead social destinations.
+- [x] Update Services content, metadata, anchors, and shared catalog descriptions without changing prices.
+- [x] Check all eight requested pages and booking links on phone, tablet, and desktop.
+- [x] Publish the full site and verify every requested live page's source.
