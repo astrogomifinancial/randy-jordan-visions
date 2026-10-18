@@ -204,7 +204,7 @@ export function ContactForm() {
     </select>
     <input type="date" name="date" aria-label="Desired Date" className={field} />
     <input name="location" aria-label="Location" placeholder="Location" maxLength={300} className={field} />
-    <label className="md:col-span-2 text-sm text-muted-foreground">Budget (optional)<select name="budget" defaultValue="Not sure yet" className={cn(field, "bg-background")}><option>Not sure yet</option><option>Prefer to discuss</option></select></label>
+    <label className="md:col-span-2 text-sm text-muted-foreground">Budget (optional)<input name="budget" maxLength={40} defaultValue="Not sure yet" className={field} /></label>
     <textarea required name="message" aria-label="Tell us about your project" rows={4} maxLength={3000} placeholder="Tell us about your project" className={cn(field, "md:col-span-2 resize-none")} />
     <input name="website" className="hidden" tabIndex={-1} aria-hidden="true" autoComplete="off" defaultValue="" />
     {error && <p role="alert" className="md:col-span-2 text-sm text-destructive">{error}</p>}

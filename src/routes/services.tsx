@@ -50,7 +50,7 @@ function ServiceCard({ s }: { s: ServiceItem }) {
   return (
     <Accordion type="single" collapsible>
       <AccordionItem value={s.id} id={s.id} className="min-w-0 scroll-mt-44 border-gold/25">
-        <AccordionTrigger aria-label={`Details: ${s.title}`} className="group gap-6 py-8 hover:no-underline [&>svg]:hidden">
+        <AccordionTrigger aria-label={`Details: ${s.title}`} className="group gap-6 py-8 font-sans hover:no-underline [&>svg]:hidden">
           <span className="min-w-0"><span className="block font-display text-2xl uppercase leading-snug md:text-3xl">{s.title}</span>
             {s.blurb && <span className="mt-3 block text-sm font-normal leading-relaxed text-muted-foreground">{s.blurb}</span>}
           </span>
