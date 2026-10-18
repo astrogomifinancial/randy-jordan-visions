@@ -1,11 +1,12 @@
 import crest from "@/assets/logo-crest.png.asset.json";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
-import { GoldButton, ContactForm, NowBooking } from "@/components/site/parts";
-import { Reveal, WordLines, Ticker, Magnetic, WorkStrip, ServiceRows, StickyBook, Testimonials, BeforeAfter } from "@/components/site/motion";
-import { creditLine } from "@/lib/site";
+import { GoldButton, ContactForm } from "@/components/site/parts";
+import { Reveal, WordLines, Ticker, Magnetic, WorkStrip, ServiceTiles, StickyBook, Testimonials, BeforeAfter } from "@/components/site/motion";
+import { PricingGuide } from "@/components/site/pricing-guide";
+import { creditLine, categories } from "@/lib/site";
 
 const heroSub = "Photography. Video. Editing. Marketing. Middle Georgia.";
 
@@ -24,7 +25,10 @@ const whoWeServe = ["Individuals & Families", "Businesses & Brands", "Real Estat
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/")({
-  head: () => meta("Photography, Video & Marketing in Middle Georgia", "A full-service media production company. Photography, video, editing, and marketing, from concept to final cut."),
+  head: () => ({
+    ...meta("Photography, Video & Marketing in Middle Georgia", "A full-service media production company. Photography, video, editing, and marketing, from concept to final cut."),
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "LocalBusiness", name: "Astrogomi Media Group", alternateName: "AMG", url: "https://astrogomimedia.com", telephone: "+1-478-578-4072", email: "AstrogomiMedia@gmail.com", areaServed: "Middle Georgia" }) }],
+  }),
   component: Home,
 });
 
@@ -109,11 +113,11 @@ function Home() {
         <div className="container-ag">
           <Reveal>
             <p className="eyebrow">What We Do</p>
-            <h2 className="mt-4 font-head text-5xl uppercase leading-none md:text-7xl">Pick your <em className="font-accent lowercase italic text-gold">production</em>.</h2>
-            <p className="mt-6 max-w-xl text-muted-foreground">Every service, priced up front. Tap one to start your booking.</p>
+            <h2 className="mt-4 font-head text-5xl uppercase leading-none md:text-7xl">What We Do</h2>
+            <p className="mt-6 max-w-xl text-muted-foreground">Find what fits. We'll take it from there.</p>
           </Reveal>
-          <div className="mt-14"><ServiceRows /></div>
-          <p className="mt-8 text-sm text-muted-foreground">Pick a date. We'll handle the rest.</p>
+          <div className="mt-14"><ServiceTiles /></div>
+          <div className="mt-10"><PricingGuide full /></div>
         </div>
       </section>
 
@@ -134,10 +138,10 @@ function Home() {
         <div className="container-ag md:px-0 md:py-24">
           <Reveal className="md:px-10">
             <p className="eyebrow">Our Work</p>
-            <h2 className="mt-4 font-head text-5xl uppercase leading-none md:text-7xl">Stop scrolling.<br />Start booking.</h2>
+            <h2 className="mt-4 font-head text-5xl uppercase leading-none md:text-7xl">Featured Work</h2>
           </Reveal>
           <div className="mt-14"><WorkStrip /></div>
-          <div className="mt-10 md:px-10"><NowBooking /></div>
+          <nav aria-label="Portfolio categories" className="mt-10 flex flex-wrap gap-x-8 gap-y-4 md:px-10">{categories.map((c) => <Link key={c} to="/work" search={{ c }} className="text-sm text-muted-foreground hover:text-gold">{c}</Link>)}</nav>
         </div>
       </section>
 
@@ -187,7 +191,7 @@ function Home() {
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
               Your church, your venue, your home, your favorite outdoor spot. We bring the camera and the production to where your story is happening.
             </p>
-            <div className="mt-10"><Magnetic><GoldButton to="/contact">Plan Your Project</GoldButton></Magnetic></div>
+            <div className="mt-10"><Magnetic><GoldButton to="/contact" variant="ghost">Plan Your Project</GoldButton></Magnetic></div>
           </Reveal>
         </div>
       </section>

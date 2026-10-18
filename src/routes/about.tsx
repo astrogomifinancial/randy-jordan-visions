@@ -4,7 +4,7 @@ import { PageHero, GoldButton } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("About", "We have stories to tell. Astrogomi Media Group uses photography, videography, cinematography and film to capture moments and preserve the feeling."),
+  head: () => meta("About Randy L. Jordan | Astrogomi Media Group (AMG)", "We have stories to tell. Astrogomi Media Group uses photography, videography, cinematography and film to capture moments and preserve the feeling."),
   component: About,
 });
 
@@ -25,7 +25,7 @@ const time = ["Time keeps moving.", "People change.", "Children grow.", "Busines
 function About() {
   return (
     <>
-      <PageHero logo eyebrow="About AMG Group" title={<>We Have <span className="text-gold">Stories to Tell.</span></>} />
+      <PageHero logo eyebrow="About AMG Group" title={<>We Have <span className="text-gold">Stories to Tell.</span></>} sub="Randy L. Jordan is a photographer and videographer based in Middle Georgia, serving McRae, Covington, and beyond." />
       <section className="py-20">
         <div className="container-ag grid gap-12 lg:grid-cols-2 lg:items-start">
           <img src={hero.url} alt="Randy L. Jordan, founder of Astrogomi Media Group" loading="lazy" className="w-full lg:sticky lg:top-28" />
@@ -47,13 +47,14 @@ function About() {
             <p className="text-foreground">That's what we do.</p>
             <p>We don't simply want to show you what happened. <span className="text-foreground">We want you to feel it.</span></p>
             <p>We want to capture the passion, the personality, the emotion, the atmosphere, and the story—and put it on screen in a way that allows you to experience it again.</p>
-            <p>Whether we're photographing a family, filming a wedding, capturing a business, creating cinematic content, shooting a music video, documenting a moment, or helping bring a film to life, the mission remains the same:</p>
+            <p>Whether we're photographing a family, covering an event, capturing a worship service, creating cinematic content, shooting a music video, or helping bring a film to life, the mission remains the same:</p>
             <div className="space-y-1 py-2 font-display text-2xl text-foreground">
               <p>Tell the story.</p><p>Capture the moment.</p><p className="text-gold">Preserve the feeling.</p>
             </div>
-            <p>This is Astrogomi Media Group.</p>
+            <p>This is Astrogomi Media Group (AMG).</p>
             <p className="font-display text-3xl text-foreground">We Create.<br /><span className="text-gold">We Tell Your Story.</span></p>
             <p className="font-script text-4xl text-gold">Randy L. Jordan</p>
+            <p>Now booking weddings, family sessions, and real estate.</p>
             <div className="pt-4"><GoldButton to="/contact">Start Your Project</GoldButton></div>
           </div>
         </div>

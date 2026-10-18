@@ -13,7 +13,7 @@ import if5 from "@/assets/invest-fest-2026-05.jpg.asset.json";
 import bbe1 from "@/assets/event-team-bbe-atlanta-01.jpg.asset.json";
 import nlm1 from "@/assets/event-next-level-motivation-01.jpg.asset.json";
 
-import { serviceCatalog } from "./booking-pricing";
+import { contactGroups } from "./inquiry-schema";
 
 export type Category = "Events" | "Worship" | "Portraits" | "Nature";
 
@@ -149,8 +149,14 @@ export function albumPhotos(slug: string) {
   return portfolioPhotos.filter((photo) => photo.album === slug);
 }
 
-// Contact form Project Type list mirrors the booking service catalog.
-export const projectTypes = [...serviceCatalog.map((s) => s.title)];
+// Featured strip resolves only real photos from the same collection used by Work.
+const featuredOrder = ["fourva-tech-color", "fire-on-the-steps", "democracy-got-soul", "the-golden-hour", "man-of-destiny", "lights-above-the-fence", "the-eagles-view"];
+export const featuredPhotos = featuredOrder.flatMap((name) => {
+  const photo = portfolioPhotos.find((p) => p.src.includes(name));
+  return photo ? [photo] : [];
+});
+
+export const projectTypes = [...contactGroups];
 
 export const serviceSections = [
   { id: "photography", label: "Photography" },

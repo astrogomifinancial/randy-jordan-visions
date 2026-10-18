@@ -1,6 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, GoldButton, NowBooking } from "@/components/site/parts";
-import { priceLabel, pricingNote, serviceCatalog, sessionPackages, type ServiceGroup, type ServiceItem, type Wardrobes } from "@/lib/booking-pricing";
+import { priceLabel, serviceCatalog, sessionPackages, type ServiceGroup, type ServiceItem, type Wardrobes } from "@/lib/booking-pricing";
+import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { PricingGuide } from "@/components/site/pricing-guide";
+import { Plus } from "lucide-react";
 import { serviceSections } from "@/lib/site";
 
 const title = "Photography, Video, Editing & Marketing Services | Astrogomi Media (AMG)";
@@ -45,32 +48,26 @@ const byGroup = (g: ServiceGroup) => serviceCatalog.filter((s) => s.group === g)
 
 function ServiceCard({ s }: { s: ServiceItem }) {
   return (
-    <article id={s.id} className="grid min-w-0 scroll-mt-44 gap-6 border-t border-gold/25 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] md:gap-12 md:py-10">
-      <div className="min-w-0">
-      <h3 className="font-display text-2xl uppercase leading-snug md:text-4xl">{s.title}</h3>
-      {s.blurb && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.blurb}</p>}
-      {s.kind === "session" && (
-        <ul className="mt-4 space-y-2 text-sm text-foreground/85">
-          {([1, 2, 3] as Wardrobes[]).map((w) => (
-            <li key={w} className="flex flex-wrap justify-between gap-x-3 border-b border-border/60 pb-2">
-              <span>{w} wardrobe{w > 1 ? "s" : ""} · {sessionPackages[w].duration} · {sessionPackages[w].photos} edited photos</span>
-              <span className="text-gold">${sessionPackages[w].price}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-      {s.includes && (
-        <ul className="mt-4 space-y-1.5 text-sm text-foreground/85">
-          {s.includes.map((i) => <li key={i} className="flex gap-2"><span className="text-gold">·</span>{i}</li>)}
-        </ul>
-      )}
-      </div>
-      <div className="min-w-0 md:text-right">
-        <p className="eyebrow">{s.price.type === "custom" ? "Pricing" : "Starting at"}</p>
-        <p className="mt-1 font-display text-2xl text-gold">{priceLabel(s.price)}</p>
-        <div className="mt-5"><GoldButton to="/book" search={{ service: s.id }} variant="ghost">Book This</GoldButton></div>
-      </div>
-    </article>
+    <Accordion type="single" collapsible>
+      <AccordionItem value={s.id} id={s.id} className="min-w-0 scroll-mt-44 border-gold/25">
+        <AccordionTrigger aria-label={`Details: ${s.title}`} className="group gap-6 py-8 hover:no-underline [&>svg]:hidden">
+          <span className="min-w-0"><span className="block font-display text-2xl uppercase leading-snug md:text-3xl">{s.title}</span>
+            {s.blurb && <span className="mt-3 block text-sm font-normal leading-relaxed text-muted-foreground">{s.blurb}</span>}
+          </span>
+          <span className="flex shrink-0 items-center gap-2 text-xs font-normal text-muted-foreground">Details<Plus className="h-4 w-4 text-gold transition-transform group-data-[state=open]:rotate-45" /></span>
+        </AccordionTrigger>
+        <AccordionContent className="pb-8">
+          {s.kind === "session" && <ul className="space-y-3 text-sm text-muted-foreground">
+            {([1, 2, 3] as Wardrobes[]).map((w) => <li key={w} className="flex flex-wrap justify-between gap-3 border-b border-border pb-3"><span>{w} wardrobe{w > 1 ? "s" : ""} · {sessionPackages[w].duration} · {sessionPackages[w].photos} edited photos</span><span className="text-gold">${sessionPackages[w].price}</span></li>)}
+          </ul>}
+          {s.includes && <ul className="space-y-2 text-sm text-muted-foreground">{s.includes.map((i) => <li key={i}>· {i}</li>)}</ul>}
+          {s.group === "Editing" && <p className="mt-3 text-sm text-muted-foreground">Color grading is included.</p>}
+          <p className="mt-5 text-sm font-normal text-gold">{s.price.type === "custom" ? "Custom quote" : priceLabel(s.price).replace(/^From /, "Starting at ").replace(/^\$/, "Starting at $")}</p>
+          <p className="mt-3 text-xs text-muted-foreground">All prices are starting prices. Final quotes are confirmed after your request.</p>
+          <div className="mt-5"><GoldButton to="/book" search={{ service: s.id }} variant="ghost">Book This</GoldButton></div>
+        </AccordionContent>
+      </AccordionItem>
+    </Accordion>
   );
 }
 
@@ -121,21 +118,14 @@ function Services() {
       <section id="retainers" className="scroll-mt-40 border-b border-border py-16 md:py-24">
         <div className="container-ag">
           <h2 className="text-3xl md:text-5xl">Monthly Retainers</h2>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3">
-            {retainers.map((r) => (
-              <Link key={r.id} to="/retainers" className="block border border-border bg-charcoal p-6 transition-colors hover:border-gold/60">
-                <p className="eyebrow">{r.title.replace(" Retainer", "")}</p>
-                <p className="mt-2 font-display text-3xl text-gold">{priceLabel(r.price)}</p>
-              </Link>
-            ))}
-          </div>
+          <div className="mt-10">{retainers.map((r) => <ServiceCard key={r.id} s={r} />)}</div>
           <div className="mt-8"><GoldButton to="/retainers" variant="ghost">See Retainer Details</GoldButton></div>
         </div>
       </section>
 
       <section className="py-16 md:py-20">
         <div className="container-ag">
-          <p className="border-l-2 border-gold pl-4 text-sm text-muted-foreground">{pricingNote}</p>
+          <PricingGuide />
           <div className="mt-10"><NowBooking /></div>
         </div>
       </section>

@@ -49,12 +49,12 @@ function Retainers() {
         sub="A monthly partnership that keeps your brand, church, or business visible without you chasing content." />
       <section className="py-16 md:py-24">
         <div className="container-ag">
-          <div className="grid gap-4 md:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-3">
             {plans.map((p) => (
-              <article key={p.id} className={`relative flex min-w-0 flex-col border bg-charcoal p-6 md:p-8 ${p.popular ? "border-gold" : "border-border"}`}>
-                {p.popular && <p className="eyebrow mb-3 text-gold">Most Popular</p>}
+              <article key={p.id} className={`relative flex min-w-0 flex-col border bg-charcoal p-8 md:p-10 ${p.popular ? "border-gold" : "border-border"}`}>
+                {p.popular && <p className="eyebrow mb-5 w-fit border border-gold/50 px-3 py-2 text-gold">Most Popular</p>}
                 <h2 className="font-display text-2xl">{p.title.replace(" Retainer", "")}</h2>
-                <p className="mt-4 font-display text-4xl text-gold">{priceLabel(p.price)}</p>
+                <p className="mt-6 text-2xl font-normal text-gold">{priceLabel(p.price)}</p>
                 {p.includes && (
                   <ul className="mt-6 space-y-2 text-sm text-foreground/85">
                     {p.includes.map((i) => <li key={i} className="flex gap-2"><span className="text-gold">—</span>{i}</li>)}
