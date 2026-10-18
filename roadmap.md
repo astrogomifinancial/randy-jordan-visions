@@ -21,7 +21,7 @@
 - [x] Add saved pricing-guide requests and connect contact requests with owner and visitor emails.
 - [ ] Add Fire on the Steps to Worship and the homepage strip: blocked by missing photo upload.
 - [ ] Add pricing PDF link to automatic replies: blocked by missing PDF upload.
-- [ ] Test requests and responsive links, then publish and verify.
+- [x] Test saved requests, owner/visitor emails, responsive links, prices and viewer; request full-site publishing. Deployment completion remains unverified.
 - [x] Verify the shared header/footer and remove dead social destinations.
 - [x] Update Services content, metadata, anchors, and shared catalog descriptions without changing prices.
 - [x] Check all eight requested pages and booking links on phone, tablet, and desktop.
