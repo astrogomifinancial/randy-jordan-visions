@@ -3,9 +3,9 @@ import { PageHero, GoldButton, NowBooking } from "@/components/site/parts";
 import { priceLabel, pricingNote, serviceCatalog, sessionPackages, type ServiceGroup, type ServiceItem, type Wardrobes } from "@/lib/booking-pricing";
 import { serviceSections } from "@/lib/site";
 
-const title = "Photography, Video, Editing & Marketing Services | Astrogomi Media";
+const title = "Photography, Video, Editing & Marketing Services | Astrogomi Media (AMG)";
 const description =
-  "Photography, video, editing, and marketing from Astrogomi Media Group in Middle Georgia. Starting prices for portraits, real estate, music videos, and more.";
+  "Photography, video, editing and marketing in Middle Georgia. Explore starting prices for portraits, events, real estate, music videos & brand content.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,6 +33,8 @@ export const Route = createFileRoute("/services")({
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
   }),
@@ -43,8 +45,9 @@ const byGroup = (g: ServiceGroup) => serviceCatalog.filter((s) => s.group === g)
 
 function ServiceCard({ s }: { s: ServiceItem }) {
   return (
-    <article id={s.id} className="flex min-w-0 scroll-mt-44 flex-col border border-border bg-charcoal p-6 md:p-8">
-      <h3 className="font-display text-xl leading-snug md:text-2xl">{s.title}</h3>
+    <article id={s.id} className="grid min-w-0 scroll-mt-44 gap-6 border-t border-gold/25 py-8 md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] md:gap-12 md:py-10">
+      <div className="min-w-0">
+      <h3 className="font-display text-2xl uppercase leading-snug md:text-4xl">{s.title}</h3>
       {s.blurb && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.blurb}</p>}
       {s.kind === "session" && (
         <ul className="mt-4 space-y-2 text-sm text-foreground/85">
@@ -58,10 +61,11 @@ function ServiceCard({ s }: { s: ServiceItem }) {
       )}
       {s.includes && (
         <ul className="mt-4 space-y-1.5 text-sm text-foreground/85">
-          {s.includes.map((i) => <li key={i} className="flex gap-2"><span className="text-gold">—</span>{i}</li>)}
+          {s.includes.map((i) => <li key={i} className="flex gap-2"><span className="text-gold">·</span>{i}</li>)}
         </ul>
       )}
-      <div className="mt-auto pt-6">
+      </div>
+      <div className="min-w-0 md:text-right">
         <p className="eyebrow">{s.price.type === "custom" ? "Pricing" : "Starting at"}</p>
         <p className="mt-1 font-display text-2xl text-gold">{priceLabel(s.price)}</p>
         <div className="mt-5"><GoldButton to="/book" search={{ service: s.id }} variant="ghost">Book This</GoldButton></div>
@@ -75,7 +79,7 @@ function Group({ id, title, items, after }: { id: string; title: string; items: 
     <section id={id} className="scroll-mt-40 border-b border-border py-16 md:py-24">
       <div className="container-ag">
         <h2 className="text-3xl md:text-5xl">{title}</h2>
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10">
           {items.map((s) => <ServiceCard key={s.id} s={s} />)}
         </div>
         {after}
@@ -91,7 +95,7 @@ function Services() {
       <PageHero eyebrow="Services" title="Services"
         sub="A full-service media production company. Photography, video, editing, and marketing, from concept to final cut." />
 
-      <nav aria-label="Service sections" className="sticky top-20 z-40 border-b border-border bg-background/90 backdrop-blur-md md:top-24">
+      <nav aria-label="Service sections" className="sticky top-20 z-40 border-b border-gold/25 bg-background md:top-24">
         <div className="container-ag flex gap-1 overflow-x-auto py-2 [scrollbar-width:none]">
           {serviceSections.map((s) => (
             <a key={s.id} href={s.id === "retainers" ? "#retainers" : `#${s.id}`}
@@ -137,9 +141,9 @@ function Services() {
       </section>
 
       <section className="letterbox border-t border-border py-24 md:py-32">
-        <div className="container-ag max-w-3xl text-center">
+        <div className="container-ag">
           <h2 className="text-4xl md:text-6xl">Ready to tell your story?<br /><span className="text-gold">Let's make it happen.</span></h2>
-          <div className="mt-10 flex flex-wrap justify-center gap-4">
+          <div className="mt-10 flex flex-wrap gap-4">
             <GoldButton to="/book">Book a Shoot</GoldButton>
             <GoldButton to="/book" search={{ service: "custom" }} variant="ghost">Request a Custom Quote</GoldButton>
           </div>
