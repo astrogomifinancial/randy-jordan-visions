@@ -210,7 +210,7 @@ export function ServiceRows() {
                 className="group flex min-h-16 items-center justify-between gap-4 py-5 transition-colors hover:text-gold md:py-6">
                 <span className="min-w-0">
                   <span className="eyebrow block text-[0.6rem]">{s.group}</span>
-                  <span className="mt-1 block truncate font-head text-2xl uppercase leading-none tracking-wide md:text-4xl">{s.title}</span>
+                  <span className="mt-1 block font-head text-2xl uppercase leading-tight tracking-wide md:text-4xl">{s.title}</span>
                 </span>
                 <span className="flex shrink-0 items-center gap-4">
                   <span className="text-right text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground md:text-sm">{priceLabel(s.price)}</span>
