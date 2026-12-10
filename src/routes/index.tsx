@@ -3,6 +3,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
+import heroDesktopAvif from "@/assets/optimized/hero-desktop-background.avif";
+import heroMobileAvif from "@/assets/optimized/hero-mobile-background.avif";
+import crestAvif from "@/assets/optimized/logo-crest.avif";
 import { GoldButton, ContactForm } from "@/components/site/parts";
 import { Reveal, WordLines, Ticker, Magnetic, WorkStrip, ServiceTiles, StickyBook, Testimonials, BeforeAfter } from "@/components/site/motion";
 import { PricingGuide } from "@/components/site/pricing-guide";
@@ -66,14 +69,16 @@ function Home() {
             <video src={showreel.src} poster={heroDesktop.url} autoPlay muted loop playsInline className="h-full w-full object-cover object-center" />
           ) : (
             <picture className="block h-full w-full">
+              <source media="(max-width: 767px)" type="image/avif" srcSet={heroMobileAvif} />
               <source media="(max-width: 767px)" srcSet={heroMobile.url} />
+              <source type="image/avif" srcSet={heroDesktopAvif} />
               <img src={heroDesktop.url} alt="Randy L. Jordan of Astrogomi Media Group" fetchPriority="high" className="h-full w-full object-cover object-center" />
             </picture>
           )}
         </div>
         <div className="container-ag home-hero-content relative z-10">
           <div className="home-hero-copy">
-            <img src={crest.url} alt="Astrogomi Media Group crest" className="crest-glow h-auto w-44 md:w-56" />
+            <picture className="contents"><source type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" width={480} height={331} className="crest-glow h-auto w-44 md:w-56" /></picture>
             <h1 className="mt-8 font-head text-6xl uppercase leading-[0.95] tracking-tight md:text-8xl lg:text-9xl">
               <WordLines lines={[<>We Create.</>, <>We Tell <em className="font-accent lowercase italic text-gold">your</em> Story.</>]} />
             </h1>

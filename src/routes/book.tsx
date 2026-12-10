@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import crest from "@/assets/logo-crest.png.asset.json";
+import crestAvif from "@/assets/optimized/logo-crest.avif";
 import { PageHero } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
@@ -266,7 +267,7 @@ function ThankYou() {
   return (
     <section className="py-24 md:py-36">
       <div className="container-ag max-w-2xl text-center">
-        <img src={crest.url} alt="Astrogomi Media Group" className="mx-auto h-auto w-40" />
+        <picture className="contents"><source type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group" className="mx-auto h-auto w-40" /></picture>
         <h1 className="mt-8 text-4xl md:text-5xl">Request received.</h1>
         <p className="mt-4 text-muted-foreground">Thank you. I'll respond within 24 hours. This is a request, not a confirmed booking.</p>
         <p className="eyebrow mt-12">What happens next</p>

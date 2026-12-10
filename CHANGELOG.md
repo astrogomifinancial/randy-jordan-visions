@@ -1,0 +1,17 @@
+# Changelog
+
+## 2026-12-09 — branch `site-update` (not live yet)
+
+### Speed: smaller logos and hero photo
+- Added AVIF copies of the home-page hero photos and the three logos in `src/assets/optimized/`.
+- Browsers that support AVIF (almost all current ones) get the small file; older browsers still get the original.
+- Size per load: crest 918 KB → 55 KB, header logo 207 KB → 14 KB, footer/watermark logo 269 KB → 36 KB,
+  desktop hero 402 KB → 115 KB, mobile hero 339 KB → 82 KB.
+- Measured before (live site, desktop, built-in browser): ~3.1 MB downloaded, largest image visible at ~4.0 s.
+
+### Undo
+- Every change is on the `site-update` branch; `main` is untouched at commit `0f63701`.
+
+### Next
+- Build and check on a Lovable preview, then measure "after".
+- Compress portfolio photos (Invest Fest, Democracy Got Soul, Eagle's View, Golden Hour).
