@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Photo } from "@/components/site/photo";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -124,7 +125,7 @@ export function WorkStrip() {
           {photos.map((p, i) => (
             <Link key={p.src} to="/work" search={{ c: p.category }} data-cursor="view"
               className="group relative block w-full shrink-0 overflow-hidden border border-border bg-charcoal md:w-[62vw] lg:w-[48vw]">
-              <img src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height}
+              <Photo src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height}
                 {...protectImage} className="block h-[58vh] w-full object-contain object-top md:h-[70vh]" />
               <Watermark />
               <div className="border-t border-gold/25 bg-background p-6 md:p-8">
@@ -158,7 +159,7 @@ export function ServiceTiles() {
       if (!photo) return null;
       return <Link key={tile.title} to="/services" hash={tile.anchor} className="group block min-w-0" data-cursor="view">
         <div className="overflow-hidden bg-charcoal">
-          <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" {...protectImage}
+          <Photo src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" {...protectImage}
             className="block h-auto w-full origin-top transition-transform duration-1000 group-hover:scale-[1.02] motion-reduce:transform-none" />
         </div>
         <div className="mt-5 border-t border-gold/40 pt-5">

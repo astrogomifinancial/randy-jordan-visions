@@ -141,6 +141,17 @@ export const portfolioPhotos: PortfolioPhoto[] = [
   },
 ];
 
+// Smaller AVIF copies of photos live in src/assets/optimized/<same name>.avif.
+// avifFor() finds the copy for an original asset URL; browsers without AVIF get the original.
+const optimized = import.meta.glob("@/assets/optimized/*.avif", { eager: true, query: "?url", import: "default" }) as Record<string, string>;
+const optimizedByName = Object.fromEntries(
+  Object.entries(optimized).map(([path, url]) => [path.split("/").pop()!.replace(/\.avif$/, ""), url]),
+);
+export function avifFor(src?: string) {
+  const name = src?.split("/").pop()?.replace(/\.(png|jpe?g)$/i, "");
+  return name ? optimizedByName[name] : undefined;
+}
+
 export function photosForCategory(category?: Category) {
   return category ? portfolioPhotos.filter((photo) => photo.category === category) : portfolioPhotos;
 }

@@ -4,6 +4,7 @@ import crest from "@/assets/logo-crest.png.asset.json";
 import scriptAvif from "@/assets/optimized/logo-script.avif";
 import headerLogoAvif from "@/assets/optimized/amg-header-logo.avif";
 import crestAvif from "@/assets/optimized/logo-crest.avif";
+import { Photo } from "@/components/site/photo";
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
@@ -220,7 +221,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
     return (
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
         <div className="relative">
-          <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
+          <Photo src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
           <Watermark />
         </div>
         <div className="p-6 md:p-8">
@@ -233,7 +234,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
   return (
     <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
       {cover ? (
-        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
+        <Photo src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
       ) : (
         <div className="letterbox absolute inset-0 flex items-center justify-center">
           <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>
