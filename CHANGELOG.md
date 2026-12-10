@@ -14,7 +14,7 @@
 - New shared `Photo` component (`src/components/site/photo.tsx`) picks the small copy automatically,
   used by the Work galleries, full-screen viewer, home photo strip, service tiles, category covers and About.
 - Biggest wins: The Golden Hour 1,781 KB → 116 KB, The Sun's Signature 997 KB → 54 KB,
-  Fourva Tech 340 KB → 118 KB. All portfolio photos together: about 6.5 MB → 2.6 MB.
+  Fourva Tech 340 KB → 118 KB. All portfolio photos together: about 6.7 MB → 2.4 MB.
 - To add a new photo's small copy: save it as `src/assets/optimized/<same file name>.avif`.
 
 ### Undo
