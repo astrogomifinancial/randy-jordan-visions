@@ -52,7 +52,7 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
       <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
         <Link to="/" className="min-w-0 shrink-0" aria-label="AMG — home" onClick={() => setOpen(false)}>
-          <picture className="contents"><source type="image/avif" srcSet={headerLogoAvif} /><img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" /></picture>
+          <picture className="contents"><source className="hidden" type="image/avif" srcSet={headerLogoAvif} /><img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" /></picture>
         </Link>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => n.to === "/services" ? (
@@ -121,7 +121,7 @@ export function Footer() {
     <footer className="border-t border-border bg-charcoal">
       <div className="container-ag grid gap-10 py-16 md:grid-cols-3">
         <div>
-          <Link to="/" aria-label="Astrogomi Media Group — home"><picture className="contents"><source type="image/avif" srcSet={scriptAvif} /><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></picture></Link>
+          <Link to="/" aria-label="Astrogomi Media Group — home"><picture className="contents"><source className="hidden" type="image/avif" srcSet={scriptAvif} /><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></picture></Link>
           <p className="mt-5 text-sm text-muted-foreground"><a href="mailto:AstrogomiMedia@gmail.com" className="hover:text-gold">AstrogomiMedia@gmail.com</a><br /><a href="tel:+14785784072" className="hover:text-gold">478-578-4072</a></p>
           <p className="mt-5 eyebrow">We create. We tell your story.</p>
           <p className="mt-3 text-xs text-muted-foreground">{creditLine}</p>
@@ -169,7 +169,7 @@ export function GoldButton({ to, children, variant = "solid", search }: { to: st
 }
 
 export function Crest({ className }: { className?: string }) {
-  return <picture className="contents"><source type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" loading="lazy" className={cn("h-auto w-40", className)} /></picture>;
+  return <picture className="contents"><source className="hidden" type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" loading="lazy" className={cn("h-auto w-40", className)} /></picture>;
 }
 
 export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title: ReactNode; sub?: string; logo?: boolean }) {

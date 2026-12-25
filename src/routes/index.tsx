@@ -78,7 +78,7 @@ function Home() {
         </div>
         <div className="container-ag home-hero-content relative z-10">
           <div className="home-hero-copy">
-            <picture className="contents"><source type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" width={480} height={331} className="crest-glow h-auto w-44 md:w-56" /></picture>
+            <picture className="contents"><source className="hidden" type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" width={480} height={330} className="crest-glow h-auto w-44 md:w-56" /></picture>
             <h1 className="mt-8 font-head text-6xl uppercase leading-[0.95] tracking-tight md:text-8xl lg:text-9xl">
               <WordLines lines={[<>We Create.</>, <>We Tell <em className="font-accent lowercase italic text-gold">your</em> Story.</>]} />
             </h1>

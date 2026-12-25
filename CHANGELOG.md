@@ -15,11 +15,20 @@
   used by the Work galleries, full-screen viewer, home photo strip, service tiles, category covers and About.
 - Biggest wins: The Golden Hour 1,781 KB → 116 KB, The Sun's Signature 997 KB → 54 KB,
   Fourva Tech 340 KB → 118 KB. All portfolio photos together: about 6.7 MB → 2.4 MB.
-- To add a new photo's small copy: save it as `src/assets/optimized/<same file name>.avif`.
+- To add a new photo's small copy: save it as `src/assets/optimized/<same file name>.avif` (even width and height).
+
+### Fixes found while testing (2026-12-25)
+- The Golden Hour and Next Level Motivation small copies had an odd pixel size that Chrome cannot decode,
+  so they showed blank. Re-made them trimmed by one pixel row/column, and added a test
+  (`src/lib/optimized-images.test.ts`) that fails if an odd-sized AVIF is added again.
+- The About page text dropped below the photo on desktop. Fixed in the shared `Photo` component.
+- Measured on local builds, home page first load: desktop images 1,796 KB → about 212 KB,
+  phone images 1,725 KB → about 180 KB; everything together about 2.6 MB → 1.0 MB.
+- Checked 9 pages at phone, tablet and desktop widths against the old version: same layout (within 1 pixel).
 
 ### Undo
 - Every change is on the `site-update` branch; `main` is untouched at commit `0f63701`.
 
 ### Next
 - Build and check on a Lovable preview, then measure "after".
-- Install Node.js to build and check locally; sign in to GitHub to push the branch.
+- Sign in to GitHub to push the branch.

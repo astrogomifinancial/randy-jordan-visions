@@ -36,7 +36,7 @@ export function Watermark(_props: { compact?: boolean; placement?: WatermarkPlac
           filter: "drop-shadow(0 1px 2px rgb(0 0 0 / 0.35))",
         }}
       >
-        <picture className="contents"><source type="image/avif" srcSet={c.logoAvif} /><img src={c.logo} alt="" draggable={false} className="h-auto w-full" /></picture>
+        <picture className="contents"><source className="hidden" type="image/avif" srcSet={c.logoAvif} /><img src={c.logo} alt="" draggable={false} className="h-auto w-full" /></picture>
         <span className="mt-[2%] whitespace-nowrap leading-none" style={{ fontFamily: c.font, fontSize: "13cqw" }}>{c.name}</span>
       </div>
     </div>
