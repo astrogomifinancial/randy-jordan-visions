@@ -20,7 +20,7 @@ describe("starting prices", () => {
     ["real-estate-video", "From $300"], ["corporate-video", "From $500"], ["music-video", "From $750"],
     ["cinema-video", "From $750"], ["ai-films", "From $750"], ["commercials", "Custom quote"], ["worship-video", "From $400"],
     ["short-form-edit", "From $75 per video"], ["long-form-edit", "From $150"], ["real-estate-nature-edit", "From $100"],
-    ["wedding-highlight-edit", "From $300"], ["brand-launch", "From $1,200"], ["personal-brand", "From $750"],
+    ["brand-launch", "From $1,200"], ["personal-brand", "From $750"],
     ["music-rollout", "From $1,500"], ["retainer-starter", "$500/mo"], ["retainer-growth", "$900/mo"], ["retainer-premium", "$1,500/mo"],
   ])("%s is %s", (id, expected) => expect(label(id)).toBe(expected));
 });

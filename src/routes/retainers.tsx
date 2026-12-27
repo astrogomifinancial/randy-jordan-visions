@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { PageHero, GoldButton } from "@/components/site/parts";
+import { jsonLd, meta } from "@/lib/meta";
 import { priceLabel, pricingNote, retainerTerms, serviceCatalog } from "@/lib/booking-pricing";
 
 const title = "Monthly Retainers | Astrogomi Media Group";
@@ -28,15 +29,8 @@ const faqLd = {
 
 export const Route = createFileRoute("/retainers")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(faqLd) }],
+    ...meta(title, description, "/retainers"),
+    scripts: [jsonLd(faqLd)],
   }),
   component: Retainers,
 });

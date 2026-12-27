@@ -5,41 +5,30 @@ import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/
 import { PricingGuide } from "@/components/site/pricing-guide";
 import { Plus } from "lucide-react";
 import { serviceSections } from "@/lib/site";
+import { business, jsonLd, meta } from "@/lib/meta";
 
-const title = "Photography, Video, Editing & Marketing Services | Astrogomi Media (AMG)";
-const description =
-  "Photography, video, editing and marketing in Middle Georgia. Explore starting prices for portraits, events, real estate, music videos & brand content.";
-
-const jsonLd = {
+const servicesLd = {
   "@context": "https://schema.org",
-  "@graph": serviceCatalog
+  "@graph": [business, ...serviceCatalog
     .filter((s) => s.group !== "Custom Quote" && s.group !== "Retainer")
     .map((s) => ({
       "@type": "Service",
       name: s.title,
       serviceType: s.group,
       ...(s.blurb ? { description: s.blurb } : {}),
-      provider: { "@type": "LocalBusiness", name: "Astrogomi Media Group", alternateName: "AMG", telephone: "+1-478-578-4072", email: "AstrogomiMedia@gmail.com" },
+      provider: { "@id": business["@id"] },
       areaServed: { "@type": "Place", name: "Middle Georgia" },
       ...(s.price.type === "from" || s.price.type === "hourly"
         ? { offers: { "@type": "Offer", priceCurrency: "USD", price: s.price.amount } }
         : {}),
-    })),
+    }))],
 };
 
 export const Route = createFileRoute("/services")({
   head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: title },
-      { name: "twitter:description", content: description },
-    ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    ...meta("Photography & Video Prices in Middle Georgia | Astrogomi Media Group",
+      "Starting prices for family portraits, events, real estate, corporate and music videos in Middle Georgia, plus editing and marketing packages.", "/services"),
+    scripts: [jsonLd(servicesLd)],
   }),
   component: Services,
 });
@@ -54,7 +43,10 @@ function ServiceCard({ s }: { s: ServiceItem }) {
           <span className="min-w-0"><span className="block font-display text-2xl uppercase leading-snug md:text-3xl">{s.title}</span>
             {s.blurb && <span className="mt-3 block text-sm font-normal leading-relaxed text-muted-foreground">{s.blurb}</span>}
           </span>
-          <span className="flex shrink-0 items-center gap-2 text-xs font-normal text-muted-foreground">Details<Plus className="h-4 w-4 text-gold transition-transform group-data-[state=open]:rotate-45" /></span>
+          <span className="flex shrink-0 flex-col items-end gap-2 text-right sm:flex-row sm:items-center sm:gap-8">
+            <span className="max-w-36 text-base font-semibold text-gold sm:max-w-none sm:text-lg">{priceLabel(s.price)}</span>
+            <span className="flex items-center gap-2 text-xs font-normal text-muted-foreground">Details<Plus className="h-4 w-4 text-gold transition-transform group-data-[state=open]:rotate-45" /></span>
+          </span>
         </AccordionTrigger>
         <AccordionContent className="pb-8">
           {s.kind === "session" && <ul className="space-y-3 text-sm text-muted-foreground">
@@ -62,7 +54,6 @@ function ServiceCard({ s }: { s: ServiceItem }) {
           </ul>}
           {s.includes && <ul className="space-y-2 text-sm text-muted-foreground">{s.includes.map((i) => <li key={i}>· {i}</li>)}</ul>}
           {s.group === "Editing" && <p className="mt-3 text-sm text-muted-foreground">Color grading is included.</p>}
-          <p className="mt-5 text-sm font-normal text-gold">{s.price.type === "custom" ? "Custom quote" : priceLabel(s.price).replace(/^From /, "Starting at ").replace(/^\$/, "Starting at $")}</p>
           <p className="mt-3 text-xs text-muted-foreground">All prices are starting prices. Final quotes are confirmed after your request.</p>
           <div className="mt-5"><GoldButton to="/book" search={{ service: s.id }} variant="ghost">Book This</GoldButton></div>
         </AccordionContent>
@@ -130,7 +121,7 @@ function Services() {
         </div>
       </section>
 
-      <section className="letterbox border-t border-border py-24 md:py-32">
+      <section className="glow-ember border-t border-border py-24 md:py-32">
         <div className="container-ag">
           <h2 className="text-4xl md:text-6xl">Ready to tell your story?<br /><span className="text-gold">Let's make it happen.</span></h2>
           <div className="mt-10 flex flex-wrap gap-4">

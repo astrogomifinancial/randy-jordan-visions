@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Photo } from "@/components/site/photo";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { portfolioPhotos, featuredPhotos } from "@/lib/site";
+import { lowestPriceLabel, priceLabel, getService } from "@/lib/booking-pricing";
 import { Watermark, protectImage } from "./watermark";
-
 
 export const reduceMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -34,22 +35,12 @@ export function Reveal({ children, kind = "line", className, delay = 0 }: {
   );
 }
 
-/* ---------- Word-by-word masked headline ---------- */
+/* ---------- Headline lines: one soft CSS fade, no JavaScript needed ---------- */
 export function WordLines({ lines, className }: { lines: ReactNode[]; className?: string }) {
-  const [on, setOn] = useState(false);
-  useEffect(() => {
-    if (reduceMotion()) { setOn(true); return; }
-    const t = requestAnimationFrame(() => setOn(true));
-    return () => cancelAnimationFrame(t);
-  }, []);
   return (
     <span className={className}>
       {lines.map((l, i) => (
-        <span key={i} className="block overflow-hidden">
-          <span className={cn("rv-word block", on && "rv-on")} style={{ transitionDelay: `${120 + i * 140}ms` }}>
-            {l}
-          </span>
-        </span>
+        <span key={i} className="line-in block" style={{ animationDelay: `${i * 160}ms` }}>{l}</span>
       ))}
     </span>
   );
@@ -58,86 +49,58 @@ export function WordLines({ lines, className }: { lines: ReactNode[]; className?
 /* ---------- Ticker marquee ---------- */
 const tickerItems = ["EVENTS", "WORSHIP", "PORTRAITS", "MUSIC VIDEOS", "REAL ESTATE", "CORPORATE", "COMMERCIALS", "EDITING", "MARKETING"];
 export function Ticker() {
-  const row = [...tickerItems, ...tickerItems];
+  // Two identical halves, each carrying its own trailing gap, so the loop has no jump.
   return (
     <div aria-hidden="true" className="overflow-hidden border-y border-gold/25 bg-background py-4">
-      <div className="ticker flex w-max items-center gap-8 whitespace-nowrap">
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-8 font-head text-sm tracking-[0.3em] text-foreground/70">
-            {t}<span className="text-gold">•</span>
-          </span>
+      <div className="ticker flex w-max whitespace-nowrap">
+        {[0, 1].map((half) => (
+          <div key={half} className="flex shrink-0 items-center gap-8 pr-8">
+            {tickerItems.map((t) => (
+              <span key={t} className="flex items-center gap-8 font-head text-sm tracking-[0.3em] text-foreground/70">
+                {t}<span className="text-gold">•</span>
+              </span>
+            ))}
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-/* ---------- Magnetic wrapper (desktop) ---------- */
-export function Magnetic({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reduceMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    const move = (e: MouseEvent) => {
-      const r = el.getBoundingClientRect();
-      const x = e.clientX - (r.left + r.width / 2);
-      const y = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${x * 0.12}px, ${y * 0.12}px)`;
-    };
-    const leave = () => { el.style.transform = ""; };
-    el.addEventListener("mousemove", move);
-    el.addEventListener("mouseleave", leave);
-    return () => { el.removeEventListener("mousemove", move); el.removeEventListener("mouseleave", leave); };
-  }, []);
-  return <div ref={ref} className="magnetic inline-block">{children}</div>;
-}
-
-
-/* ---------- Horizontal work strip (desktop) / vertical (mobile) ---------- */
+/* ---------- Work strip: a normal swipeable row. The page scroll is never taken over. ---------- */
 export function WorkStrip() {
   const photos = featuredPhotos;
   const total = String(photos.length).padStart(2, "0");
-  const wrap = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = wrap.current, tr = track.current;
-    if (!el || !tr || reduceMotion()) return;
-    let raf = 0;
-    const update = () => {
-      raf = 0;
-      if (window.innerWidth < 768) { tr.style.transform = ""; return; }
-      const r = el.getBoundingClientRect();
-      const scrollable = r.height - window.innerHeight;
-      const p = Math.min(1, Math.max(0, -r.top / scrollable));
-      const max = tr.scrollWidth - window.innerWidth;
-      tr.style.transform = `translate3d(${-p * max}px, 0, 0)`;
-    };
-    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(raf); };
-  }, []);
+  const slide = (direction: number) => {
+    const el = track.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    if (!el || !card) return;
+    el.scrollBy({ left: direction * (card.offsetWidth + 24), behavior: reduceMotion() ? "auto" : "smooth" });
+  };
+  const arrow = "h-12 w-12 rounded-none border border-gold/50 text-gold hover:bg-gold hover:text-gold-foreground";
   return (
-    <div ref={wrap} className="work-strip">
-      <div className="work-strip-sticky">
-        <div ref={track} className="work-strip-track">
-          {photos.map((p, i) => (
-            <Link key={p.src} to="/work" search={{ c: p.category }} data-cursor="view"
-              className="group relative block w-full shrink-0 overflow-hidden border border-border bg-charcoal md:w-[62vw] lg:w-[48vw]">
-              <Photo src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height}
-                {...protectImage} className="block h-[58vh] w-full object-contain object-top md:h-[70vh]" />
-              <Watermark />
-              <div className="border-t border-gold/25 bg-background p-6 md:p-8">
-                <p className="eyebrow">{p.category}</p>
-                <div className="mt-2 flex items-end justify-between gap-4">
-                  <p className="font-head text-xl uppercase tracking-wide md:text-2xl">{p.belowLabel ?? p.caption}</p>
-                  <span className="font-head text-sm text-gold">{String(i + 1).padStart(2, "0")} / {total}</span>
-                </div>
+    <div>
+      <div ref={track} role="region" aria-label="Featured work" tabIndex={0} className="work-strip-track">
+        {photos.map((p, i) => (
+          <Link key={p.src} to="/work" search={{ c: p.category }}
+            className="group relative block w-[84vw] shrink-0 snap-start overflow-hidden border border-border bg-charcoal md:w-[62vw] lg:w-[48vw]">
+            <Photo src={p.src} alt={p.alt} loading="lazy" width={p.width} height={p.height}
+              {...protectImage} className="block h-[58vh] w-full object-contain object-top md:h-[70vh]" />
+            <Watermark />
+            <div className="border-t border-gold/25 bg-background p-6 md:p-8">
+              <p className="eyebrow">{p.category}</p>
+              <div className="mt-2 flex items-end justify-between gap-4">
+                <p className="font-head text-xl uppercase tracking-wide md:text-2xl">{p.belowLabel ?? p.caption}</p>
+                <span className="shrink-0 font-head text-sm text-gold">{String(i + 1).padStart(2, "0")} / {total}</span>
               </div>
-            </Link>
-          ))}
-        </div>
+            </div>
+          </Link>
+        ))}
+      </div>
+      <div className="container-ag mt-6 flex gap-3">
+        <Button variant="ghost" size="icon" className={arrow} aria-label="Previous photo" onClick={() => slide(-1)}><ChevronLeft /></Button>
+        <Button variant="ghost" size="icon" className={arrow} aria-label="Next photo" onClick={() => slide(1)}><ChevronRight /></Button>
       </div>
     </div>
   );
@@ -145,27 +108,27 @@ export function WorkStrip() {
 
 /* ---------- Photo-led service exploration ---------- */
 const serviceTiles = [
-  { title: "Photography", line: "Portraits, real estate, corporate, cinema stills.", anchor: "photography", photo: "democracy-got-soul" },
-  { title: "Video", line: "Music videos, commercials, corporate, real estate.", anchor: "video", photo: "man-of-destiny" },
-  { title: "Editing", line: "Your footage, graded and finished.", anchor: "editing", photo: "fourva-tech-bw" },
-  { title: "Marketing", line: "Content that gets your name seen.", anchor: "marketing", photo: "next-level-motivation" },
-  { title: "Events & Worship", line: "Coverage that tells the whole story.", anchor: "event-photo", photo: "fourva-tech-color" },
-  { title: "Retainers", line: "Ongoing content, every month.", anchor: "retainers", photo: "the-golden-hour" },
+  { title: "Photography", line: "Portraits, real estate, corporate, cinema stills.", anchor: "photography", price: lowestPriceLabel("Photography"), photo: "democracy-got-soul" },
+  { title: "Video", line: "Music videos, commercials, corporate, real estate.", anchor: "video", price: lowestPriceLabel("Video"), photo: "man-of-destiny" },
+  { title: "Editing", line: "Your footage, graded and finished.", anchor: "editing", price: lowestPriceLabel("Editing"), photo: "fourva-tech-bw" },
+  { title: "Marketing", line: "Content that gets your name seen.", anchor: "marketing", price: lowestPriceLabel("Marketing"), photo: "next-level-motivation" },
+  { title: "Events & Worship", line: "Coverage that tells the whole story.", anchor: "event-photo", price: priceLabel(getService("event-photo")!.price), photo: "fourva-tech-color" },
+  { title: "Retainers", line: "Ongoing content, every month.", anchor: "retainers", price: `From ${lowestPriceLabel("Retainer")}`, photo: "the-golden-hour" },
 ];
 export function ServiceTiles() {
   return <div className="grid gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
     {serviceTiles.map((tile) => {
       const photo = portfolioPhotos.find((p) => p.src.includes(tile.photo));
       if (!photo) return null;
-      return <Link key={tile.title} to="/services" hash={tile.anchor} className="group block min-w-0" data-cursor="view">
+      return <Link key={tile.title} to="/services" hash={tile.anchor} className="group block min-w-0">
         <div className="overflow-hidden bg-charcoal">
           <Photo src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" {...protectImage}
-            className="block h-auto w-full origin-top transition-transform duration-1000 group-hover:scale-[1.02] motion-reduce:transform-none" />
+            className="block h-auto w-full origin-top transition-transform duration-1000 ease-out group-hover:scale-[1.03] motion-reduce:transform-none" />
         </div>
         <div className="mt-5 border-t border-gold/40 pt-5">
           <div className="flex items-center justify-between gap-3"><h3 className="font-head text-3xl uppercase">{tile.title}</h3><ArrowUpRight className="h-5 w-5 shrink-0 text-gold" /></div>
           <p className="mt-3 text-sm text-muted-foreground">{tile.line}</p>
-          <p className="mt-4 text-xs uppercase tracking-widest text-gold">Explore</p>
+          <p className="mt-4 text-lg font-semibold text-gold">{tile.price}</p>
         </div>
       </Link>;
     })}

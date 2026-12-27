@@ -29,7 +29,8 @@ export const categoryInfo: Record<Category, { no: string; description: string }>
 export const servicesLine =
   "Cinematic photography and videography for events, worship, portraits, and nature, serving Middle Georgia and beyond.";
 
-export const nowBooking = ["Weddings", "Family sessions", "Real estate"];
+/** One line used everywhere the site says what is being booked now. */
+export const nowBooking = "Now booking: real estate, events and family sessions.";
 
 export type Project = {
   slug: string;

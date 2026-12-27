@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/work")({
   validateSearch: z.object({ c: z.enum(["Events", "Worship", "Portraits", "Nature"]).optional().catch(undefined) }),
-  head: () => meta("Portfolio: Events, Worship, Portraits & Nature | AMG", "Events, worship, portraits and nature. Cinematic work by Astrogomi Media Group in Middle Georgia."),
+  head: () => meta("Photography Portfolio: Events, Portraits & Nature | Astrogomi Media Group", "See event, portrait and nature photography by Randy L. Jordan and Astrogomi Media Group in Middle Georgia, Augusta and Atlanta.", "/work"),
   component: Work,
 });
 

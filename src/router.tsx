@@ -9,6 +9,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // New pages open at the top at once; without this the CSS smooth scroll animates every page change.
+    scrollRestorationBehavior: "instant",
     defaultPreloadStaleTime: 0,
   });
 

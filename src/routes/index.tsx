@@ -1,15 +1,15 @@
 import crest from "@/assets/logo-crest.png.asset.json";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
 import heroDesktop from "@/assets/hero-desktop-background.jpg.asset.json";
 import heroMobile from "@/assets/hero-mobile-background.jpg.asset.json";
 import heroDesktopAvif from "@/assets/optimized/hero-desktop-background.avif";
 import heroMobileAvif from "@/assets/optimized/hero-mobile-background.avif";
 import crestAvif from "@/assets/optimized/logo-crest.avif";
 import { GoldButton, ContactForm } from "@/components/site/parts";
-import { Reveal, WordLines, Ticker, Magnetic, WorkStrip, ServiceTiles, StickyBook, Testimonials, BeforeAfter } from "@/components/site/motion";
+import { Reveal, WordLines, Ticker, WorkStrip, ServiceTiles, StickyBook, Testimonials, BeforeAfter } from "@/components/site/motion";
 import { PricingGuide } from "@/components/site/pricing-guide";
-import { creditLine, categories } from "@/lib/site";
+import { PortraitFeature, StartingPrices } from "@/components/site/home-pricing";
+import { creditLine, categories, nowBooking } from "@/lib/site";
 
 const heroSub = "Photography. Video. Editing. Marketing. Middle Georgia.";
 
@@ -25,46 +25,23 @@ const processSteps = [
 ];
 
 const whoWeServe = ["Individuals & Families", "Businesses & Brands", "Real Estate Professionals", "Artists & Ministries"];
-import { meta } from "@/lib/meta";
+import { business, jsonLd, meta, website } from "@/lib/meta";
+import { getService, priceLabel } from "@/lib/booking-pricing";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    ...meta("Photography, Video & Marketing in Middle Georgia", "A full-service media production company. Photography, video, editing, and marketing, from concept to final cut."),
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({ "@context": "https://schema.org", "@type": "LocalBusiness", name: "Astrogomi Media Group", alternateName: "AMG", url: "https://astrogomimedia.com", telephone: "+1-478-578-4072", email: "AstrogomiMedia@gmail.com", areaServed: "Middle Georgia" }) }],
+    ...meta("Photographer & Videographer in Middle Georgia | Astrogomi Media Group", `Family portraits, events, real estate, worship and music videos in Middle Georgia. ${priceLabel(getService("portraits")!.price)}. Book with Astrogomi Media Group.`, "/"),
+    scripts: [jsonLd({ "@context": "https://schema.org", "@graph": [business, website] })],
   }),
   component: Home,
 });
 
-function useHeroParallax() {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const h = el.parentElement?.offsetHeight ?? 800;
-      const y = Math.min(window.scrollY, h);
-      const mobile = window.innerWidth < 768;
-      const p = y / h;
-      el.style.transform = `translate3d(0, ${y * (mobile ? 0.15 : 0.35)}px, 0) scale(${1 + p * (mobile ? 0.04 : 0.08)})`;
-    };
-    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); cancelAnimationFrame(frame); };
-  }, []);
-  return ref;
-}
-
 function Home() {
-  const parallax = useHeroParallax();
   return (
     <>
       {/* HERO */}
       <section className="home-hero relative overflow-hidden">
-        <div ref={parallax} className="hero-parallax absolute inset-x-0 top-0">
+        <div className="hero-photo absolute inset-x-0 top-0">
           {showreel ? (
             <video src={showreel.src} poster={heroDesktop.url} autoPlay muted loop playsInline className="h-full w-full object-cover object-center" />
           ) : (
@@ -86,8 +63,8 @@ function Home() {
               {heroSub}
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
-              <Magnetic><span data-cursor="book"><GoldButton to="/book">Book a Shoot</GoldButton></span></Magnetic>
-              <Magnetic><GoldButton to="/work" variant="ghost">See the Work</GoldButton></Magnetic>
+              <GoldButton to="/book">Book a Shoot</GoldButton>
+              <GoldButton to="/work" variant="ghost">See the Work</GoldButton>
             </div>
             <p className="mt-8 text-xs tracking-wide text-muted-foreground">{creditLine}</p>
           </div>
@@ -97,7 +74,7 @@ function Home() {
       <Ticker />
 
       {/* INTRO */}
-      <section className="py-24 md:py-36">
+      <section className="glow-royal py-24 md:py-36">
         <div className="container-ag max-w-4xl">
           <Reveal>
             <p className="eyebrow">Astrogomi Media Group (AMG)</p>
@@ -108,7 +85,7 @@ function Home() {
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
               We meet you where your story happens and turn those moments into something worth remembering.
             </p>
-            <div className="mt-10"><Magnetic><GoldButton to="/about" variant="ghost">Discover AMG</GoldButton></Magnetic></div>
+            <div className="mt-10"><GoldButton to="/about" variant="ghost">Discover AMG</GoldButton></div>
           </Reveal>
         </div>
       </section>
@@ -127,31 +104,33 @@ function Home() {
       </section>
 
       {/* NOW BOOKING BAND */}
-      <section className="border-y border-gold/40 bg-royal py-10">
+      <section className="border-y band-glow border-gold/40 py-12">
         <div className="container-ag flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="eyebrow">Now Booking</p>
-            <p className="mt-2 font-head text-2xl uppercase tracking-wide md:text-3xl">Weddings. Family sessions. Real estate.</p>
+            <p className="font-head text-2xl uppercase tracking-wide md:text-3xl">{nowBooking}</p>
             {/* Next open date: [NEXT OPEN DATE: ADD] — show "Dates are filling. Book yours." only when true. */}
           </div>
-          <Magnetic><GoldButton to="/book">Book Yours</GoldButton></Magnetic>
+          <GoldButton to="/book">Book Yours</GoldButton>
         </div>
       </section>
 
-      {/* WORK: horizontal strip (desktop) / vertical stack (mobile) */}
-      <section className="py-24 md:py-0">
-        <div className="container-ag md:px-0 md:py-24">
-          <Reveal className="md:px-10">
+      <PortraitFeature />
+      <StartingPrices />
+
+      {/* WORK: swipeable row */}
+      <section className="border-t border-border py-24">
+        <div>
+          <Reveal className="container-ag">
             <p className="eyebrow">Our Work</p>
             <h2 className="mt-4 font-head text-5xl uppercase leading-none md:text-7xl">Featured Work</h2>
           </Reveal>
           <div className="mt-14"><WorkStrip /></div>
-          <nav aria-label="Portfolio categories" className="mt-10 flex flex-wrap gap-x-8 gap-y-4 md:px-10">{categories.map((c) => <Link key={c} to="/work" search={{ c }} className="text-sm text-muted-foreground hover:text-gold">{c}</Link>)}</nav>
+          <nav aria-label="Portfolio categories" className="container-ag mt-10 flex flex-wrap gap-x-8 gap-y-4">{categories.map((c) => <Link key={c} to="/work" search={{ c }} className="text-sm text-muted-foreground hover:text-gold">{c}</Link>)}</nav>
         </div>
       </section>
 
       {/* PROCESS */}
-      <section className="border-t border-border py-24 md:py-32">
+      <section className="glow-violet border-t border-border py-24 md:py-32">
         <div className="container-ag">
           <Reveal>
             <p className="eyebrow">Behind the Scenes</p>
@@ -168,7 +147,7 @@ function Home() {
               </Reveal>
             ))}
           </ol>
-          <div className="mt-12"><Magnetic><GoldButton to="/book">Start Your Project</GoldButton></Magnetic></div>
+          <div className="mt-12"><GoldButton to="/book">Start Your Project</GoldButton></div>
         </div>
       </section>
 
@@ -187,7 +166,7 @@ function Home() {
       </section>
 
       {/* WE COME TO YOU */}
-      <section className="border-t border-border py-28 md:py-40">
+      <section className="glow-ember border-t border-border py-28 md:py-40">
         <div className="container-ag max-w-4xl">
           <Reveal>
             <p className="eyebrow">We Come To You</p>
@@ -196,7 +175,7 @@ function Home() {
             <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
               Your church, your venue, your home, your favorite outdoor spot. We bring the camera and the production to where your story is happening.
             </p>
-            <div className="mt-10"><Magnetic><GoldButton to="/contact" variant="ghost">Plan Your Project</GoldButton></Magnetic></div>
+            <div className="mt-10"><GoldButton to="/contact" variant="ghost">Plan Your Project</GoldButton></div>
           </Reveal>
         </div>
       </section>
@@ -206,7 +185,7 @@ function Home() {
       <BeforeAfter pairs={[]} />
 
       {/* CONTACT */}
-      <section className="border-t border-border py-24 md:py-32">
+      <section className="glow-royal border-t border-border py-24 md:py-32">
         <div className="container-ag grid gap-14 lg:grid-cols-12">
           <Reveal className="lg:col-span-5">
             <p className="eyebrow">Contact</p>

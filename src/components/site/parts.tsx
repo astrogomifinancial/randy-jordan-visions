@@ -9,7 +9,7 @@ import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { socials, projectTypes, serviceSections, creditLine } from "@/lib/site";
+import { socials, projectTypes, serviceSections, creditLine, nowBooking } from "@/lib/site";
 import { useServerFn } from "@tanstack/react-start";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { submitInquiry } from "@/lib/inquiry.functions";
@@ -49,7 +49,7 @@ export function SocialIcons({ className }: { className?: string }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/95">
       <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
         <Link to="/" className="min-w-0 shrink-0" aria-label="AMG — home" onClick={() => setOpen(false)}>
           <picture className="contents"><source className="hidden" type="image/avif" srcSet={headerLogoAvif} /><img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" /></picture>
@@ -158,9 +158,9 @@ export function GoldButton({ to, children, variant = "solid", search }: { to: st
   return (
     <Link data-primary={variant === "solid" ? "true" : undefined} to={to} search={search as never}
       className={cn(
-        "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-all",
+        "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-colors duration-300",
         variant === "solid"
-          ? "bg-gold text-gold-foreground hover:brightness-110"
+          ? "bg-gold text-gold-foreground hover:bg-gold-bright"
           : "border border-foreground/40 text-foreground hover:border-gold hover:text-gold",
       )}>
       {children}
@@ -174,7 +174,7 @@ export function Crest({ className }: { className?: string }) {
 
 export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title: ReactNode; sub?: string; logo?: boolean }) {
   return (
-    <section className="border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
+    <section className="page-glow border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
       <div className="container-ag fade-up">
         {logo && <Crest className="mb-8 w-40 md:w-52" />}
         <p className="eyebrow">{eyebrow}</p>
@@ -254,8 +254,7 @@ export function NowBooking() {
   return (
     <div className="flex flex-col gap-5 border border-gold/40 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
       <div className="min-w-0">
-        <p className="eyebrow">Now Booking</p>
-        <p className="mt-2 text-foreground/90">Weddings · Family sessions · Real estate</p>
+        <p className="text-lg text-foreground/90">{nowBooking}</p>
       </div>
       <GoldButton to="/book">Book Now</GoldButton>
     </div>

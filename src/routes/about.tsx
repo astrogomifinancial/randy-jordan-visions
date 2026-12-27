@@ -3,16 +3,16 @@ import hero from "@/assets/hero-mobile-background.jpg.asset.json";
 import { Photo } from "@/components/site/photo";
 import { PageHero, GoldButton } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
+import { nowBooking } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("About Randy L. Jordan | Astrogomi Media Group (AMG)", "We have stories to tell. Astrogomi Media Group uses photography, videography, cinematography and film to capture moments and preserve the feeling."),
+  head: () => meta("About Randy L. Jordan | Astrogomi Media Group (AMG)", "Meet Randy L. Jordan, a photographer and videographer in Middle Georgia, serving McRae, Covington and beyond with portraits, events, worship and film.", "/about"),
   component: About,
 });
 
 const stories = [
   "In a family laughing together.",
   "In a couple beginning a new chapter.",
-  "In a wedding.",
   "In a child growing up.",
   "In an entrepreneur building something from nothing.",
   "In an artist creating music.",
@@ -55,7 +55,7 @@ function About() {
             <p>This is Astrogomi Media Group (AMG).</p>
             <p className="font-display text-3xl text-foreground">We Create.<br /><span className="text-gold">We Tell Your Story.</span></p>
             <p className="font-script text-4xl text-gold">Randy L. Jordan</p>
-            <p>Now booking weddings, family sessions, and real estate.</p>
+            <p>{nowBooking}</p>
             <div className="pt-4"><GoldButton to="/contact">Start Your Project</GoldButton></div>
           </div>
         </div>

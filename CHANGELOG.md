@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-26 — branch `site-update` (not live yet)
+
+### Weddings removed
+- Removed from the homepage banner, Services, Book a Shoot, About and the price list. A test fails if the word comes back.
+- Banner now reads: "Now booking: real estate, events and family sessions." (one line in `src/lib/site.ts`).
+
+### Prices easier to find
+- Prices now show on the homepage tiles, a new homepage price section, every Services row and every booking choice.
+- No price was changed. All of them still come from `src/lib/booking-pricing.ts`.
+
+### Smoother
+- The hero photo no longer moves or resizes while scrolling. Featured Work is a normal swipe row with arrows.
+- Buttons no longer follow the mouse (this effect also hid them for visitors with Reduce Motion turned on).
+- Fixed a 16-pixel jump in the moving word strip, and new pages now open at the top right away.
+
+### More color
+- Blue, red, violet and gold washes taken from the hero photo, and a new Portraits & Family section on the homepage.
+
+### Search engines
+- Each page has one official address, a clearer title and description, and a share image.
+- Business details and the photo list are readable by Google and Bing.
+
+### Undo
+- `git revert` this commit on `site-update`; `main` is untouched at `0f63701`.
+
 ## 2026-12-09 — branch `site-update` (not live yet)
 
 ### Speed: smaller logos and hero photo
