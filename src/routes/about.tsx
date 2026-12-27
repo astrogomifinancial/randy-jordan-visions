@@ -1,17 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import hero from "@/assets/hero-mobile-background.jpg.asset.json";
+import { Photo } from "@/components/site/photo";
 import { PageHero, GoldButton } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
+import { nowBooking } from "@/lib/site";
 
 export const Route = createFileRoute("/about")({
-  head: () => meta("About Randy L. Jordan | Astrogomi Media Group (AMG)", "We have stories to tell. Astrogomi Media Group uses photography, videography, cinematography and film to capture moments and preserve the feeling."),
+  head: () => meta("About Randy L. Jordan | Astrogomi Media Group (AMG)", "Meet Randy L. Jordan, a photographer and videographer in Middle Georgia, serving McRae, Covington and beyond with portraits, events, worship and film.", "/about"),
   component: About,
 });
 
 const stories = [
   "In a family laughing together.",
   "In a couple beginning a new chapter.",
-  "In a wedding.",
   "In a child growing up.",
   "In an entrepreneur building something from nothing.",
   "In an artist creating music.",
@@ -28,7 +29,7 @@ function About() {
       <PageHero logo eyebrow="About AMG Group" title={<>We Have <span className="text-gold">Stories to Tell.</span></>} sub="Randy L. Jordan is a photographer and videographer based in Middle Georgia, serving McRae, Covington, and beyond." />
       <section className="py-20">
         <div className="container-ag grid gap-12 lg:grid-cols-2 lg:items-start">
-          <img src={hero.url} alt="Randy L. Jordan, founder of Astrogomi Media Group" loading="lazy" className="w-full lg:sticky lg:top-28" />
+          <Photo src={hero.url} alt="Randy L. Jordan, founder of Astrogomi Media Group" loading="lazy" className="w-full lg:sticky lg:top-28" />
           <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
             <p className="text-foreground">I got into photography, videography, and cinematography because I believe people need their stories told.</p>
             <p>I have a story of my own—a story shaped by my life, my experiences, my passions, and the things that have made me who I am. Somewhere along that journey, I discovered that I had a natural connection with the camera. I became fascinated with what I could capture, what I could create, and how a single image or moving frame could communicate something words sometimes cannot.</p>
@@ -54,7 +55,7 @@ function About() {
             <p>This is Astrogomi Media Group (AMG).</p>
             <p className="font-display text-3xl text-foreground">We Create.<br /><span className="text-gold">We Tell Your Story.</span></p>
             <p className="font-script text-4xl text-gold">Randy L. Jordan</p>
-            <p>Now booking weddings, family sessions, and real estate.</p>
+            <p>{nowBooking}</p>
             <div className="pt-4"><GoldButton to="/contact">Start Your Project</GoldButton></div>
           </div>
         </div>

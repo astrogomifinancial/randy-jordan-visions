@@ -4,6 +4,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Watermark, protectImage } from "@/components/site/watermark";
 import type { PortfolioPhoto } from "@/lib/site";
+import { Photo } from "@/components/site/photo";
 import { cn } from "@/lib/utils";
 
 export function PhotoGallery({ photos, variant = "default" }: { photos: PortfolioPhoto[]; variant?: "default" | "event" }) {
@@ -36,7 +37,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
               if (now - lastTap.current < 320) { lastTap.current = 0; open(photoIndex); } else lastTap.current = now;
             }}>
             <span className={cn("relative block", event && "event-photo")}>
-              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
+              <Photo src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" {...protectImage}
                 className={cn("block h-auto w-full", !event && "transition-[filter] duration-500 group-hover:brightness-110 motion-reduce:transition-none")} />
               <Watermark />
             </span>
@@ -85,7 +86,7 @@ export function PhotoGallery({ photos, variant = "default" }: { photos: Portfoli
               }}>
               {current && (
                 <div className="relative inline-block" onDoubleClick={close}>
-                  <img src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className={`block h-auto ${current.description ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-9rem)]"} w-auto max-w-full select-none object-contain [touch-action:manipulation]`} />
+                  <Photo src={current.src} alt={current.alt} width={current.width} height={current.height} {...protectImage} className={`block h-auto ${current.description ? "max-h-[calc(100dvh-14rem)]" : "max-h-[calc(100dvh-9rem)]"} w-auto max-w-full select-none object-contain [touch-action:manipulation]`} />
                   <Watermark />
                 </div>
               )}

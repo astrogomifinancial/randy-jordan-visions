@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import crest from "@/assets/logo-crest.png.asset.json";
+import crestAvif from "@/assets/optimized/logo-crest.avif";
 import { PageHero } from "@/components/site/parts";
 import { meta } from "@/lib/meta";
 import { cn } from "@/lib/utils";
@@ -12,7 +13,7 @@ import { submitBooking } from "@/lib/booking.functions";
 export const Route = createFileRoute("/book")({
   validateSearch: (s: Record<string, unknown>): { service?: string } =>
     typeof s.service === "string" && getService(s.service) ? { service: s.service } : {},
-  head: () => meta("Book a Shoot", "Request a photography, film, or portrait session with Astrogomi Media Group. Middle Georgia and beyond."),
+  head: () => meta("Book a Photo or Video Shoot in Middle Georgia | Astrogomi Media Group", "Book a family, portrait, event, real estate or video shoot in Middle Georgia. See starting prices, pick a date and hear back within 24 hours.", "/book"),
   component: Book,
 });
 
@@ -116,6 +117,7 @@ function Book() {
                         {serviceCatalog.filter((s) => s.group === g).map((s) => (
                           <Card key={s.id} active={f.service === s.id} onClick={() => { set("service", s.id); if (s.kind !== "session") set("wardrobes", undefined); }}>
                             <span className="font-display text-lg leading-snug">{s.title}</span>
+                            <span className="mt-1 block text-sm font-semibold text-gold">{priceLabel(s.price)}</span>
                             <span className="mt-2 block text-sm text-muted-foreground">{s.blurb}</span>
                           </Card>
                         ))}
@@ -177,7 +179,7 @@ function Book() {
                       return (
                         <Card key={w} active={f.wardrobes === w} onClick={() => set("wardrobes", w)}>
                           <span className={label}>{w} wardrobe{w > 1 ? "s" : ""}</span>
-                          {f.wardrobes === w && <span className="mt-2 block text-sm font-normal text-gold">Starting at ${p.price}</span>}
+                          <span className="mt-2 block text-lg font-semibold text-gold">${p.price}</span>
                           <span className="mt-2 block text-sm text-muted-foreground">{p.duration} · {p.photos} edited photos</span>
                         </Card>
                       );
@@ -266,7 +268,7 @@ function ThankYou() {
   return (
     <section className="py-24 md:py-36">
       <div className="container-ag max-w-2xl text-center">
-        <img src={crest.url} alt="Astrogomi Media Group" className="mx-auto h-auto w-40" />
+        <picture className="contents"><source className="hidden" type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group" className="mx-auto h-auto w-40" /></picture>
         <h1 className="mt-8 text-4xl md:text-5xl">Request received.</h1>
         <p className="mt-4 text-muted-foreground">Thank you. I'll respond within 24 hours. This is a request, not a confirmed booking.</p>
         <p className="eyebrow mt-12">What happens next</p>

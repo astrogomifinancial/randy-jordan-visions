@@ -12,7 +12,7 @@ export const Route = createFileRoute("/work_/$slug")({
   head: ({ loaderData }) => {
     if (!loaderData) return meta("Project not found", "This Astrogomi Media Group project is not available.");
     const d = loaderData.project.description ?? "A project by Astrogomi Media Group.";
-    return meta(loaderData.project.title, d);
+    return meta(loaderData.project.title, d, `/work/${loaderData.project.slug}`);
   },
   notFoundComponent: () => <PageHero eyebrow="Work" title="Project not found" />,
   component: ProjectPage,

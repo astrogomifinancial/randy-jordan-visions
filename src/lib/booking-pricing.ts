@@ -63,8 +63,6 @@ export const serviceCatalog: ServiceItem[] = [
     blurb: "Long-form, event recaps, and memories/tribute videos.", price: { type: "from", amount: 150 } },
   { id: "real-estate-nature-edit", group: "Editing", title: "Real Estate & Nature Edits", kind: "standard",
     blurb: "Edits for real estate and nature footage.", price: { type: "from", amount: 100 } },
-  { id: "wedding-highlight-edit", group: "Editing", title: "Wedding Highlight Edits", kind: "standard",
-    blurb: "Wedding footage edited into a highlight film.", price: { type: "from", amount: 300 } },
   // MARKETING
   { id: "brand-launch", group: "Marketing", title: "Business & Brand Launch", kind: "project",
     blurb: "For businesses, realtors, and brands.",
@@ -113,6 +111,13 @@ export function priceLabel(p: Price): string {
   if (p.type === "hourly") return `From ${money(p.amount)}/hr · ${p.minimumHours}-hour minimum`;
   if (p.type === "monthly") return `${money(p.amount)}/mo`;
   return "Custom quote";
+}
+
+/** Lowest numeric starting price in a group, as a label. Used by the homepage tiles. */
+export function lowestPriceLabel(group: ServiceGroup): string {
+  const priced = serviceCatalog.flatMap((s) => (s.group === group && s.price.type !== "custom" ? [s.price] : []));
+  const low = priced.sort((a, b) => a.amount - b.amount)[0];
+  return low ? priceLabel(low) : "Custom quote";
 }
 
 export function estimate(serviceId?: string, wardrobes?: Wardrobes): string {

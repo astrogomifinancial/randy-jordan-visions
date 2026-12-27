@@ -1,11 +1,15 @@
 import script from "@/assets/logo-script.png.asset.json";
 import headerLogo from "@/assets/amg-header-logo.png.asset.json";
 import crest from "@/assets/logo-crest.png.asset.json";
+import scriptAvif from "@/assets/optimized/logo-script.avif";
+import headerLogoAvif from "@/assets/optimized/amg-header-logo.avif";
+import crestAvif from "@/assets/optimized/logo-crest.avif";
+import { Photo } from "@/components/site/photo";
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { ChevronDown, Menu, X, Instagram, Facebook, Youtube, Linkedin, Music2, Twitter, ImageIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { socials, projectTypes, serviceSections, creditLine } from "@/lib/site";
+import { socials, projectTypes, serviceSections, creditLine, nowBooking } from "@/lib/site";
 import { useServerFn } from "@tanstack/react-start";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { submitInquiry } from "@/lib/inquiry.functions";
@@ -45,10 +49,10 @@ export function SocialIcons({ className }: { className?: string }) {
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border/60 bg-background/95">
       <div className="container-ag flex h-20 items-center justify-between gap-4 md:h-24">
         <Link to="/" className="min-w-0 shrink-0" aria-label="AMG — home" onClick={() => setOpen(false)}>
-          <img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" />
+          <picture className="contents"><source className="hidden" type="image/avif" srcSet={headerLogoAvif} /><img src={headerLogo.url} alt="Astrogomi Media Group" width={1304} height={554} className="h-10 w-auto md:h-[52px]" /></picture>
         </Link>
         <nav className="hidden items-center gap-5 lg:flex xl:gap-8">
           {nav.map((n) => n.to === "/services" ? (
@@ -117,7 +121,7 @@ export function Footer() {
     <footer className="border-t border-border bg-charcoal">
       <div className="container-ag grid gap-10 py-16 md:grid-cols-3">
         <div>
-          <Link to="/" aria-label="Astrogomi Media Group — home"><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></Link>
+          <Link to="/" aria-label="Astrogomi Media Group — home"><picture className="contents"><source className="hidden" type="image/avif" srcSet={scriptAvif} /><img src={script.url} alt="Astrogomi Media Group" loading="lazy" className="h-16 w-auto" /></picture></Link>
           <p className="mt-5 text-sm text-muted-foreground"><a href="mailto:AstrogomiMedia@gmail.com" className="hover:text-gold">AstrogomiMedia@gmail.com</a><br /><a href="tel:+14785784072" className="hover:text-gold">478-578-4072</a></p>
           <p className="mt-5 eyebrow">We create. We tell your story.</p>
           <p className="mt-3 text-xs text-muted-foreground">{creditLine}</p>
@@ -154,9 +158,9 @@ export function GoldButton({ to, children, variant = "solid", search }: { to: st
   return (
     <Link data-primary={variant === "solid" ? "true" : undefined} to={to} search={search as never}
       className={cn(
-        "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-all",
+        "inline-flex min-h-12 items-center justify-center px-7 text-[0.72rem] font-bold uppercase tracking-[0.28em] transition-colors duration-300",
         variant === "solid"
-          ? "bg-gold text-gold-foreground hover:brightness-110"
+          ? "bg-gold text-gold-foreground hover:bg-gold-bright"
           : "border border-foreground/40 text-foreground hover:border-gold hover:text-gold",
       )}>
       {children}
@@ -165,12 +169,12 @@ export function GoldButton({ to, children, variant = "solid", search }: { to: st
 }
 
 export function Crest({ className }: { className?: string }) {
-  return <img src={crest.url} alt="Astrogomi Media Group crest" loading="lazy" className={cn("h-auto w-40", className)} />;
+  return <picture className="contents"><source className="hidden" type="image/avif" srcSet={crestAvif} /><img src={crest.url} alt="Astrogomi Media Group crest" loading="lazy" className={cn("h-auto w-40", className)} /></picture>;
 }
 
 export function PageHero({ eyebrow, title, sub, logo }: { eyebrow: string; title: ReactNode; sub?: string; logo?: boolean }) {
   return (
-    <section className="border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
+    <section className="page-glow border-b border-border pt-36 pb-20 md:pt-44 md:pb-28">
       <div className="container-ag fade-up">
         {logo && <Crest className="mb-8 w-40 md:w-52" />}
         <p className="eyebrow">{eyebrow}</p>
@@ -217,7 +221,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
     return (
       <Link to="/work" search={{ c: name }} className="group block self-start overflow-hidden border border-border bg-charcoal">
         <div className="relative">
-          <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
+          <Photo src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className="block h-auto w-full transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" />
           <Watermark />
         </div>
         <div className="p-6 md:p-8">
@@ -230,7 +234,7 @@ export function CategoryCard({ name, no, description, cover, coverAlt, preserveA
   return (
     <Link to="/work" search={{ c: name }} className="group relative block aspect-[4/5] overflow-hidden border border-border bg-charcoal sm:aspect-[16/11]">
       {cover ? (
-        <img src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
+        <Photo src={cover} alt={coverAlt ?? `${name} — Astrogomi Media Group`} loading="lazy" {...protectImage} className={cn("absolute inset-0 h-full w-full", preserveAspectRatio ? "object-contain transition-[filter] duration-700 group-hover:brightness-110 motion-reduce:transition-none" : "object-cover transition-transform duration-700 group-hover:scale-105")} />
       ) : (
         <div className="letterbox absolute inset-0 flex items-center justify-center">
           <span className="border border-gold/40 px-4 py-2 text-[0.65rem] font-semibold uppercase tracking-[0.3em] text-gold">Coming soon</span>
@@ -250,8 +254,7 @@ export function NowBooking() {
   return (
     <div className="flex flex-col gap-5 border border-gold/40 p-6 sm:flex-row sm:items-center sm:justify-between md:p-8">
       <div className="min-w-0">
-        <p className="eyebrow">Now Booking</p>
-        <p className="mt-2 text-foreground/90">Weddings · Family sessions · Real estate</p>
+        <p className="text-lg text-foreground/90">{nowBooking}</p>
       </div>
       <GoldButton to="/book">Book Now</GoldButton>
     </div>
